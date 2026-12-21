@@ -27,7 +27,7 @@ Ludwig supports four preference learning trainers, all accessible via `trainer.t
 | `dpo` | [Rafailov et al., 2023](https://arxiv.org/abs/2305.18290) | `prompt`, `chosen`, `rejected` | `beta` — KL penalty (default 0.1) |
 | `kto` | [Ethayarajh et al., 2024](https://arxiv.org/abs/2402.01306) | `prompt`, `response`, `label` (bool) | `desirable_weight`, `undesirable_weight` |
 | `orpo` | [Hong et al., 2024](https://arxiv.org/abs/2403.07691) | `prompt`, `chosen`, `rejected` | — (no reference model) |
-| `grpo` | [Shao et al., 2024](https://arxiv.org/abs/2402.03300) | `prompt` + reward function | `num_generations` — rollouts per prompt |
+| `grpo` | [Shao et al., 2024](https://arxiv.org/abs/2402.03300) | `prompt` + reward function | `grpo_reward_function` (required), `grpo_num_generations` — rollouts per prompt |
 
 ### DPO
 
@@ -62,6 +62,28 @@ multiple completions per prompt, scores them with a reward function, and trains 
 using the group-normalised advantage. Unlike DPO and KTO, GRPO does not require pre-collected
 human annotations — the reward function can be entirely programmatic (e.g. pass/fail unit tests
 for code generation, exact-match for math).
+
+Write the reward function in Python and point `trainer.grpo_reward_function` at it (required since
+Ludwig 0.18). It receives the prompt, one sampled completion, and the row's output column:
+
+```python
+def reward_fn(prompt: str, completion: str, reference: str) -> float:
+    return 1.0 if reference in completion else 0.0
+```
+
+```yaml
+trainer:
+  type: grpo
+  grpo_reward_function: "my_rewards:reward_fn"
+  grpo_num_generations: 4
+generation:
+  temperature: 1.0
+  max_new_tokens: 64
+```
+
+The module must be importable, so run `ludwig train` with its directory on `PYTHONPATH`. See
+[`train_grpo.py`](https://github.com/ludwig-ai/ludwig/blob/main/examples/alignment/train_grpo.py)
+for a complete example.
 
 ## Dataset preparation
 

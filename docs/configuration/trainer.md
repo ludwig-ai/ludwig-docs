@@ -439,6 +439,10 @@ trainer:
     grpo_beta: 0.04
     grpo_epsilon: 0.2
     grpo_num_generations: 4
+    grpo_reward_function: "my_rewards:reward_fn"
+generation:
+    temperature: 1.0
+    max_new_tokens: 64
 ```
 
 Parameters:
@@ -446,3 +450,10 @@ Parameters:
 - **`grpo_beta`** (default `0.04`): KL penalty coefficient.
 - **`grpo_epsilon`** (default `0.2`): PPO clipping parameter.
 - **`grpo_num_generations`** (default `4`): Number of completions to generate per prompt.
+- **`grpo_reward_function`** (required since Ludwig 0.18): Import path of the reward function, as
+  `package.module:function`. Use `__main__:function` for a function defined in the script that starts
+  training. Ludwig calls it once per generated completion as
+  `function(prompt, completion, reference) -> float`, where `reference` is the row's output feature value.
+
+Set `generation.temperature` to around `1.0`. The inference default of `0.1` makes the completions
+in a group nearly identical, which leaves little for GRPO to learn from.

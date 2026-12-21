@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Command Line Interface | Ludwig">
@@ -102,10 +102,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -129,7 +129,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -138,7 +138,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -6099,7 +6099,7 @@ If less than all of memory is allocated, Torch will need more GPU memory it will
 <p>If parameter <code>--backend</code> is set, will use the given backend for distributed processing (Ray).</p>
 <p>Finally the <code>--logging_level</code> argument lets you set the amount of logging that you want to see during training.</p>
 <p>Example:</p>
-<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>train<span class="w"> </span>--dataset<span class="w"> </span>reuters-allcats.csv<span class="w"> </span>--config_str<span class="w"> </span><span class="s2">&quot;{input_features: [{name: text, type: text, encoder: {type: parallel_cnn}}], output_features: [{name: class, type: category}]}&quot;</span>
+<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>train<span class="w"> </span>--dataset<span class="w"> </span>reuters-allcats.csv<span class="w"> </span>--config_str<span class="w"> </span><span class="s2">"{input_features: [{name: text, type: text, encoder: {type: parallel_cnn}}], output_features: [{name: class, type: category}]}"</span>
 </code></pre></div>
 <h2 id="predict">predict<a class="headerlink" href="#predict" title="Permanent link">&para;</a></h2>
 <p>This command lets you use a previously trained model to predict on new data.
@@ -6335,7 +6335,7 @@ optional arguments:
 refer to those sections for an in depth explanation.
 The output directory will contain the outputs both commands produce.</p>
 <p>Example:</p>
-<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>experiment<span class="w"> </span>--dataset<span class="w"> </span>reuters-allcats.csv<span class="w"> </span>--config_str<span class="w"> </span><span class="s2">&quot;{input_features: [{name: text, type: text, encoder: {type: parallel_cnn}}], output_features: [{name: class, type: category}]}&quot;</span>
+<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>experiment<span class="w"> </span>--dataset<span class="w"> </span>reuters-allcats.csv<span class="w"> </span>--config_str<span class="w"> </span><span class="s2">"{input_features: [{name: text, type: text, encoder: {type: parallel_cnn}}], output_features: [{name: class, type: category}]}"</span>
 </code></pre></div>
 <h2 id="hyperopt">hyperopt<a class="headerlink" href="#hyperopt" title="Permanent link">&para;</a></h2>
 <p>This command lets you perform an hyperparameter search with a given sampler and parameters.
@@ -6531,7 +6531,7 @@ optional arguments:
                         number of elements in the ranklist to consider
   -ll LABELS_LIMIT, --labels_limit LABELS_LIMIT
                         maximum numbers of labels. If labels in dataset are
-                        higher than this number, &quot;rare&quot; label
+                        higher than this number, "rare" label
   -ss {ground_truth,predictions}, --subset {ground_truth,predictions}
                         type of subset filtering
   -n, --normalize       normalize rows in confusion matrix
@@ -6792,7 +6792,7 @@ optional arguments:
                         some generation parameters depending on the type
 </code></pre></div>
 <p>Example:</p>
-<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>synthesize_dataset<span class="w"> </span>--features<span class="o">=</span><span class="s2">&quot;[ \</span>
+<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>synthesize_dataset<span class="w"> </span>--features<span class="o">=</span><span class="s2">"[ \</span>
 <span class="s2">  {name: text, type: text}, \</span>
 <span class="s2">  {name: category, type: category}, \</span>
 <span class="s2">  {name: number, type: number}, \</span>
@@ -6805,7 +6805,7 @@ optional arguments:
 <span class="s2">  {name: h3, type: h3}, \</span>
 <span class="s2">  {name: vector, type: vector}, \</span>
 <span class="s2">  {name: image, type: image} \</span>
-<span class="s2">]&quot;</span><span class="w"> </span>--dataset_size<span class="o">=</span><span class="m">10</span><span class="w"> </span>--output_path<span class="o">=</span>synthetic_dataset.csv
+<span class="s2">]"</span><span class="w"> </span>--dataset_size<span class="o">=</span><span class="m">10</span><span class="w"> </span>--output_path<span class="o">=</span>synthetic_dataset.csv
 </code></pre></div>
 <p>The available parameters depend on the feature type.</p>
 <p><strong>binary</strong></p>
@@ -6892,7 +6892,7 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
   -r REPO_ID, --repo_id REPO_ID
-                        Name of the repo. This will be created if it doesn&#39;t exist. Format: username/repo_name
+                        Name of the repo. This will be created if it doesn't exist. Format: username/repo_name
   -m MODEL_PATH, --model_path MODEL_PATH
                         Path of the trained model on disk
   -p {True,False}, --private {True,False}
@@ -7020,7 +7020,7 @@ ludwig<span class="w"> </span>datasets<span class="w"> </span>describe<span clas
 </code></pre></div>
 <h2 id="generate_config">generate_config<a class="headerlink" href="#generate_config" title="Permanent link">&para;</a></h2>
 <p>Generate a Ludwig YAML configuration from a plain-English description of the ML task using an LLM (Claude or GPT-4).</p>
-<div class="highlight"><pre><span></span><code>ludwig generate_config [options] &quot;description&quot;
+<div class="highlight"><pre><span></span><code>ludwig generate_config [options] "description"
 </code></pre></div>
 <p>These are the available arguments:</p>
 <div class="highlight"><pre><span></span><code>usage: ludwig generate_config [options]
@@ -7042,11 +7042,11 @@ optional arguments:
 If no description argument is given, it reads from stdin.</p>
 <p>Examples:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Print generated config to stdout</span>
-ludwig<span class="w"> </span>generate_config<span class="w"> </span><span class="s2">&quot;Predict house prices from square footage, location, and number of bedrooms&quot;</span>
+ludwig<span class="w"> </span>generate_config<span class="w"> </span><span class="s2">"Predict house prices from square footage, location, and number of bedrooms"</span>
 
 <span class="c1"># Save to a file and then train</span>
 ludwig<span class="w"> </span>generate_config<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">&quot;Classify customer reviews as positive or negative&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"Classify customer reviews as positive or negative"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span>my_config.yaml
 
 ludwig<span class="w"> </span>train<span class="w"> </span>--config<span class="w"> </span>my_config.yaml<span class="w"> </span>--dataset<span class="w"> </span>reviews.csv
@@ -7077,13 +7077,13 @@ ludwig<span class="w"> </span>export_schema<span class="w"> </span>-o<span class
 ludwig<span class="w"> </span>export_schema<span class="w"> </span>--model-type<span class="w"> </span>llm<span class="w"> </span>-o<span class="w"> </span>llm_schema.json
 
 <span class="c1"># Validate a config against the schema using Python</span>
-python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;</span>
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span>
 <span class="s2">import json, jsonschema, yaml</span>
-<span class="s2">schema = json.load(open(&#39;ludwig_schema.json&#39;))</span>
-<span class="s2">config = yaml.safe_load(open(&#39;my_config.yaml&#39;))</span>
+<span class="s2">schema = json.load(open('ludwig_schema.json'))</span>
+<span class="s2">config = yaml.safe_load(open('my_config.yaml'))</span>
 <span class="s2">jsonschema.validate(config, schema)</span>
-<span class="s2">print(&#39;Config is valid&#39;)</span>
-<span class="s2">&quot;</span>
+<span class="s2">print('Config is valid')</span>
+<span class="s2">"</span>
 </code></pre></div>
 <h2 id="check_install">check_install<a class="headerlink" href="#check_install" title="Permanent link">&para;</a></h2>
 <p>Verify that Ludwig is correctly installed by running a short training run on synthetic data.
@@ -7257,11 +7257,11 @@ Any missing dependency or CUDA misconfiguration will surface as an error here be
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

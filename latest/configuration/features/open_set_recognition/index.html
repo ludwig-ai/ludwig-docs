@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Open set recognition | Ludwig">
@@ -98,10 +98,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -125,7 +125,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -134,7 +134,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5454,7 +5454,7 @@ assigned to the unknown/unwanted inputs that the model should be uncertain about
 For <strong>background</strong> samples the loss maximises Shannon entropy of the output distribution,
 driving the softmax probabilities toward uniform.</p>
 <p>$$
-\mathcal{L} = \underbrace{-\log p_y}<em _text_neg-entropy="\text{neg-entropy" background="background" on="on">{\text{CE on known}} \;+\; \underbrace{\sum_k p_k \log p_k}</em>
+\mathcal{L} = \underbrace{-\log p_y}<em _text_neg-entropy background on>{\text{CE on known}} \;+\; \underbrace{\sum_k p_k \log p_k}</em>
 $$}</p>
 <h4 id="objectosphere-loss">Objectosphere Loss<a class="headerlink" href="#objectosphere-loss" title="Permanent link">&para;</a></h4>
 <p>Extends the entropic loss with a magnitude objective that creates a clear <em>norm threshold</em> for
@@ -5465,7 +5465,7 @@ unknown detection at inference time:</p>
 </ul>
 <p>$$
 \mathcal{L} =
-  \underbrace{\text{CE}(z_{\text{known}}) + \max(0,\,\xi - |z|)^2}<em _text_background="\text{background">{\text{known}} \;+\;
+  \underbrace{\text{CE}(z_{\text{known}}) + \max(0,\,\xi - |z|)^2}<em _text_background>{\text{known}} \;+\;
   \underbrace{\sum_k p_k \log p_k + \zeta\,|z|^2}</em>
 $$}</p>
 <p>After training, a sample with <code>||logits|| &lt; threshold</code> can be flagged as unknown without any
@@ -5603,17 +5603,17 @@ detection with a simple threshold.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">LudwigModel</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 
-<span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;results/my_experiment/model&quot;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"results/my_experiment/model"</span><span class="p">)</span>
 <span class="n">preds</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="n">df</span><span class="p">)</span>
 
-<span class="c1"># Column added by Ludwig&#39;s postprocessor</span>
-<span class="n">max_probs</span> <span class="o">=</span> <span class="n">preds</span><span class="p">[</span><span class="s2">&quot;label_probability&quot;</span><span class="p">]</span>
+<span class="c1"># Column added by Ludwig's postprocessor</span>
+<span class="n">max_probs</span> <span class="o">=</span> <span class="n">preds</span><span class="p">[</span><span class="s2">"label_probability"</span><span class="p">]</span>
 <span class="n">is_unknown</span> <span class="o">=</span> <span class="n">max_probs</span> <span class="o">&lt;</span> <span class="mf">0.5</span>  <span class="c1"># tune threshold on validation set</span>
 </code></pre></div>
 <h4 id="using-logit-norm-objectosphere-only">Using logit norm (Objectosphere only)<a class="headerlink" href="#using-logit-norm-objectosphere-only" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="c1"># Collect logits from the model before the softmax</span>
-<span class="n">acts</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">collect_activations</span><span class="p">(</span><span class="n">layer_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;label/decoder/logits&quot;</span><span class="p">],</span> <span class="n">dataset</span><span class="o">=</span><span class="n">df</span><span class="p">)</span>
-<span class="n">logit_norms</span> <span class="o">=</span> <span class="n">acts</span><span class="p">[</span><span class="s2">&quot;label/decoder/logits&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">acts</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">collect_activations</span><span class="p">(</span><span class="n">layer_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"label/decoder/logits"</span><span class="p">],</span> <span class="n">dataset</span><span class="o">=</span><span class="n">df</span><span class="p">)</span>
+<span class="n">logit_norms</span> <span class="o">=</span> <span class="n">acts</span><span class="p">[</span><span class="s2">"label/decoder/logits"</span><span class="p">]</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">is_unknown</span> <span class="o">=</span> <span class="n">logit_norms</span> <span class="o">&lt;</span> <span class="mf">3.0</span>  <span class="c1"># tune threshold on validation set</span>
 </code></pre></div>
 <hr />
@@ -5732,11 +5732,11 @@ https://arxiv.org/abs/1811.04110</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

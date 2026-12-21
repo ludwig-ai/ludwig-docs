@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Dataset Zoo | Ludwig">
@@ -102,10 +102,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -129,7 +129,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -138,7 +138,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5773,7 +5773,7 @@
 <p>Datasets can also be programatically imported and loaded into a Pandas DataFrame using the <code>.load()</code> method:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">reuters</span>
 
-<span class="c1"># Loads into single dataframe with a &#39;split&#39; column:</span>
+<span class="c1"># Loads into single dataframe with a 'split' column:</span>
 <span class="n">dataset_df</span> <span class="o">=</span> <span class="n">reuters</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
 
 <span class="c1"># Loads into split dataframes:</span>
@@ -5786,11 +5786,11 @@
 <span class="n">dataset_names</span> <span class="o">=</span> <span class="n">ludwig</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">()</span>
 
 <span class="c1"># Prints the description of the titanic dataset.</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">ludwig</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">describe_dataset</span><span class="p">(</span><span class="s2">&quot;titanic&quot;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ludwig</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">describe_dataset</span><span class="p">(</span><span class="s2">"titanic"</span><span class="p">))</span>
 
-<span class="n">titanic</span> <span class="o">=</span> <span class="n">ludwig</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_dataset</span><span class="p">(</span><span class="s2">&quot;titanic&quot;</span><span class="p">)</span>
+<span class="n">titanic</span> <span class="o">=</span> <span class="n">ludwig</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">get_dataset</span><span class="p">(</span><span class="s2">"titanic"</span><span class="p">)</span>
 
-<span class="c1"># Loads into single dataframe with a &#39;split&#39; column:</span>
+<span class="c1"># Loads into single dataframe with a 'split' column:</span>
 <span class="n">dataset_df</span> <span class="o">=</span> <span class="n">titanic</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
 
 <span class="c1"># Loads into split dataframes:</span>
@@ -5811,7 +5811,7 @@ directory of the training process.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">twitter_bots</span>
 
 <span class="c1"># Exports twitter bots dataset and image files to the current working directory.</span>
-<span class="n">twitter_bots</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span>
+<span class="n">twitter_bots</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="end-to-end-example">End-to-end Example<a class="headerlink" href="#end-to-end-example" title="Permanent link">&para;</a></h3>
 <p>Here's an end-to-end example of training a model using the MNIST dataset:</p>
@@ -5820,8 +5820,8 @@ directory of the training process.</p>
 
 <span class="c1"># Initializes a Ludwig model</span>
 <span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;input_features&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;image_path&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;image&quot;</span><span class="p">}],</span>
-    <span class="s2">&quot;output_features&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;label&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;category&quot;</span><span class="p">}],</span>
+    <span class="s2">"input_features"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"image_path"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"image"</span><span class="p">}],</span>
+    <span class="s2">"output_features"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"label"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"category"</span><span class="p">}],</span>
 <span class="p">}</span>
 <span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
 
@@ -5829,10 +5829,10 @@ directory of the training process.</p>
 <span class="n">training_set</span><span class="p">,</span> <span class="n">test_set</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">mnist</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">split</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="c1"># Exports the mnist image files to the current working directory.</span>
-<span class="n">mnist</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span>
+<span class="n">mnist</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
 
 <span class="c1"># Runs model training</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">training_set</span><span class="o">=</span><span class="n">training_set</span><span class="p">,</span> <span class="n">test_set</span><span class="o">=</span><span class="n">test_set</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s2">&quot;mnist_model&quot;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">training_set</span><span class="o">=</span><span class="n">training_set</span><span class="p">,</span> <span class="n">test_set</span><span class="o">=</span><span class="n">test_set</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s2">"mnist_model"</span><span class="p">)</span>
 <span class="n">train_stats</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">train_stats</span>
 </code></pre></div>
 <h3 id="dataset-splits">Dataset Splits<a class="headerlink" href="#dataset-splits" title="Permanent link">&para;</a></h3>
@@ -9137,11 +9137,11 @@ Each dataset can be loaded with <code>ludwig datasets download &lt;name&gt;</cod
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

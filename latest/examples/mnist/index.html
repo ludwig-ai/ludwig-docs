@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Image Classification | Ludwig">
@@ -102,10 +102,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -129,7 +129,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -138,7 +138,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5510,23 +5510,23 @@ This will create two pandas DataFrames.  <code>train_df</code> contains file pat
 <p><a href="../../user_guide/api/LudwigModel/">LudwigModel</a></p>
 <div class="highlight"><pre><span></span><code><span class="c1"># create Ludwig configuration dictionary</span>
 <span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
-  <span class="s1">&#39;input_features&#39;</span><span class="p">:</span> <span class="p">[</span>
+  <span class="s1">'input_features'</span><span class="p">:</span> <span class="p">[</span>
     <span class="p">{</span>
-      <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;image_path&#39;</span><span class="p">,</span>
-      <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;image&#39;</span><span class="p">,</span>
-      <span class="s1">&#39;preprocessing&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;num_processes&#39;</span><span class="p">:</span> <span class="mi">4</span><span class="p">},</span>
-      <span class="s1">&#39;encoder&#39;</span><span class="p">:</span> <span class="p">{</span>
-          <span class="s1">&#39;stacked_cnn&#39;</span><span class="p">,</span>
-          <span class="s1">&#39;conv_layers&#39;</span><span class="p">:</span> <span class="p">[</span>
-            <span class="p">{</span><span class="s1">&#39;num_filters&#39;</span><span class="p">:</span> <span class="mi">32</span><span class="p">,</span> <span class="s1">&#39;filter_size&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;pool_size&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;pool_stride&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
-            <span class="p">{</span><span class="s1">&#39;num_filters&#39;</span><span class="p">:</span> <span class="mi">64</span><span class="p">,</span> <span class="s1">&#39;filter_size&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">&#39;pool_size&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;pool_stride&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;dropout&#39;</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">}</span>
+      <span class="s1">'name'</span><span class="p">:</span> <span class="s1">'image_path'</span><span class="p">,</span>
+      <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'image'</span><span class="p">,</span>
+      <span class="s1">'preprocessing'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'num_processes'</span><span class="p">:</span> <span class="mi">4</span><span class="p">},</span>
+      <span class="s1">'encoder'</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s1">'stacked_cnn'</span><span class="p">,</span>
+          <span class="s1">'conv_layers'</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">{</span><span class="s1">'num_filters'</span><span class="p">:</span> <span class="mi">32</span><span class="p">,</span> <span class="s1">'filter_size'</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'pool_size'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'pool_stride'</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span>
+            <span class="p">{</span><span class="s1">'num_filters'</span><span class="p">:</span> <span class="mi">64</span><span class="p">,</span> <span class="s1">'filter_size'</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s1">'pool_size'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'pool_stride'</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'dropout'</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">}</span>
           <span class="p">],</span>
-         <span class="s1">&#39;fc_layers&#39;</span><span class="p">:</span> <span class="p">[{</span><span class="s1">&#39;output_size&#39;</span><span class="p">:</span> <span class="mi">128</span><span class="p">,</span> <span class="s1">&#39;dropout&#39;</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">}]</span>
+         <span class="s1">'fc_layers'</span><span class="p">:</span> <span class="p">[{</span><span class="s1">'output_size'</span><span class="p">:</span> <span class="mi">128</span><span class="p">,</span> <span class="s1">'dropout'</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">}]</span>
         <span class="p">}</span>
     <span class="p">}</span>
   <span class="p">],</span>
-  <span class="s1">&#39;output_features&#39;</span><span class="p">:</span> <span class="p">[{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;label&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;category&#39;</span><span class="p">}],</span>
-  <span class="s1">&#39;trainer&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;epochs&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">}</span>
+  <span class="s1">'output_features'</span><span class="p">:</span> <span class="p">[{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'label'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'category'</span><span class="p">}],</span>
+  <span class="s1">'trainer'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'epochs'</span><span class="p">:</span> <span class="mi">5</span><span class="p">}</span>
 <span class="p">}</span>
 
 <span class="c1"># Constructs Ludwig model from config dictionary</span>
@@ -5599,9 +5599,9 @@ This will create two pandas DataFrames.  <code>train_df</code> contains file pat
 <span class="n">confusion_matrix</span><span class="p">(</span>
     <span class="p">[</span><span class="n">test_stats</span><span class="p">],</span>
     <span class="n">model</span><span class="o">.</span><span class="n">training_set_metadata</span><span class="p">,</span>
-    <span class="s2">&quot;label&quot;</span><span class="p">,</span>
+    <span class="s2">"label"</span><span class="p">,</span>
     <span class="n">top_n_classes</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span>
-    <span class="n">model_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;&quot;</span><span class="p">],</span>
+    <span class="n">model_names</span><span class="o">=</span><span class="p">[</span><span class="s2">""</span><span class="p">],</span>
     <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -5627,7 +5627,7 @@ This will create two pandas DataFrames.  <code>train_df</code> contains file pat
 <span class="c1"># time during training.</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.visualize</span><span class="w"> </span><span class="kn">import</span> <span class="n">learning_curves</span>
 
-<span class="n">learning_curves</span><span class="p">(</span><span class="n">train_stats</span><span class="p">,</span> <span class="n">output_feature_name</span><span class="o">=</span><span class="s2">&quot;label&quot;</span><span class="p">)</span>
+<span class="n">learning_curves</span><span class="p">(</span><span class="n">train_stats</span><span class="p">,</span> <span class="n">output_feature_name</span><span class="o">=</span><span class="s2">"label"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -5806,11 +5806,11 @@ This will create two pandas DataFrames.  <code>train_df</code> contains file pat
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

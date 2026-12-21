@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Text Summarization | Ludwig">
@@ -102,10 +102,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -129,7 +129,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -138,7 +138,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5801,33 +5801,33 @@
 <div class="tabbed-block">
 <p>With config defined in a Python dict:</p>
 <div class="highlight"><pre><span></span><code><span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;input_features&quot;</span><span class="p">:</span> <span class="p">[</span>
+    <span class="s2">"input_features"</span><span class="p">:</span> <span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;article&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;text&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;encoder&quot;</span><span class="p">:</span> <span class="p">{</span>
-                <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;auto_transformer&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;pretrained_model_name_or_path&quot;</span><span class="p">:</span> <span class="s2">&quot;facebook/bart-base&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;trainable&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>  <span class="c1"># Fine-tune the full encoder</span>
-                <span class="s2">&quot;max_sequence_length&quot;</span><span class="p">:</span> <span class="mi">512</span><span class="p">,</span>  <span class="c1"># Truncate articles longer than 512 tokens</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"article"</span><span class="p">,</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"text"</span><span class="p">,</span>
+            <span class="s2">"encoder"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"auto_transformer"</span><span class="p">,</span>
+                <span class="s2">"pretrained_model_name_or_path"</span><span class="p">:</span> <span class="s2">"facebook/bart-base"</span><span class="p">,</span>
+                <span class="s2">"trainable"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>  <span class="c1"># Fine-tune the full encoder</span>
+                <span class="s2">"max_sequence_length"</span><span class="p">:</span> <span class="mi">512</span><span class="p">,</span>  <span class="c1"># Truncate articles longer than 512 tokens</span>
             <span class="p">},</span>
         <span class="p">}</span>
     <span class="p">],</span>
-    <span class="s2">&quot;output_features&quot;</span><span class="p">:</span> <span class="p">[</span>
+    <span class="s2">"output_features"</span><span class="p">:</span> <span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;highlights&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;text&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;decoder&quot;</span><span class="p">:</span> <span class="p">{</span>
-                <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;generator&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;max_new_tokens&quot;</span><span class="p">:</span> <span class="mi">128</span><span class="p">,</span>  <span class="c1"># Maximum length of generated summary</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"highlights"</span><span class="p">,</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"text"</span><span class="p">,</span>
+            <span class="s2">"decoder"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"generator"</span><span class="p">,</span>
+                <span class="s2">"max_new_tokens"</span><span class="p">:</span> <span class="mi">128</span><span class="p">,</span>  <span class="c1"># Maximum length of generated summary</span>
             <span class="p">},</span>
         <span class="p">}</span>
     <span class="p">],</span>
-    <span class="s2">&quot;trainer&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">&quot;epochs&quot;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
-        <span class="s2">&quot;batch_size&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
-        <span class="s2">&quot;gradient_accumulation_steps&quot;</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>  <span class="c1"># Effective batch size = 32</span>
-        <span class="s2">&quot;learning_rate&quot;</span><span class="p">:</span> <span class="mf">5e-5</span><span class="p">,</span>
+    <span class="s2">"trainer"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"epochs"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+        <span class="s2">"batch_size"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+        <span class="s2">"gradient_accumulation_steps"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>  <span class="c1"># Effective batch size = 32</span>
+        <span class="s2">"learning_rate"</span><span class="p">:</span> <span class="mf">5e-5</span><span class="p">,</span>
     <span class="p">},</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -5838,7 +5838,7 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">cli</label><label for="__tabbed_3_2">python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>train<span class="w"> </span>--config<span class="w"> </span>config.yaml<span class="w"> </span>--dataset<span class="w"> </span><span class="s2">&quot;ludwig://cnn_dailymail&quot;</span>
+<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>train<span class="w"> </span>--config<span class="w"> </span>config.yaml<span class="w"> </span>--dataset<span class="w"> </span><span class="s2">"ludwig://cnn_dailymail"</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -5874,7 +5874,7 @@
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>evaluate<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--model_path<span class="w"> </span>results/experiment_run/model<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--dataset<span class="w"> </span><span class="s2">&quot;ludwig://cnn_dailymail&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset<span class="w"> </span><span class="s2">"ludwig://cnn_dailymail"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--output_directory<span class="w"> </span>test_results
 </code></pre></div>
@@ -5906,7 +5906,7 @@
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.visualize</span><span class="w"> </span><span class="kn">import</span> <span class="n">learning_curves</span>
 
-<span class="n">learning_curves</span><span class="p">(</span><span class="n">train_stats</span><span class="p">,</span> <span class="n">output_feature_name</span><span class="o">=</span><span class="s2">&quot;highlights&quot;</span><span class="p">)</span>
+<span class="n">learning_curves</span><span class="p">(</span><span class="n">train_stats</span><span class="p">,</span> <span class="n">output_feature_name</span><span class="o">=</span><span class="s2">"highlights"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -5917,8 +5917,8 @@
 <div class="tabbed-block">
 <p>Create <code>articles_to_summarize.csv</code>:</p>
 <div class="highlight"><pre><span></span><code>article
-&quot;Scientists at MIT have developed a new battery technology that could store ten times more energy than conventional lithium-ion batteries. The breakthrough, published in Nature Energy, uses a sulfur-based electrolyte...&quot;
-&quot;The Federal Reserve raised interest rates by 25 basis points on Wednesday, the ninth consecutive increase since March 2022. Chair Jerome Powell signaled that further increases may be necessary...&quot;
+"Scientists at MIT have developed a new battery technology that could store ten times more energy than conventional lithium-ion batteries. The breakthrough, published in Nature Energy, uses a sulfur-based electrolyte..."
+"The Federal Reserve raised interest rates by 25 basis points on Wednesday, the ninth consecutive increase since March 2022. Chair Jerome Powell signaled that further increases may be necessary..."
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>predict<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--model_path<span class="w"> </span>results/experiment_run/model<span class="w"> </span><span class="se">\</span>
@@ -5931,15 +5931,15 @@
 
 <span class="n">articles_to_summarize</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
     <span class="p">{</span>
-        <span class="s2">&quot;article&quot;</span><span class="p">:</span> <span class="p">[</span>
-            <span class="s2">&quot;Scientists at MIT have developed a new battery technology that could store ten times more energy...&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;The Federal Reserve raised interest rates by 25 basis points on Wednesday...&quot;</span><span class="p">,</span>
+        <span class="s2">"article"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"Scientists at MIT have developed a new battery technology that could store ten times more energy..."</span><span class="p">,</span>
+            <span class="s2">"The Federal Reserve raised interest rates by 25 basis points on Wednesday..."</span><span class="p">,</span>
         <span class="p">]</span>
     <span class="p">}</span>
 <span class="p">)</span>
 
 <span class="n">predictions</span><span class="p">,</span> <span class="n">output_directory</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">articles_to_summarize</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">predictions</span><span class="p">[[</span><span class="s2">&quot;highlights_predictions&quot;</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predictions</span><span class="p">[[</span><span class="s2">"highlights_predictions"</span><span class="p">]])</span>
 </code></pre></div>
 </div>
 </div>
@@ -6227,11 +6227,11 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

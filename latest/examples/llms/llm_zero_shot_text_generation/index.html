@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Zero-shot batch inference for text generation | Ludwig">
@@ -102,10 +102,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -129,7 +129,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -138,7 +138,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5319,11 +5319,11 @@ responses for a simple list of questions and answers dataset.</p>
 <h3 id="sample-code">Sample code<a class="headerlink" href="#sample-code" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">This is a simple example of how to load an LLM from huggingface to generate text</span>
 <span class="sd">responses for a simple list of questions and answers dataset.</span>
 <span class="sd">This example uses the `facebook/opt-350m` model as the base LLM model.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="c1"># Import required libraries</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
@@ -5335,34 +5335,34 @@ responses for a simple list of questions and answers dataset.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">LudwigModel</span>
 
 <span class="c1"># clean out prior results</span>
-<span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="s2">&quot;./results&quot;</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="s2">"./results"</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="n">qa_pairs</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the capital of Uzbekistan?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;Tashkent&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;Who is the founder of Microsoft?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;Bill Gates&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the tallest building in the world?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;Burj Khalifa&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the currency of Brazil?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;Real&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the boiling point of mercury in Celsius?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;-38.83&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the most commonly spoken language in the world?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;Mandarin&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the diameter of the Earth?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;12,742 km&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s1">&#39;Who wrote the novel &quot;1984&quot;?&#39;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;George Orwell&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the name of the largest moon of Neptune?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;Triton&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the speed of light in meters per second?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;299,792,458 m/s&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the smallest country in Africa by land area?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;Seychelles&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the largest organ in the human body?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;Skin&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s1">&#39;Who directed the film &quot;The Godfather&quot;?&#39;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;Francis Ford Coppola&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the name of the smallest planet in our solar system?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;Mercury&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the largest lake in Africa?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;Lake Victoria&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the smallest country in Asia by land area?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;Maldives&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;Who is the current president of Russia?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;Vladimir Putin&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the chemical symbol for gold?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;Au&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the name of the famous Swiss mountain known for skiing?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;The Matterhorn&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;Question&quot;</span><span class="p">:</span> <span class="s2">&quot;What is the largest flower in the world?&quot;</span><span class="p">,</span> <span class="s2">&quot;Answer&quot;</span><span class="p">:</span> <span class="s2">&quot;Rafflesia arnoldii&quot;</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the capital of Uzbekistan?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"Tashkent"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"Who is the founder of Microsoft?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"Bill Gates"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the tallest building in the world?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"Burj Khalifa"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the currency of Brazil?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"Real"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the boiling point of mercury in Celsius?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"-38.83"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the most commonly spoken language in the world?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"Mandarin"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the diameter of the Earth?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"12,742 km"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s1">'Who wrote the novel "1984"?'</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"George Orwell"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the name of the largest moon of Neptune?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"Triton"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the speed of light in meters per second?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"299,792,458 m/s"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the smallest country in Africa by land area?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"Seychelles"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the largest organ in the human body?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"Skin"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s1">'Who directed the film "The Godfather"?'</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"Francis Ford Coppola"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the name of the smallest planet in our solar system?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"Mercury"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the largest lake in Africa?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"Lake Victoria"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the smallest country in Asia by land area?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"Maldives"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"Who is the current president of Russia?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"Vladimir Putin"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the chemical symbol for gold?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"Au"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the name of the famous Swiss mountain known for skiing?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"The Matterhorn"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"Question"</span><span class="p">:</span> <span class="s2">"What is the largest flower in the world?"</span><span class="p">,</span> <span class="s2">"Answer"</span><span class="p">:</span> <span class="s2">"Rafflesia arnoldii"</span><span class="p">},</span>
 <span class="p">]</span>
 
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">qa_pairs</span><span class="p">)</span>
 
-<span class="n">config</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="s2">"""</span>
 <span class="s2">        input_features:</span>
 <span class="s2">            - name: Question</span>
 <span class="s2">              type: text</span>
@@ -5377,14 +5377,14 @@ responses for a simple list of questions and answers dataset.</p>
 <span class="s2">            num_beams: 4</span>
 <span class="s2">            max_new_tokens: 5</span>
 <span class="s2">        base_model: facebook/opt-350m</span>
-<span class="s2">    &quot;&quot;&quot;</span><span class="p">)</span>
+<span class="s2">    """</span><span class="p">)</span>
 
 <span class="c1"># Define Ludwig model object that drives model training</span>
 <span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span> <span class="n">logging_level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
 
 <span class="c1"># initiate model training</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
-    <span class="n">dataset</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">experiment_name</span><span class="o">=</span><span class="s2">&quot;simple_experiment&quot;</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s2">&quot;simple_model&quot;</span><span class="p">,</span> <span class="n">skip_save_processed_input</span><span class="o">=</span><span class="kc">True</span>
+    <span class="n">dataset</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">experiment_name</span><span class="o">=</span><span class="s2">"simple_experiment"</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s2">"simple_model"</span><span class="p">,</span> <span class="n">skip_save_processed_input</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
 <span class="n">train_stats</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">train_stats</span>
 <span class="n">preprocessed_data</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">preprocessed_data</span>
@@ -5546,11 +5546,11 @@ responses for a simple list of questions and answers dataset.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

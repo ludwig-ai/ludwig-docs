@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="AutoML | Ludwig">
@@ -102,10 +102,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -129,7 +129,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -138,7 +138,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5375,14 +5375,14 @@ which can be inspected manually or post-processed by various Ludwig visualizatio
 <span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.utils.dataset_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_repeatable_train_val_test_split</span>
 
 <span class="n">mushroom_df</span> <span class="o">=</span> <span class="n">mushroom_edibility</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
-<span class="n">mushroom_edibility_df</span> <span class="o">=</span> <span class="n">get_repeatable_train_val_test_split</span><span class="p">(</span><span class="n">mushroom_df</span><span class="p">,</span> <span class="s2">&quot;class&quot;</span><span class="p">,</span> <span class="n">random_seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">mushroom_edibility_df</span> <span class="o">=</span> <span class="n">get_repeatable_train_val_test_split</span><span class="p">(</span><span class="n">mushroom_df</span><span class="p">,</span> <span class="s2">"class"</span><span class="p">,</span> <span class="n">random_seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
 
 <span class="n">auto_train_results</span> <span class="o">=</span> <span class="n">auto_train</span><span class="p">(</span>
     <span class="n">dataset</span><span class="o">=</span><span class="n">mushroom_edibility_df</span><span class="p">,</span>
-    <span class="n">target</span><span class="o">=</span><span class="s2">&quot;class&quot;</span><span class="p">,</span>
+    <span class="n">target</span><span class="o">=</span><span class="s2">"class"</span><span class="p">,</span>
     <span class="n">time_limit_s</span><span class="o">=</span><span class="mi">7200</span><span class="p">,</span>
     <span class="n">tune_for_memory</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">user_config</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;preprocessing&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;split&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;column&quot;</span><span class="p">:</span> <span class="s2">&quot;split&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;fixed&quot;</span><span class="p">}}},</span>
+    <span class="n">user_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"preprocessing"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"split"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"column"</span><span class="p">:</span> <span class="s2">"split"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"fixed"</span><span class="p">}}},</span>
 <span class="p">)</span>
 
 <span class="n">pprint</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="n">auto_train_results</span><span class="p">)</span>
@@ -5399,14 +5399,14 @@ A simple example of its invocation:</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.utils.dataset_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_repeatable_train_val_test_split</span>
 
 <span class="n">mushroom_df</span> <span class="o">=</span> <span class="n">mushroom_edibility</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
-<span class="n">mushroom_edibility_df</span> <span class="o">=</span> <span class="n">get_repeatable_train_val_test_split</span><span class="p">(</span><span class="n">mushroom_df</span><span class="p">,</span> <span class="s2">&quot;class&quot;</span><span class="p">,</span> <span class="n">random_seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">mushroom_edibility_df</span> <span class="o">=</span> <span class="n">get_repeatable_train_val_test_split</span><span class="p">(</span><span class="n">mushroom_df</span><span class="p">,</span> <span class="s2">"class"</span><span class="p">,</span> <span class="n">random_seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
 
 <span class="n">auto_config</span> <span class="o">=</span> <span class="n">create_auto_config</span><span class="p">(</span>
     <span class="n">dataset</span><span class="o">=</span><span class="n">mushroom_edibility_df</span><span class="p">,</span>
-    <span class="n">target</span><span class="o">=</span><span class="s2">&quot;class&quot;</span><span class="p">,</span>
+    <span class="n">target</span><span class="o">=</span><span class="s2">"class"</span><span class="p">,</span>
     <span class="n">time_limit_s</span><span class="o">=</span><span class="mi">7200</span><span class="p">,</span>
     <span class="n">tune_for_memory</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">user_config</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;preprocessing&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;split&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;column&quot;</span><span class="p">:</span> <span class="s2">&quot;split&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;fixed&quot;</span><span class="p">}}},</span>
+    <span class="n">user_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"preprocessing"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"split"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"column"</span><span class="p">:</span> <span class="s2">"split"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"fixed"</span><span class="p">}}},</span>
 <span class="p">)</span>
 
 <span class="n">pprint</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="n">auto_config</span><span class="p">)</span>
@@ -5427,16 +5427,16 @@ type <code>category</code>, to override the Ludwig AutoML type detection systemâ
 <span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.utils.dataset_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_repeatable_train_val_test_split</span>
 
 <span class="n">walmart_df</span> <span class="o">=</span> <span class="n">walmart_recruiting</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
-<span class="n">walmart_recruiting_df</span> <span class="o">=</span> <span class="n">get_repeatable_train_val_test_split</span><span class="p">(</span><span class="n">walmart_df</span><span class="p">,</span> <span class="s2">&quot;TripType&quot;</span><span class="p">,</span> <span class="n">random_seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">walmart_recruiting_df</span> <span class="o">=</span> <span class="n">get_repeatable_train_val_test_split</span><span class="p">(</span><span class="n">walmart_df</span><span class="p">,</span> <span class="s2">"TripType"</span><span class="p">,</span> <span class="n">random_seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
 
 <span class="n">auto_train_results</span> <span class="o">=</span> <span class="n">auto_train</span><span class="p">(</span>
     <span class="n">dataset</span><span class="o">=</span><span class="n">walmart_recruiting_df</span><span class="p">,</span>
-    <span class="n">target</span><span class="o">=</span><span class="s2">&quot;TripType&quot;</span><span class="p">,</span>
+    <span class="n">target</span><span class="o">=</span><span class="s2">"TripType"</span><span class="p">,</span>
     <span class="n">time_limit_s</span><span class="o">=</span><span class="mi">3600</span><span class="p">,</span>
     <span class="n">tune_for_memory</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">user_config</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;output_features&quot;</span><span class="p">:</span> <span class="p">[{</span><span class="s2">&quot;column&quot;</span><span class="p">:</span> <span class="s2">&quot;TripType&quot;</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;TripType&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;category&quot;</span><span class="p">}],</span>
-        <span class="s2">&quot;preprocessing&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;split&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;column&quot;</span><span class="p">:</span> <span class="s2">&quot;split&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;fixed&quot;</span><span class="p">}},</span>
+        <span class="s2">"output_features"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"column"</span><span class="p">:</span> <span class="s2">"TripType"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"TripType"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"category"</span><span class="p">}],</span>
+        <span class="s2">"preprocessing"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"split"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"column"</span><span class="p">:</span> <span class="s2">"split"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"fixed"</span><span class="p">}},</span>
     <span class="p">},</span>
 <span class="p">)</span>
 
@@ -5453,16 +5453,16 @@ rather than minimal loss of all combined output features, which is the default.<
 <span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.utils.dataset_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_repeatable_train_val_test_split</span>
 
 <span class="n">mushroom_df</span> <span class="o">=</span> <span class="n">mushroom_edibility</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
-<span class="n">mushroom_edibility_df</span> <span class="o">=</span> <span class="n">get_repeatable_train_val_test_split</span><span class="p">(</span><span class="n">mushroom_df</span><span class="p">,</span> <span class="s2">&quot;class&quot;</span><span class="p">,</span> <span class="n">random_seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">mushroom_edibility_df</span> <span class="o">=</span> <span class="n">get_repeatable_train_val_test_split</span><span class="p">(</span><span class="n">mushroom_df</span><span class="p">,</span> <span class="s2">"class"</span><span class="p">,</span> <span class="n">random_seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
 
 <span class="n">auto_train_results</span> <span class="o">=</span> <span class="n">auto_train</span><span class="p">(</span>
     <span class="n">dataset</span><span class="o">=</span><span class="n">mushroom_edibility_df</span><span class="p">,</span>
-    <span class="n">target</span><span class="o">=</span><span class="s2">&quot;class&quot;</span><span class="p">,</span>
+    <span class="n">target</span><span class="o">=</span><span class="s2">"class"</span><span class="p">,</span>
     <span class="n">time_limit_s</span><span class="o">=</span><span class="mi">3600</span><span class="p">,</span>
     <span class="n">tune_for_memory</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">user_config</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;hyperopt&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;goal&quot;</span><span class="p">:</span> <span class="s2">&quot;maximize&quot;</span><span class="p">,</span> <span class="s2">&quot;metric&quot;</span><span class="p">:</span> <span class="s2">&quot;accuracy&quot;</span><span class="p">,</span> <span class="s2">&quot;output_feature&quot;</span><span class="p">:</span> <span class="s2">&quot;class&quot;</span><span class="p">},</span>
-        <span class="s2">&quot;preprocessing&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;split&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;column&quot;</span><span class="p">:</span> <span class="s2">&quot;split&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;fixed&quot;</span><span class="p">}},</span>
+        <span class="s2">"hyperopt"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"goal"</span><span class="p">:</span> <span class="s2">"maximize"</span><span class="p">,</span> <span class="s2">"metric"</span><span class="p">:</span> <span class="s2">"accuracy"</span><span class="p">,</span> <span class="s2">"output_feature"</span><span class="p">:</span> <span class="s2">"class"</span><span class="p">},</span>
+        <span class="s2">"preprocessing"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"split"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"column"</span><span class="p">:</span> <span class="s2">"split"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"fixed"</span><span class="p">}},</span>
     <span class="p">},</span>
 <span class="p">)</span>
 
@@ -5621,11 +5621,11 @@ rather than minimal loss of all combined output features, which is the default.<
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

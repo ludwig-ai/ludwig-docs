@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Multi-Adapter PEFT | Ludwig">
@@ -102,10 +102,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -129,7 +129,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -138,7 +138,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5509,7 +5509,7 @@ combination. The merged model handles both tasks without any accuracy degradatio
 <p>For the full user guide see <a href="../../user_guide/llms/multi_adapter/">Multi-Adapter PEFT</a>.</p>
 <hr />
 <h3 id="setup">Setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;ludwig[llm]&quot;</span>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"ludwig[llm]"</span>
 </code></pre></div>
 <hr />
 <h3 id="dataset-preparation">Dataset preparation<a class="headerlink" href="#dataset-preparation" title="Permanent link">&para;</a></h3>
@@ -5519,48 +5519,48 @@ combination. The merged model handles both tasks without any accuracy degradatio
 <span class="c1"># Sentiment dataset: text → positive/negative/neutral</span>
 <span class="n">sentiment_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
     <span class="p">{</span>
-        <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="p">[</span>
-            <span class="s2">&quot;This product is amazing!&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Terrible experience.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;It&#39;s okay, nothing special.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Best purchase I&#39;ve ever made!&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Very disappointed.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Decent quality for the price.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Absolutely love it!&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Would not buy again.&quot;</span><span class="p">,</span>
+        <span class="s2">"text"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"This product is amazing!"</span><span class="p">,</span>
+            <span class="s2">"Terrible experience."</span><span class="p">,</span>
+            <span class="s2">"It's okay, nothing special."</span><span class="p">,</span>
+            <span class="s2">"Best purchase I've ever made!"</span><span class="p">,</span>
+            <span class="s2">"Very disappointed."</span><span class="p">,</span>
+            <span class="s2">"Decent quality for the price."</span><span class="p">,</span>
+            <span class="s2">"Absolutely love it!"</span><span class="p">,</span>
+            <span class="s2">"Would not buy again."</span><span class="p">,</span>
         <span class="p">]</span>
         <span class="o">*</span> <span class="mi">50</span><span class="p">,</span>
-        <span class="s2">&quot;sentiment&quot;</span><span class="p">:</span> <span class="p">[</span>
-            <span class="s2">&quot;positive&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;negative&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;neutral&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;positive&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;negative&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;neutral&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;positive&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;negative&quot;</span><span class="p">,</span>
+        <span class="s2">"sentiment"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"positive"</span><span class="p">,</span>
+            <span class="s2">"negative"</span><span class="p">,</span>
+            <span class="s2">"neutral"</span><span class="p">,</span>
+            <span class="s2">"positive"</span><span class="p">,</span>
+            <span class="s2">"negative"</span><span class="p">,</span>
+            <span class="s2">"neutral"</span><span class="p">,</span>
+            <span class="s2">"positive"</span><span class="p">,</span>
+            <span class="s2">"negative"</span><span class="p">,</span>
         <span class="p">]</span>
         <span class="o">*</span> <span class="mi">50</span><span class="p">,</span>
     <span class="p">}</span>
 <span class="p">)</span>
-<span class="n">sentiment_data</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">&quot;sentiment.csv&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">sentiment_data</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"sentiment.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
 <span class="c1"># Topic dataset: text → tech/sports/politics</span>
 <span class="n">topic_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
     <span class="p">{</span>
-        <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="p">[</span>
-            <span class="s2">&quot;The new GPU delivers record performance.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;The team won the championship.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Parliament passed the new bill.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;AI model breaks benchmark records.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;The quarterback threw for 400 yards.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;New tax legislation signed into law.&quot;</span><span class="p">,</span>
+        <span class="s2">"text"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"The new GPU delivers record performance."</span><span class="p">,</span>
+            <span class="s2">"The team won the championship."</span><span class="p">,</span>
+            <span class="s2">"Parliament passed the new bill."</span><span class="p">,</span>
+            <span class="s2">"AI model breaks benchmark records."</span><span class="p">,</span>
+            <span class="s2">"The quarterback threw for 400 yards."</span><span class="p">,</span>
+            <span class="s2">"New tax legislation signed into law."</span><span class="p">,</span>
         <span class="p">]</span>
         <span class="o">*</span> <span class="mi">50</span><span class="p">,</span>
-        <span class="s2">&quot;topic&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;tech&quot;</span><span class="p">,</span> <span class="s2">&quot;sports&quot;</span><span class="p">,</span> <span class="s2">&quot;politics&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span>
+        <span class="s2">"topic"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"tech"</span><span class="p">,</span> <span class="s2">"sports"</span><span class="p">,</span> <span class="s2">"politics"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span>
     <span class="p">}</span>
 <span class="p">)</span>
-<span class="n">topic_data</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">&quot;topics.csv&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">topic_data</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"topics.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <hr />
 <h3 id="adapter-1-sentiment">Adapter 1: Sentiment<a class="headerlink" href="#adapter-1-sentiment" title="Permanent link">&para;</a></h3>
@@ -5574,7 +5574,7 @@ combination. The merged model handles both tasks without any accuracy degradatio
 <span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lora</span>
 <span class="w">      </span><span class="nt">r</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
 <span class="w">      </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
-<span class="w">      </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;q_proj&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;v_proj&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"q_proj"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"v_proj"</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="nt">active</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sentiment</span>
 
 <span class="nt">input_features</span><span class="p">:</span>
@@ -5610,7 +5610,7 @@ combination. The merged model handles both tasks without any accuracy degradatio
 <span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lora</span>
 <span class="w">      </span><span class="nt">r</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
 <span class="w">      </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
-<span class="w">      </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;q_proj&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;v_proj&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"q_proj"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"v_proj"</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="nt">active</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">topic</span>
 
 <span class="nt">input_features</span><span class="p">:</span>
@@ -5660,30 +5660,30 @@ combination. The merged model handles both tasks without any accuracy degradatio
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">LudwigModel</span>
 
 <span class="c1"># Load sentiment model and add topic adapter weights</span>
-<span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;sentiment_model/experiment_run/model&quot;</span><span class="p">)</span>
-<span class="c1"># (In practice, load adapters programmatically via PEFT&#39;s load_adapter)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"sentiment_model/experiment_run/model"</span><span class="p">)</span>
+<span class="c1"># (In practice, load adapters programmatically via PEFT's load_adapter)</span>
 
 <span class="c1"># Or configure and load merged model directly</span>
-<span class="n">merged_model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="s2">&quot;merged_adapter.yaml&quot;</span><span class="p">)</span>
+<span class="n">merged_model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="s2">"merged_adapter.yaml"</span><span class="p">)</span>
 </code></pre></div>
 <hr />
 <h3 id="evaluating-the-merged-model">Evaluating the merged model<a class="headerlink" href="#evaluating-the-merged-model" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">LudwigModel</span>
 
-<span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;merged_model/experiment_run/model&quot;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"merged_model/experiment_run/model"</span><span class="p">)</span>
 <span class="n">peft_model</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">model</span>
 
 <span class="c1"># Test sentiment</span>
-<span class="n">peft_model</span><span class="o">.</span><span class="n">set_adapter</span><span class="p">(</span><span class="s2">&quot;sentiment_topic_merged&quot;</span><span class="p">)</span>
-<span class="n">test_sentiment</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;This is fantastic!&quot;</span><span class="p">,</span> <span class="s2">&quot;I hate it.&quot;</span><span class="p">]})</span>
+<span class="n">peft_model</span><span class="o">.</span><span class="n">set_adapter</span><span class="p">(</span><span class="s2">"sentiment_topic_merged"</span><span class="p">)</span>
+<span class="n">test_sentiment</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"text"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"This is fantastic!"</span><span class="p">,</span> <span class="s2">"I hate it."</span><span class="p">]})</span>
 <span class="n">preds</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="n">test_sentiment</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Sentiment:&quot;</span><span class="p">,</span> <span class="n">preds</span><span class="p">[</span><span class="s2">&quot;sentiment_predictions&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sentiment:"</span><span class="p">,</span> <span class="n">preds</span><span class="p">[</span><span class="s2">"sentiment_predictions"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
 
 <span class="c1"># Test topic</span>
-<span class="n">test_topic</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;New processor breaks speed records.&quot;</span><span class="p">,</span> <span class="s2">&quot;Team wins playoff game.&quot;</span><span class="p">]})</span>
+<span class="n">test_topic</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"text"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"New processor breaks speed records."</span><span class="p">,</span> <span class="s2">"Team wins playoff game."</span><span class="p">]})</span>
 <span class="n">preds</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="n">test_topic</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Topic:&quot;</span><span class="p">,</span> <span class="n">preds</span><span class="p">[</span><span class="s2">&quot;topic_predictions&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Topic:"</span><span class="p">,</span> <span class="n">preds</span><span class="p">[</span><span class="s2">"topic_predictions"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
 </code></pre></div>
 <hr />
 <h3 id="combination-strategy-comparison">Combination strategy comparison<a class="headerlink" href="#combination-strategy-comparison" title="Permanent link">&para;</a></h3>
@@ -5875,11 +5875,11 @@ combination. The merged model handles both tasks without any accuracy degradatio
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

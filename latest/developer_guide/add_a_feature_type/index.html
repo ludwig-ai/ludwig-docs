@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Add a Feature Type | Ludwig">
@@ -102,10 +102,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -129,7 +129,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -138,7 +138,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5695,7 +5695,7 @@
 <hr />
 <h3 id="step-1-define-the-constant">Step 1 — Define the constant<a class="headerlink" href="#step-1-define-the-constant" title="Permanent link">&para;</a></h3>
 <p>Add the type string to <code>ludwig/constants.py</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="n">WIDGET</span> <span class="o">=</span> <span class="s2">&quot;widget&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="n">WIDGET</span> <span class="o">=</span> <span class="s2">"widget"</span>
 </code></pre></div>
 <hr />
 <h3 id="step-2-write-the-schema-file">Step 2 — Write the schema file<a class="headerlink" href="#step-2-write-the-schema-file" title="Permanent link">&para;</a></h3>
@@ -5732,7 +5732,7 @@
     <span class="n">encoder</span><span class="p">:</span> <span class="n">BaseEncoderConfig</span> <span class="o">=</span> <span class="n">EncoderDataclassField</span><span class="p">(</span>
         <span class="n">MODEL_ECD</span><span class="p">,</span>
         <span class="n">feature_type</span><span class="o">=</span><span class="n">WIDGET</span><span class="p">,</span>
-        <span class="n">default</span><span class="o">=</span><span class="s2">&quot;dense&quot;</span><span class="p">,</span>  <span class="c1"># default encoder for this type</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">"dense"</span><span class="p">,</span>  <span class="c1"># default encoder for this type</span>
     <span class="p">)</span>
 
 
@@ -5745,7 +5745,7 @@
 
 <span class="k">class</span><span class="w"> </span><span class="nc">WidgetOutputFeatureConfig</span><span class="p">(</span><span class="n">WidgetOutputFeatureConfigMixin</span><span class="p">,</span> <span class="n">BaseOutputFeatureConfig</span><span class="p">):</span>
     <span class="nb">type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">schema_utils</span><span class="o">.</span><span class="n">ProtectedString</span><span class="p">(</span><span class="n">WIDGET</span><span class="p">)</span>
-    <span class="n">default_validation_metric</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;some_metric&quot;</span>
+    <span class="n">default_validation_metric</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"some_metric"</span>
 
 
 <span class="nd">@ecd_output_config_registry</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">WIDGET</span><span class="p">)</span>
@@ -5780,7 +5780,7 @@
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_WidgetPreprocessing</span><span class="p">(</span><span class="n">BasePreprocessingModule</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Runs inside the model graph during inference to preprocess raw input.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Runs inside the model graph during inference to preprocess raw input."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">metadata</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">preprocessing_config</span><span class="p">,</span> <span class="n">is_input_feature</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
@@ -5799,7 +5799,7 @@
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">cast_column</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">backend</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Cast the raw DataFrame column to the expected dtype.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Cast the raw DataFrame column to the expected dtype."""</span>
         <span class="k">return</span> <span class="n">column</span>
 
     <span class="nd">@staticmethod</span>
@@ -5812,23 +5812,23 @@
         <span class="n">backend</span><span class="p">,</span>
         <span class="n">skip_save_processed_input</span><span class="p">,</span>
     <span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Populate proc_df[feature_config[PROC_COLUMN]] with preprocessed values.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Populate proc_df[feature_config[PROC_COLUMN]] with preprocessed values."""</span>
         <span class="n">proc_df</span><span class="p">[</span><span class="n">feature_config</span><span class="p">[</span><span class="n">PROC_COLUMN</span><span class="p">]]</span> <span class="o">=</span> <span class="n">input_df</span><span class="p">[</span><span class="n">feature_config</span><span class="p">[</span><span class="n">COLUMN</span><span class="p">]]</span><span class="o">.</span><span class="n">values</span>
         <span class="k">return</span> <span class="n">proc_df</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">fill_missing_values</span><span class="p">(</span><span class="n">feature_config</span><span class="p">,</span> <span class="n">input_df</span><span class="p">,</span> <span class="n">backend</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Replace NaN/None with a fill value appropriate for this type.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Replace NaN/None with a fill value appropriate for this type."""</span>
         <span class="k">return</span> <span class="n">input_df</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">feature_meta</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">preprocessing_parameters</span><span class="p">,</span> <span class="n">backend</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Compute and return the training-set-level metadata dict for this feature.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Compute and return the training-set-level metadata dict for this feature."""</span>
         <span class="k">return</span> <span class="p">{}</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_preprocessing_module</span><span class="p">(</span><span class="n">feature_config</span><span class="p">,</span> <span class="n">metadata</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Return the _WidgetPreprocessing module for use during inference.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Return the _WidgetPreprocessing module for use during inference."""</span>
         <span class="k">return</span> <span class="n">_WidgetPreprocessing</span><span class="p">(</span><span class="n">metadata</span><span class="p">,</span> <span class="n">feature_config</span><span class="o">.</span><span class="n">preprocessing</span><span class="p">)</span>
 </code></pre></div>
 <h4 id="inputfeature-class">InputFeature class<a class="headerlink" href="#inputfeature-class" title="Permanent link">&para;</a></h4>
@@ -5848,7 +5848,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="k">assert</span> <span class="n">inputs</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">torch</span><span class="o">.</span><span class="n">float32</span>
         <span class="n">encoder_output</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">encoder_obj</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;encoder_output&quot;</span><span class="p">:</span> <span class="n">encoder_output</span><span class="p">}</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"encoder_output"</span><span class="p">:</span> <span class="n">encoder_output</span><span class="p">}</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">input_dtype</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -5897,7 +5897,7 @@
 
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">update_config_with_metadata</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">feature_config</span><span class="p">,</span> <span class="n">feature_metadata</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-        <span class="n">feature_config</span><span class="o">.</span><span class="n">input_size</span> <span class="o">=</span> <span class="n">feature_metadata</span><span class="p">[</span><span class="s2">&quot;input_size&quot;</span><span class="p">]</span>
+        <span class="n">feature_config</span><span class="o">.</span><span class="n">input_size</span> <span class="o">=</span> <span class="n">feature_metadata</span><span class="p">[</span><span class="s2">"input_size"</span><span class="p">]</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_schema_cls</span><span class="p">():</span>
@@ -5909,7 +5909,7 @@
 
 <span class="k">class</span><span class="w"> </span><span class="nc">_WidgetPredict</span><span class="p">(</span><span class="n">PredictModule</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">feature_name</span><span class="p">):</span>
-        <span class="n">logits</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">LOGITS</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span>
+        <span class="n">logits</span> <span class="o">=</span> <span class="n">inputs</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">feature_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">LOGITS</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
         <span class="n">predictions</span> <span class="o">=</span> <span class="p">(</span><span class="n">logits</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
         <span class="k">return</span> <span class="p">{</span><span class="n">PREDICTIONS</span><span class="p">:</span> <span class="n">predictions</span><span class="p">,</span> <span class="n">LOGITS</span><span class="p">:</span> <span class="n">logits</span><span class="p">}</span>
 </code></pre></div>
@@ -6121,11 +6121,11 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

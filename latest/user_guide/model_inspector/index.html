@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Model Inspector | Ludwig">
@@ -102,10 +102,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -129,7 +129,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -138,7 +138,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5542,7 +5542,7 @@ requiring you to interact with raw PyTorch module trees.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">LudwigModel</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.model_inspector</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelInspector</span>
 
-<span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;results/experiment_run/model&quot;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"results/experiment_run/model"</span><span class="p">)</span>
 
 <span class="n">inspector</span> <span class="o">=</span> <span class="n">ModelInspector</span><span class="p">(</span>
     <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">model</span><span class="p">,</span>
@@ -5556,15 +5556,15 @@ architecture information:</p>
 <div class="highlight"><pre><span></span><code><span class="n">summary</span> <span class="o">=</span> <span class="n">inspector</span><span class="o">.</span><span class="n">model_summary</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span>
 <span class="c1"># {</span>
-<span class="c1">#   &#39;total_parameters&#39;: 4_831_042,</span>
-<span class="c1">#   &#39;trainable_parameters&#39;: 4_831_042,</span>
-<span class="c1">#   &#39;frozen_parameters&#39;: 0,</span>
-<span class="c1">#   &#39;model_size_mb&#39;: 18.43,</span>
-<span class="c1">#   &#39;layer_counts&#39;: {&#39;Linear&#39;: 24, &#39;LayerNorm&#39;: 8, &#39;ReLU&#39;: 12, ...},</span>
-<span class="c1">#   &#39;model_type&#39;: &#39;ecd&#39;,</span>
-<span class="c1">#   &#39;combiner_type&#39;: &#39;concat&#39;,</span>
-<span class="c1">#   &#39;num_input_features&#39;: 5,</span>
-<span class="c1">#   &#39;num_output_features&#39;: 2,</span>
+<span class="c1">#   'total_parameters': 4_831_042,</span>
+<span class="c1">#   'trainable_parameters': 4_831_042,</span>
+<span class="c1">#   'frozen_parameters': 0,</span>
+<span class="c1">#   'model_size_mb': 18.43,</span>
+<span class="c1">#   'layer_counts': {'Linear': 24, 'LayerNorm': 8, 'ReLU': 12, ...},</span>
+<span class="c1">#   'model_type': 'ecd',</span>
+<span class="c1">#   'combiner_type': 'concat',</span>
+<span class="c1">#   'num_input_features': 5,</span>
+<span class="c1">#   'num_output_features': 2,</span>
 <span class="c1"># }</span>
 </code></pre></div>
 <table>
@@ -5620,11 +5620,11 @@ weight analysis, debugging gradient flow, or building custom interpretability to
 <span class="n">weights</span> <span class="o">=</span> <span class="n">inspector</span><span class="o">.</span><span class="n">collect_weights</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">weights</span><span class="p">[:</span><span class="mi">5</span><span class="p">]:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
-<span class="c1"># {&#39;name&#39;: &#39;input_features.text.encoder.weight&#39;, &#39;shape&#39;: [256, 128],</span>
-<span class="c1">#  &#39;dtype&#39;: &#39;torch.float32&#39;, &#39;requires_grad&#39;: True, &#39;num_elements&#39;: 32768}</span>
+<span class="c1"># {'name': 'input_features.text.encoder.weight', 'shape': [256, 128],</span>
+<span class="c1">#  'dtype': 'torch.float32', 'requires_grad': True, 'num_elements': 32768}</span>
 
 <span class="c1"># Specific parameters by name</span>
-<span class="n">encoder_weights</span> <span class="o">=</span> <span class="n">inspector</span><span class="o">.</span><span class="n">collect_weights</span><span class="p">(</span><span class="n">tensor_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;input_features.text.encoder.weight&quot;</span><span class="p">])</span>
+<span class="n">encoder_weights</span> <span class="o">=</span> <span class="n">inspector</span><span class="o">.</span><span class="n">collect_weights</span><span class="p">(</span><span class="n">tensor_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"input_features.text.encoder.weight"</span><span class="p">])</span>
 </code></pre></div>
 <p>Each entry is a dict with:</p>
 <table>
@@ -5669,7 +5669,7 @@ This is a rough proxy — for rigorous feature importance use SHAP or Ludwig's
 <code>explain</code> module.</p>
 <div class="highlight"><pre><span></span><code><span class="n">importance</span> <span class="o">=</span> <span class="n">inspector</span><span class="o">.</span><span class="n">feature_importance_proxy</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">importance</span><span class="p">)</span>
-<span class="c1"># {&#39;text_description&#39;: 0.92, &#39;age&#39;: 0.45, &#39;income&#39;: 1.0, &#39;category_col&#39;: 0.31}</span>
+<span class="c1"># {'text_description': 0.92, 'age': 0.45, 'income': 1.0, 'category_col': 0.31}</span>
 </code></pre></div>
 <p>Scores are normalized to <code>[0, 1]</code>. Higher means the encoder has larger weight magnitudes,
 which loosely correlates with the feature being heavily used by the model.</p>
@@ -5677,20 +5677,20 @@ which loosely correlates with the feature being heavily used by the model.</p>
 <h4 id="checking-how-many-parameters-are-frozen">Checking how many parameters are frozen<a class="headerlink" href="#checking-how-many-parameters-are-frozen" title="Permanent link">&para;</a></h4>
 <p>Useful when fine-tuning with frozen encoders:</p>
 <div class="highlight"><pre><span></span><code><span class="n">summary</span> <span class="o">=</span> <span class="n">inspector</span><span class="o">.</span><span class="n">model_summary</span><span class="p">()</span>
-<span class="n">frozen_pct</span> <span class="o">=</span> <span class="n">summary</span><span class="p">[</span><span class="s2">&quot;frozen_parameters&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">summary</span><span class="p">[</span><span class="s2">&quot;total_parameters&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">frozen_pct</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">% of parameters are frozen&quot;</span><span class="p">)</span>
+<span class="n">frozen_pct</span> <span class="o">=</span> <span class="n">summary</span><span class="p">[</span><span class="s2">"frozen_parameters"</span><span class="p">]</span> <span class="o">/</span> <span class="n">summary</span><span class="p">[</span><span class="s2">"total_parameters"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">frozen_pct</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">% of parameters are frozen"</span><span class="p">)</span>
 </code></pre></div>
 <h4 id="finding-large-layers">Finding large layers<a class="headerlink" href="#finding-large-layers" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="n">weights</span> <span class="o">=</span> <span class="n">inspector</span><span class="o">.</span><span class="n">collect_weights</span><span class="p">()</span>
-<span class="n">large</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">w</span><span class="p">:</span> <span class="n">w</span><span class="p">[</span><span class="s2">&quot;num_elements&quot;</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">large</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">w</span><span class="p">:</span> <span class="n">w</span><span class="p">[</span><span class="s2">"num_elements"</span><span class="p">],</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">large</span><span class="p">[:</span><span class="mi">10</span><span class="p">]:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">w</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">w</span><span class="p">[</span><span class="s1">&#39;num_elements&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> params  shape=</span><span class="si">{</span><span class="n">w</span><span class="p">[</span><span class="s1">&#39;shape&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">w</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">w</span><span class="p">[</span><span class="s1">'num_elements'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> params  shape=</span><span class="si">{</span><span class="n">w</span><span class="p">[</span><span class="s1">'shape'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <h4 id="quick-sanity-check-after-fine-tuning">Quick sanity check after fine-tuning<a class="headerlink" href="#quick-sanity-check-after-fine-tuning" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="n">summary</span> <span class="o">=</span> <span class="n">inspector</span><span class="o">.</span><span class="n">model_summary</span><span class="p">()</span>
-<span class="k">assert</span> <span class="n">summary</span><span class="p">[</span><span class="s2">&quot;trainable_parameters&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">&quot;No trainable parameters!&quot;</span>
-<span class="k">assert</span> <span class="n">summary</span><span class="p">[</span><span class="s2">&quot;model_size_mb&quot;</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">2000</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;Model too large: </span><span class="si">{</span><span class="n">summary</span><span class="p">[</span><span class="s1">&#39;model_size_mb&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> MB&quot;</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Model OK: </span><span class="si">{</span><span class="n">summary</span><span class="p">[</span><span class="s1">&#39;trainable_parameters&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> trainable params&quot;</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">summary</span><span class="p">[</span><span class="s2">"trainable_parameters"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"No trainable parameters!"</span>
+<span class="k">assert</span> <span class="n">summary</span><span class="p">[</span><span class="s2">"model_size_mb"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">2000</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Model too large: </span><span class="si">{</span><span class="n">summary</span><span class="p">[</span><span class="s1">'model_size_mb'</span><span class="p">]</span><span class="si">}</span><span class="s2"> MB"</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Model OK: </span><span class="si">{</span><span class="n">summary</span><span class="p">[</span><span class="s1">'trainable_parameters'</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> trainable params"</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="see-also">See also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5853,11 +5853,11 @@ which loosely correlates with the feature being heavily used by the model.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Alignment | Ludwig">
@@ -98,10 +98,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -125,7 +125,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -134,7 +134,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5479,7 +5479,7 @@ standard fine-tuning.</p>
 <td><code>grpo</code></td>
 <td><a href="https://arxiv.org/abs/2402.03300">Shao et al., 2024</a></td>
 <td><code>prompt</code> + reward function</td>
-<td><code>num_generations</code> — rollouts per prompt</td>
+<td><code>grpo_reward_function</code> (required), <code>grpo_num_generations</code> — rollouts per prompt</td>
 </tr>
 </tbody>
 </table>
@@ -5507,12 +5507,28 @@ multiple completions per prompt, scores them with a reward function, and trains 
 using the group-normalised advantage. Unlike DPO and KTO, GRPO does not require pre-collected
 human annotations — the reward function can be entirely programmatic (e.g. pass/fail unit tests
 for code generation, exact-match for math).</p>
+<p>Write the reward function in Python and point <code>trainer.grpo_reward_function</code> at it (required since
+Ludwig 0.18). It receives the prompt, one sampled completion, and the row's output column:</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">reward_fn</span><span class="p">(</span><span class="n">prompt</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">completion</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">reference</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">return</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">reference</span> <span class="ow">in</span> <span class="n">completion</span> <span class="k">else</span> <span class="mf">0.0</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nt">trainer</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">grpo</span>
+<span class="w">  </span><span class="nt">grpo_reward_function</span><span class="p">:</span><span class="w"> </span><span class="s">"my_rewards:reward_fn"</span>
+<span class="w">  </span><span class="nt">grpo_num_generations</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<span class="nt">generation</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">temperature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">  </span><span class="nt">max_new_tokens</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">64</span>
+</code></pre></div>
+<p>The module must be importable, so run <code>ludwig train</code> with its directory on <code>PYTHONPATH</code>. See
+<a href="https://github.com/ludwig-ai/ludwig/blob/main/examples/alignment/train_grpo.py"><code>train_grpo.py</code></a>
+for a complete example.</p>
 <h3 id="dataset-preparation">Dataset preparation<a class="headerlink" href="#dataset-preparation" title="Permanent link">&para;</a></h3>
 <h4 id="dpo-and-orpo">DPO and ORPO<a class="headerlink" href="#dpo-and-orpo" title="Permanent link">&para;</a></h4>
 <p>Your dataset must contain <code>prompt</code>, <code>chosen</code>, and <code>rejected</code> columns.</p>
 <div class="highlight"><pre><span></span><code>prompt,chosen,rejected
-&quot;Explain gravity in simple terms&quot;,&quot;Gravity is a force that pulls objects with mass toward each other...&quot;,&quot;IDK lol&quot;
-&quot;Write a haiku about autumn&quot;,&quot;Leaves drift silently / Crimson and gold fill the air / Winter waits below&quot;,&quot;autumn is nice i guess&quot;
+"Explain gravity in simple terms","Gravity is a force that pulls objects with mass toward each other...","IDK lol"
+"Write a haiku about autumn","Leaves drift silently / Crimson and gold fill the air / Winter waits below","autumn is nice i guess"
 </code></pre></div>
 <p>The <a href="https://huggingface.co/datasets/Anthropic/hh-rlhf">Anthropic HH-RLHF</a> dataset is a common
 starting point. The <code>prepare_dataset.py</code> script in the
@@ -5527,35 +5543,35 @@ directory downloads it and converts it automatically:</p>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">last_human_turn</span><span class="p">(</span><span class="n">conv</span><span class="p">):</span>
-    <span class="n">turns</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\n\nHuman: (.*?)(?=\n\nAssistant:|\Z)&quot;</span><span class="p">,</span> <span class="n">conv</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">)</span>
+    <span class="n">turns</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\n\nHuman: (.*?)(?=\n\nAssistant:|\Z)"</span><span class="p">,</span> <span class="n">conv</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">turns</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">turns</span> <span class="k">else</span> <span class="n">conv</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">last_assistant_turn</span><span class="p">(</span><span class="n">conv</span><span class="p">):</span>
-    <span class="n">turns</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;\n\nAssistant: (.*?)(?=\n\nHuman:|\Z)&quot;</span><span class="p">,</span> <span class="n">conv</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">turns</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">turns</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+    <span class="n">turns</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\n\nAssistant: (.*?)(?=\n\nHuman:|\Z)"</span><span class="p">,</span> <span class="n">conv</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">DOTALL</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">turns</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">turns</span> <span class="k">else</span> <span class="s2">""</span>
 
 
-<span class="n">hh</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">&quot;Anthropic/hh-rlhf&quot;</span><span class="p">)</span>
+<span class="n">hh</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"Anthropic/hh-rlhf"</span><span class="p">)</span>
 
 <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="k">for</span> <span class="n">ex</span> <span class="ow">in</span> <span class="n">hh</span><span class="p">[</span><span class="s2">&quot;train&quot;</span><span class="p">]:</span>
-    <span class="n">prompt</span> <span class="o">=</span> <span class="n">last_human_turn</span><span class="p">(</span><span class="n">ex</span><span class="p">[</span><span class="s2">&quot;chosen&quot;</span><span class="p">])</span>
-    <span class="n">chosen</span> <span class="o">=</span> <span class="n">last_assistant_turn</span><span class="p">(</span><span class="n">ex</span><span class="p">[</span><span class="s2">&quot;chosen&quot;</span><span class="p">])</span>
-    <span class="n">rejected</span> <span class="o">=</span> <span class="n">last_assistant_turn</span><span class="p">(</span><span class="n">ex</span><span class="p">[</span><span class="s2">&quot;rejected&quot;</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">ex</span> <span class="ow">in</span> <span class="n">hh</span><span class="p">[</span><span class="s2">"train"</span><span class="p">]:</span>
+    <span class="n">prompt</span> <span class="o">=</span> <span class="n">last_human_turn</span><span class="p">(</span><span class="n">ex</span><span class="p">[</span><span class="s2">"chosen"</span><span class="p">])</span>
+    <span class="n">chosen</span> <span class="o">=</span> <span class="n">last_assistant_turn</span><span class="p">(</span><span class="n">ex</span><span class="p">[</span><span class="s2">"chosen"</span><span class="p">])</span>
+    <span class="n">rejected</span> <span class="o">=</span> <span class="n">last_assistant_turn</span><span class="p">(</span><span class="n">ex</span><span class="p">[</span><span class="s2">"rejected"</span><span class="p">])</span>
     <span class="k">if</span> <span class="n">prompt</span> <span class="ow">and</span> <span class="n">chosen</span> <span class="ow">and</span> <span class="n">rejected</span><span class="p">:</span>
-        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">&quot;prompt&quot;</span><span class="p">:</span> <span class="n">prompt</span><span class="p">,</span> <span class="s2">&quot;chosen&quot;</span><span class="p">:</span> <span class="n">chosen</span><span class="p">,</span> <span class="s2">&quot;rejected&quot;</span><span class="p">:</span> <span class="n">rejected</span><span class="p">})</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"prompt"</span><span class="p">:</span> <span class="n">prompt</span><span class="p">,</span> <span class="s2">"chosen"</span><span class="p">:</span> <span class="n">chosen</span><span class="p">,</span> <span class="s2">"rejected"</span><span class="p">:</span> <span class="n">rejected</span><span class="p">})</span>
 
-<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">&quot;train.csv&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"train.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <h4 id="kto_1">KTO<a class="headerlink" href="#kto_1" title="Permanent link">&para;</a></h4>
 <p>Expand each preference pair into two rows with a boolean <code>label</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="n">kto_rows</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
-    <span class="n">kto_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">&quot;prompt&quot;</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;prompt&quot;</span><span class="p">],</span> <span class="s2">&quot;response&quot;</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;chosen&quot;</span><span class="p">],</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
-    <span class="n">kto_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">&quot;prompt&quot;</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;prompt&quot;</span><span class="p">],</span> <span class="s2">&quot;response&quot;</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;rejected&quot;</span><span class="p">],</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
+    <span class="n">kto_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"prompt"</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">"prompt"</span><span class="p">],</span> <span class="s2">"response"</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">"chosen"</span><span class="p">],</span> <span class="s2">"label"</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
+    <span class="n">kto_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"prompt"</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">"prompt"</span><span class="p">],</span> <span class="s2">"response"</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">"rejected"</span><span class="p">],</span> <span class="s2">"label"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
 
-<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">kto_rows</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">&quot;train_kto.csv&quot;</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">kto_rows</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"train_kto.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="training">Training<a class="headerlink" href="#training" title="Permanent link">&para;</a></h3>
 <h4 id="dpo_1">DPO<a class="headerlink" href="#dpo_1" title="Permanent link">&para;</a></h4>
@@ -5570,7 +5586,7 @@ directory downloads it and converts it automatically:</p>
 <span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">LudwigModel</span>
 
-<span class="n">config</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="s2">"""</span>
 <span class="s2">model_type: llm</span>
 <span class="s2">base_model: meta-llama/Llama-3.1-8B</span>
 
@@ -5598,10 +5614,10 @@ directory downloads it and converts it automatically:</p>
 
 <span class="s2">backend:</span>
 <span class="s2">  type: local</span>
-<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span>
+<span class="s2">"""</span><span class="p">)</span>
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span> <span class="n">logging_level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="s2">&quot;data/train.csv&quot;</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="s2">"data/train.csv"</span><span class="p">)</span>
 <span class="n">train_stats</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">train_stats</span>
 <span class="n">output_dir</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">output_directory</span>
 </code></pre></div>
@@ -5617,17 +5633,17 @@ directory downloads it and converts it automatically:</p>
 </div>
 <div class="tabbed-block">
 <p>Change the trainer block and output feature name:</p>
-<div class="highlight"><pre><span></span><code><span class="n">config</span><span class="p">[</span><span class="s2">&quot;trainer&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;kto&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;epochs&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="s2">&quot;learning_rate&quot;</span><span class="p">:</span> <span class="mf">5e-7</span><span class="p">,</span>
-    <span class="s2">&quot;batch_size&quot;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
-    <span class="s2">&quot;gradient_accumulation_steps&quot;</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
-    <span class="s2">&quot;beta&quot;</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
-    <span class="s2">&quot;desirable_weight&quot;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
-    <span class="s2">&quot;undesirable_weight&quot;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+<div class="highlight"><pre><span></span><code><span class="n">config</span><span class="p">[</span><span class="s2">"trainer"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"kto"</span><span class="p">,</span>
+    <span class="s2">"epochs"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="s2">"learning_rate"</span><span class="p">:</span> <span class="mf">5e-7</span><span class="p">,</span>
+    <span class="s2">"batch_size"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="s2">"gradient_accumulation_steps"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
+    <span class="s2">"beta"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
+    <span class="s2">"desirable_weight"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="s2">"undesirable_weight"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
 <span class="p">}</span>
-<span class="n">config</span><span class="p">[</span><span class="s2">&quot;output_features&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;response&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;text&quot;</span><span class="p">}]</span>
+<span class="n">config</span><span class="p">[</span><span class="s2">"output_features"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"response"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"text"</span><span class="p">}]</span>
 </code></pre></div>
 </div>
 </div>
@@ -5655,7 +5671,7 @@ compared to DPO.</p>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">LudwigModel</span>
 
-<span class="n">LudwigModel</span><span class="o">.</span><span class="n">upload_to_hf_hub</span><span class="p">(</span><span class="s2">&quot;your_org/model_name&quot;</span><span class="p">,</span> <span class="s2">&quot;results/experiment_run/model&quot;</span><span class="p">)</span>
+<span class="n">LudwigModel</span><span class="o">.</span><span class="n">upload_to_hf_hub</span><span class="p">(</span><span class="s2">"your_org/model_name"</span><span class="p">,</span> <span class="s2">"results/experiment_run/model"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -5777,11 +5793,11 @@ compared to DPO.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

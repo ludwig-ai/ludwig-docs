@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Few-shot batch inference for text classification (RAG) | Ludwig">
@@ -102,10 +102,10 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -129,7 +129,7 @@
     
       <link rel="stylesheet" href="../../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -138,7 +138,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5318,7 +5318,7 @@ classification for a list of review/label pairs with retrieval-augmented generat
 <p>This example uses the <code>facebook/opt-350m</code> model as the base LLM model.</p>
 <p>Semantically relevant examples are injected into the prompt as additional context, as specified by the <code>prompt</code> section of the Ludwig config.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">prompt</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Classify</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">sample</span><span class="nv"> </span><span class="s">input</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">either</span><span class="nv"> </span><span class="s">negative,</span><span class="nv"> </span><span class="s">neutral,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">positive.&quot;</span>
+<span class="w">    </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="s">"Classify</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">sample</span><span class="nv"> </span><span class="s">input</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">either</span><span class="nv"> </span><span class="s">negative,</span><span class="nv"> </span><span class="s">neutral,</span><span class="nv"> </span><span class="s">or</span><span class="nv"> </span><span class="s">positive."</span>
 <span class="w">    </span><span class="nt">retrieval</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">semantic</span>
 <span class="w">        </span><span class="nt">k</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
@@ -5331,28 +5331,28 @@ regex-based post-processing, specified in the Ludwig configuration.</p>
 <span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">label</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">category</span>
 <span class="w">    </span><span class="nt">preprocessing</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">fallback_label</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;neutral&quot;</span>
+<span class="w">        </span><span class="nt">fallback_label</span><span class="p">:</span><span class="w"> </span><span class="s">"neutral"</span>
 <span class="w">    </span><span class="nt">decoder</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">category_extractor</span>
 <span class="w">        </span><span class="nt">match</span><span class="p">:</span>
-<span class="w">            </span><span class="s">&quot;negative&quot;</span><span class="p p-Indicator">:</span>
+<span class="w">            </span><span class="s">"negative"</span><span class="p p-Indicator">:</span>
 <span class="w">                </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contains</span>
-<span class="w">                </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;positive&quot;</span>
-<span class="w">            </span><span class="s">&quot;neural&quot;</span><span class="p p-Indicator">:</span>
+<span class="w">                </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"positive"</span>
+<span class="w">            </span><span class="s">"neural"</span><span class="p p-Indicator">:</span>
 <span class="w">                </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contains</span>
-<span class="w">                </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;neutral&quot;</span>
-<span class="w">            </span><span class="s">&quot;positive&quot;</span><span class="p p-Indicator">:</span>
+<span class="w">                </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"neutral"</span>
+<span class="w">            </span><span class="s">"positive"</span><span class="p p-Indicator">:</span>
 <span class="w">                </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contains</span>
-<span class="w">                </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;positive&quot;</span>
+<span class="w">                </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"positive"</span>
 </code></pre></div>
 <h3 id="sample-code">Sample code<a class="headerlink" href="#sample-code" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/usr/bin/env python</span>
 
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 <span class="sd">This is a simple example of how to use the LLM model type to train</span>
 <span class="sd">a zero shot classification model. It uses the facebook/opt-350m model</span>
 <span class="sd">as the base LLM model.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="c1"># Import required libraries</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
@@ -5364,40 +5364,40 @@ regex-based post-processing, specified in the Ludwig configuration.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">LudwigModel</span>
 
 <span class="c1"># clean out prior results</span>
-<span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="s2">&quot;./results&quot;</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="s2">"./results"</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="n">review_label_pairs</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;I loved this movie!&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;positive&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;The food was okay, but the service was terrible.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;negative&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;I can&#39;t believe how rude the staff was.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;negative&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;This book was a real page-turner.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;positive&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;The hotel room was dirty and smelled bad.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;negative&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;I had a great experience at this restaurant.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;positive&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;The concert was amazing!&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;positive&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;The traffic was terrible on my way to work this morning.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;negative&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;The customer service was excellent.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;positive&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;I was disappointed with the quality of the product.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;negative&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;The scenery on the hike was breathtaking.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;positive&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;I had a terrible experience at this hotel.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;negative&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;The coffee at this cafe was delicious.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;positive&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;The weather was perfect for a day at the beach.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;positive&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;I would definitely recommend this product.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;positive&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;The wait time at the doctor&#39;s office was ridiculous.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;negative&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;The museum was a bit underwhelming.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;neutral&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;I had a fantastic time at the amusement park.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;positive&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;The staff at this store was extremely helpful.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;positive&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;The airline lost my luggage and was very unhelpful.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;negative&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;This album is a must-listen for any music fan.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;positive&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;The food at this restaurant was just okay.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;neutral&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;I was pleasantly surprised by how great this movie was.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;positive&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;The car rental process was quick and easy.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;positive&quot;</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;review&quot;</span><span class="p">:</span> <span class="s2">&quot;The service at this hotel was top-notch.&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="s2">&quot;positive&quot;</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"I loved this movie!"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"The food was okay, but the service was terrible."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"negative"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"I can't believe how rude the staff was."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"negative"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"This book was a real page-turner."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"The hotel room was dirty and smelled bad."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"negative"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"I had a great experience at this restaurant."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"The concert was amazing!"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"The traffic was terrible on my way to work this morning."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"negative"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"The customer service was excellent."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"I was disappointed with the quality of the product."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"negative"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"The scenery on the hike was breathtaking."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"I had a terrible experience at this hotel."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"negative"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"The coffee at this cafe was delicious."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"The weather was perfect for a day at the beach."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"I would definitely recommend this product."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"The wait time at the doctor's office was ridiculous."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"negative"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"The museum was a bit underwhelming."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"neutral"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"I had a fantastic time at the amusement park."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"The staff at this store was extremely helpful."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"The airline lost my luggage and was very unhelpful."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"negative"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"This album is a must-listen for any music fan."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"The food at this restaurant was just okay."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"neutral"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"I was pleasantly surprised by how great this movie was."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"The car rental process was quick and easy."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"review"</span><span class="p">:</span> <span class="s2">"The service at this hotel was top-notch."</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">},</span>
 <span class="p">]</span>
 
 <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">review_label_pairs</span><span class="p">)</span>
-<span class="n">df</span><span class="p">[</span><span class="s2">&quot;split&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">15</span> <span class="o">+</span> <span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="mi">10</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"split"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">15</span> <span class="o">+</span> <span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">*</span> <span class="mi">10</span>
 
-<span class="n">config</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">(</span><span class="s2">"""</span>
 <span class="s2">model_type: llm</span>
 <span class="s2">base_model: facebook/opt-350m</span>
 <span class="s2">generation:</span>
@@ -5407,7 +5407,7 @@ regex-based post-processing, specified in the Ludwig configuration.</p>
 <span class="s2">    num_beams: 4</span>
 <span class="s2">    max_new_tokens: 64</span>
 <span class="s2">prompt:</span>
-<span class="s2">    task: &quot;Classify the sample input as either negative, neutral, or positive.&quot;</span>
+<span class="s2">    task: "Classify the sample input as either negative, neutral, or positive."</span>
 <span class="s2">    retrieval:</span>
 <span class="s2">        type: semantic</span>
 <span class="s2">        k: 3</span>
@@ -5421,30 +5421,30 @@ regex-based post-processing, specified in the Ludwig configuration.</p>
 <span class="s2">    name: label</span>
 <span class="s2">    type: category</span>
 <span class="s2">    preprocessing:</span>
-<span class="s2">        fallback_label: &quot;neutral&quot;</span>
+<span class="s2">        fallback_label: "neutral"</span>
 <span class="s2">    decoder:</span>
 <span class="s2">        type: category_extractor</span>
 <span class="s2">        match:</span>
-<span class="s2">            &quot;negative&quot;:</span>
+<span class="s2">            "negative":</span>
 <span class="s2">                type: contains</span>
-<span class="s2">                value: &quot;positive&quot;</span>
-<span class="s2">            &quot;neural&quot;:</span>
+<span class="s2">                value: "positive"</span>
+<span class="s2">            "neural":</span>
 <span class="s2">                type: contains</span>
-<span class="s2">                value: &quot;neutral&quot;</span>
-<span class="s2">            &quot;positive&quot;:</span>
+<span class="s2">                value: "neutral"</span>
+<span class="s2">            "positive":</span>
 <span class="s2">                type: contains</span>
-<span class="s2">                value: &quot;positive&quot;</span>
+<span class="s2">                value: "positive"</span>
 <span class="s2">preprocessing:</span>
 <span class="s2">    split:</span>
 <span class="s2">        type: fixed</span>
-<span class="s2">    &quot;&quot;&quot;</span><span class="p">)</span>
+<span class="s2">    """</span><span class="p">)</span>
 
 <span class="c1"># Define Ludwig model object that drive model training</span>
 <span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span> <span class="n">logging_level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
 
 <span class="c1"># Loads the model and performs no training.</span>
 <span class="n">results</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
-    <span class="n">dataset</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">experiment_name</span><span class="o">=</span><span class="s2">&quot;simple_experiment&quot;</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s2">&quot;simple_model&quot;</span><span class="p">,</span> <span class="n">skip_save_processed_input</span><span class="o">=</span><span class="kc">True</span>
+    <span class="n">dataset</span><span class="o">=</span><span class="n">df</span><span class="p">,</span> <span class="n">experiment_name</span><span class="o">=</span><span class="s2">"simple_experiment"</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s2">"simple_model"</span><span class="p">,</span> <span class="n">skip_save_processed_input</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
 <span class="n">train_stats</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">train_stats</span>
 <span class="n">preprocessed_data</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">preprocessed_data</span>
@@ -5606,11 +5606,11 @@ regex-based post-processing, specified in the Ludwig configuration.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

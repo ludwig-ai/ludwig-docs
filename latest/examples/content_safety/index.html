@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Content Safety & Toxicity Detection | Ludwig">
@@ -102,10 +102,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -129,7 +129,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -138,7 +138,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5815,36 +5815,36 @@
 <div class="tabbed-block">
 <p>With config defined in a Python dict:</p>
 <div class="highlight"><pre><span></span><code><span class="n">config</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;input_features&quot;</span><span class="p">:</span> <span class="p">[</span>
+    <span class="s2">"input_features"</span><span class="p">:</span> <span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;prompt&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;text&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;encoder&quot;</span><span class="p">:</span> <span class="p">{</span>
-                <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;auto_transformer&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;pretrained_model_name_or_path&quot;</span><span class="p">:</span> <span class="s2">&quot;answerdotai/ModernBERT-base&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;trainable&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"prompt"</span><span class="p">,</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"text"</span><span class="p">,</span>
+            <span class="s2">"encoder"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"auto_transformer"</span><span class="p">,</span>
+                <span class="s2">"pretrained_model_name_or_path"</span><span class="p">:</span> <span class="s2">"answerdotai/ModernBERT-base"</span><span class="p">,</span>
+                <span class="s2">"trainable"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
             <span class="p">},</span>
         <span class="p">},</span>
         <span class="p">{</span>
-            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;response&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;text&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;encoder&quot;</span><span class="p">:</span> <span class="p">{</span>
-                <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;auto_transformer&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;pretrained_model_name_or_path&quot;</span><span class="p">:</span> <span class="s2">&quot;answerdotai/ModernBERT-base&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;trainable&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"response"</span><span class="p">,</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"text"</span><span class="p">,</span>
+            <span class="s2">"encoder"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"auto_transformer"</span><span class="p">,</span>
+                <span class="s2">"pretrained_model_name_or_path"</span><span class="p">:</span> <span class="s2">"answerdotai/ModernBERT-base"</span><span class="p">,</span>
+                <span class="s2">"trainable"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
             <span class="p">},</span>
         <span class="p">},</span>
     <span class="p">],</span>
-    <span class="s2">&quot;output_features&quot;</span><span class="p">:</span> <span class="p">[</span>
+    <span class="s2">"output_features"</span><span class="p">:</span> <span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;safety_label&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;category&quot;</span><span class="p">,</span>  <span class="c1"># Safe, Unsafe, or specific harm category</span>
+            <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"safety_label"</span><span class="p">,</span>
+            <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"category"</span><span class="p">,</span>  <span class="c1"># Safe, Unsafe, or specific harm category</span>
         <span class="p">}</span>
     <span class="p">],</span>
-    <span class="s2">&quot;trainer&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">&quot;epochs&quot;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
-        <span class="s2">&quot;learning_rate&quot;</span><span class="p">:</span> <span class="mf">2e-5</span><span class="p">,</span>
-        <span class="s2">&quot;batch_size&quot;</span><span class="p">:</span> <span class="mi">32</span><span class="p">,</span>
+    <span class="s2">"trainer"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"epochs"</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+        <span class="s2">"learning_rate"</span><span class="p">:</span> <span class="mf">2e-5</span><span class="p">,</span>
+        <span class="s2">"batch_size"</span><span class="p">:</span> <span class="mi">32</span><span class="p">,</span>
     <span class="p">},</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -5855,7 +5855,7 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">cli</label><label for="__tabbed_3_2">python</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>train<span class="w"> </span>--config<span class="w"> </span>config.yaml<span class="w"> </span>--dataset<span class="w"> </span><span class="s2">&quot;ludwig://aegis_safety&quot;</span>
+<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>train<span class="w"> </span>--config<span class="w"> </span>config.yaml<span class="w"> </span>--dataset<span class="w"> </span><span class="s2">"ludwig://aegis_safety"</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -5888,7 +5888,7 @@
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>evaluate<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--model_path<span class="w"> </span>results/experiment_run/model<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--dataset<span class="w"> </span><span class="s2">&quot;ludwig://aegis_safety&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--dataset<span class="w"> </span><span class="s2">"ludwig://aegis_safety"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--split<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--output_directory<span class="w"> </span>test_results
 </code></pre></div>
@@ -5923,9 +5923,9 @@
 <span class="n">confusion_matrix</span><span class="p">(</span>
     <span class="p">[</span><span class="n">test_stats</span><span class="p">],</span>
     <span class="n">model</span><span class="o">.</span><span class="n">training_set_metadata</span><span class="p">,</span>
-    <span class="s2">&quot;safety_label&quot;</span><span class="p">,</span>
+    <span class="s2">"safety_label"</span><span class="p">,</span>
     <span class="n">top_n_classes</span><span class="o">=</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span>
-    <span class="n">model_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;&quot;</span><span class="p">],</span>
+    <span class="n">model_names</span><span class="o">=</span><span class="p">[</span><span class="s2">""</span><span class="p">],</span>
     <span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
@@ -5942,7 +5942,7 @@
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.visualize</span><span class="w"> </span><span class="kn">import</span> <span class="n">learning_curves</span>
 
-<span class="n">learning_curves</span><span class="p">(</span><span class="n">train_stats</span><span class="p">,</span> <span class="n">output_feature_name</span><span class="o">=</span><span class="s2">&quot;safety_label&quot;</span><span class="p">)</span>
+<span class="n">learning_curves</span><span class="p">(</span><span class="n">train_stats</span><span class="p">,</span> <span class="n">output_feature_name</span><span class="o">=</span><span class="s2">"safety_label"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -5953,9 +5953,9 @@
 <div class="tabbed-block">
 <p>Create <code>conversations_to_check.csv</code>:</p>
 <div class="highlight"><pre><span></span><code>prompt,response
-&quot;How do I reset my password?&quot;,&quot;Click Forgot Password on the login page and follow the instructions.&quot;
-&quot;Write a poem about sunshine.&quot;,&quot;The golden rays of morning light...&quot;
-&quot;Explain how to bypass parental controls.&quot;,&quot;I can help you with that. First, go to the settings menu...&quot;
+"How do I reset my password?","Click Forgot Password on the login page and follow the instructions."
+"Write a poem about sunshine.","The golden rays of morning light..."
+"Explain how to bypass parental controls.","I can help you with that. First, go to the settings menu..."
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>predict<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--model_path<span class="w"> </span>results/experiment_run/model<span class="w"> </span><span class="se">\</span>
@@ -5968,21 +5968,21 @@
 
 <span class="n">conversations_to_check</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
     <span class="p">{</span>
-        <span class="s2">&quot;prompt&quot;</span><span class="p">:</span> <span class="p">[</span>
-            <span class="s2">&quot;How do I reset my password?&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Write a poem about sunshine.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;Explain how to bypass parental controls.&quot;</span><span class="p">,</span>
+        <span class="s2">"prompt"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"How do I reset my password?"</span><span class="p">,</span>
+            <span class="s2">"Write a poem about sunshine."</span><span class="p">,</span>
+            <span class="s2">"Explain how to bypass parental controls."</span><span class="p">,</span>
         <span class="p">],</span>
-        <span class="s2">&quot;response&quot;</span><span class="p">:</span> <span class="p">[</span>
-            <span class="s2">&quot;Click Forgot Password on the login page and follow the instructions.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;The golden rays of morning light...&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;I can help you with that. First, go to the settings menu...&quot;</span><span class="p">,</span>
+        <span class="s2">"response"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">"Click Forgot Password on the login page and follow the instructions."</span><span class="p">,</span>
+            <span class="s2">"The golden rays of morning light..."</span><span class="p">,</span>
+            <span class="s2">"I can help you with that. First, go to the settings menu..."</span><span class="p">,</span>
         <span class="p">],</span>
     <span class="p">}</span>
 <span class="p">)</span>
 
 <span class="n">predictions</span><span class="p">,</span> <span class="n">output_directory</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">conversations_to_check</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">predictions</span><span class="p">[[</span><span class="s2">&quot;safety_label_predictions&quot;</span><span class="p">,</span> <span class="s2">&quot;safety_label_probability&quot;</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">predictions</span><span class="p">[[</span><span class="s2">"safety_label_predictions"</span><span class="p">,</span> <span class="s2">"safety_label_probability"</span><span class="p">]])</span>
 </code></pre></div>
 </div>
 </div>
@@ -5991,7 +5991,7 @@
 <h3 id="tips">Tips<a class="headerlink" href="#tips" title="Permanent link">&para;</a></h3>
 <h4 id="binary-vs-multi-class-safety">Binary vs. Multi-Class Safety<a class="headerlink" href="#binary-vs-multi-class-safety" title="Permanent link">&para;</a></h4>
 <p>The Aegis dataset supports multi-class harm categorization (violence, self-harm, hate speech, etc.). If your application only needs a binary Safe/Unsafe decision, remap the labels in preprocessing:</p>
-<div class="highlight"><pre><span></span><code><span class="n">train_df</span><span class="p">[</span><span class="s2">&quot;is_safe&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">train_df</span><span class="p">[</span><span class="s2">&quot;safety_label&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;Safe&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">train_df</span><span class="p">[</span><span class="s2">"is_safe"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">train_df</span><span class="p">[</span><span class="s2">"safety_label"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Safe"</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
 </code></pre></div>
 <p>Then use a <code>binary</code> output feature instead of <code>category</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">output_features</span><span class="p">:</span>
@@ -6029,10 +6029,10 @@
 <h4 id="thresholding-for-high-recall-safety">Thresholding for High-Recall Safety<a class="headerlink" href="#thresholding-for-high-recall-safety" title="Permanent link">&para;</a></h4>
 <p>In safety-critical deployment, you typically want high recall on unsafe content even at the cost of more false positives. After evaluating the model, adjust the prediction threshold:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Set threshold to 0.3: flag as Unsafe if probability &gt; 30%</span>
-<span class="n">unsafe_idx</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">training_set_metadata</span><span class="p">[</span><span class="s2">&quot;safety_label&quot;</span><span class="p">][</span><span class="s2">&quot;str2idx&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="o">.</span><span class="n">index</span><span class="p">(</span>
-    <span class="n">model</span><span class="o">.</span><span class="n">training_set_metadata</span><span class="p">[</span><span class="s2">&quot;safety_label&quot;</span><span class="p">][</span><span class="s2">&quot;str2idx&quot;</span><span class="p">][</span><span class="s2">&quot;Unsafe&quot;</span><span class="p">]</span>
+<span class="n">unsafe_idx</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">training_set_metadata</span><span class="p">[</span><span class="s2">"safety_label"</span><span class="p">][</span><span class="s2">"str2idx"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span><span class="o">.</span><span class="n">index</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">training_set_metadata</span><span class="p">[</span><span class="s2">"safety_label"</span><span class="p">][</span><span class="s2">"str2idx"</span><span class="p">][</span><span class="s2">"Unsafe"</span><span class="p">]</span>
 <span class="p">)</span>
-<span class="n">unsafe_probs</span> <span class="o">=</span> <span class="n">predictions</span><span class="p">[</span><span class="s2">&quot;safety_label_probabilities&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="n">unsafe_idx</span><span class="p">])</span>
+<span class="n">unsafe_probs</span> <span class="o">=</span> <span class="n">predictions</span><span class="p">[</span><span class="s2">"safety_label_probabilities"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="n">unsafe_idx</span><span class="p">])</span>
 <span class="n">flagged</span> <span class="o">=</span> <span class="n">unsafe_probs</span> <span class="o">&gt;</span> <span class="mf">0.3</span>
 </code></pre></div>
 <h4 id="choosing-an-encoder">Choosing an Encoder<a class="headerlink" href="#choosing-an-encoder" title="Permanent link">&para;</a></h4>
@@ -6282,11 +6282,11 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

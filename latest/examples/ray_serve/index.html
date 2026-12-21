@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Ray Serve and KServe | Ludwig">
@@ -102,10 +102,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -129,7 +129,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -138,7 +138,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5647,7 +5647,7 @@ client code works unchanged across local, Ray Serve, and KServe deployments.</p>
 <hr />
 <h3 id="ray-serve">Ray Serve<a class="headerlink" href="#ray-serve" title="Permanent link">&para;</a></h3>
 <h4 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;ludwig[distributed]&quot;</span><span class="w">  </span><span class="c1"># includes ray[serve]</span>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"ludwig[distributed]"</span><span class="w">  </span><span class="c1"># includes ray[serve]</span>
 </code></pre></div>
 <h4 id="deploy">Deploy<a class="headerlink" href="#deploy" title="Permanent link">&para;</a></h4>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Python API</label><label for="__tabbed_1_2">CLI (deploy.py)</label></div>
@@ -5660,13 +5660,13 @@ client code works unchanged across local, Ray Serve, and KServe deployments.</p>
 <span class="n">ray</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">ignore_reinit_error</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="n">handle</span> <span class="o">=</span> <span class="n">deploy_ludwig_model</span><span class="p">(</span>
-    <span class="n">model_path</span><span class="o">=</span><span class="s2">&quot;results/experiment_run/model&quot;</span><span class="p">,</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;sentiment&quot;</span><span class="p">,</span>
+    <span class="n">model_path</span><span class="o">=</span><span class="s2">"results/experiment_run/model"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"sentiment"</span><span class="p">,</span>
     <span class="n">num_replicas</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-    <span class="n">ray_actor_options</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;num_gpus&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>  <span class="c1"># omit for CPU</span>
+    <span class="n">ray_actor_options</span><span class="o">=</span><span class="p">{</span><span class="s2">"num_gpus"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>  <span class="c1"># omit for CPU</span>
 <span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Deployment live at: http://localhost:8000/sentiment&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Deployment live at: http://localhost:8000/sentiment"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -5685,26 +5685,26 @@ python<span class="w"> </span>examples/serving/ray_serve/deploy.py<span class="w
 <h4 id="send-predictions">Send predictions<a class="headerlink" href="#send-predictions" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="c1"># Single record</span>
 curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/sentiment<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;text&quot;: &quot;I love this product!&quot;, &quot;stars&quot;: 5}&#39;</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"text": "I love this product!", "stars": 5}'</span>
 
 <span class="c1"># Batch (list of records)</span>
 curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8000/sentiment<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;[{&quot;text&quot;: &quot;great&quot;}, {&quot;text&quot;: &quot;terrible&quot;}]&#39;</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'[{"text": "great"}, {"text": "terrible"}]'</span>
 </code></pre></div>
 <p>Python client:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">httpx</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 
-<span class="n">url</span> <span class="o">=</span> <span class="s2">&quot;http://localhost:8000/sentiment&quot;</span>
+<span class="n">url</span> <span class="o">=</span> <span class="s2">"http://localhost:8000/sentiment"</span>
 
 <span class="c1"># Single record</span>
-<span class="n">response</span> <span class="o">=</span> <span class="n">httpx</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;Amazing product, highly recommend!&quot;</span><span class="p">})</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">httpx</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Amazing product, highly recommend!"</span><span class="p">})</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
 
 <span class="c1"># Batch</span>
-<span class="n">records</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;great&quot;</span><span class="p">},</span> <span class="p">{</span><span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;terrible&quot;</span><span class="p">},</span> <span class="p">{</span><span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;okay&quot;</span><span class="p">}]</span>
+<span class="n">records</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"text"</span><span class="p">:</span> <span class="s2">"great"</span><span class="p">},</span> <span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="s2">"terrible"</span><span class="p">},</span> <span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="s2">"okay"</span><span class="p">}]</span>
 <span class="n">response</span> <span class="o">=</span> <span class="n">httpx</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">records</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
 </code></pre></div>
@@ -5716,7 +5716,7 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
 
 <span class="n">DeploymentClass</span> <span class="o">=</span> <span class="n">make_ludwig_deployment_class</span><span class="p">(</span>
     <span class="n">num_replicas</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-    <span class="n">ray_actor_options</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;num_gpus&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
+    <span class="n">ray_actor_options</span><span class="o">=</span><span class="p">{</span><span class="s2">"num_gpus"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span>
 <span class="p">)</span>
 
 <span class="c1"># Autoscale between 1 and 10 replicas based on queue length</span>
@@ -5726,9 +5726,9 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
         <span class="n">max_replicas</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
         <span class="n">target_num_ongoing_requests_per_replica</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
     <span class="p">)</span>
-<span class="p">)</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s2">&quot;results/experiment_run/model&quot;</span><span class="p">)</span>
+<span class="p">)</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s2">"results/experiment_run/model"</span><span class="p">)</span>
 
-<span class="n">serve</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;sentiment&quot;</span><span class="p">)</span>
+<span class="n">serve</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"sentiment"</span><span class="p">)</span>
 </code></pre></div>
 <h4 id="traffic-splitting-ab-testing">Traffic splitting (A/B testing)<a class="headerlink" href="#traffic-splitting-ab-testing" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ray</span><span class="w"> </span><span class="kn">import</span> <span class="n">serve</span>
@@ -5737,12 +5737,12 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
 <span class="n">ModelV1</span> <span class="o">=</span> <span class="n">make_ludwig_deployment_class</span><span class="p">(</span><span class="n">num_replicas</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">ModelV2</span> <span class="o">=</span> <span class="n">make_ludwig_deployment_class</span><span class="p">(</span><span class="n">num_replicas</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-<span class="n">app_v1</span> <span class="o">=</span> <span class="n">ModelV1</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s2">&quot;results/model_v1&quot;</span><span class="p">)</span>
-<span class="n">app_v2</span> <span class="o">=</span> <span class="n">ModelV2</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s2">&quot;results/model_v2&quot;</span><span class="p">)</span>
+<span class="n">app_v1</span> <span class="o">=</span> <span class="n">ModelV1</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s2">"results/model_v1"</span><span class="p">)</span>
+<span class="n">app_v2</span> <span class="o">=</span> <span class="n">ModelV2</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s2">"results/model_v2"</span><span class="p">)</span>
 
 <span class="c1"># Route 80% to v1, 20% to v2</span>
 <span class="n">serve</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
-    <span class="p">{</span><span class="s2">&quot;v1&quot;</span><span class="p">:</span> <span class="n">serve</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">route_prefix</span><span class="o">=</span><span class="s2">&quot;/v1&quot;</span><span class="p">)(</span><span class="n">app_v1</span><span class="p">),</span> <span class="s2">&quot;v2&quot;</span><span class="p">:</span> <span class="n">serve</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">route_prefix</span><span class="o">=</span><span class="s2">&quot;/v2&quot;</span><span class="p">)(</span><span class="n">app_v2</span><span class="p">)},</span>
+    <span class="p">{</span><span class="s2">"v1"</span><span class="p">:</span> <span class="n">serve</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">route_prefix</span><span class="o">=</span><span class="s2">"/v1"</span><span class="p">)(</span><span class="n">app_v1</span><span class="p">),</span> <span class="s2">"v2"</span><span class="p">:</span> <span class="n">serve</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">route_prefix</span><span class="o">=</span><span class="s2">"/v2"</span><span class="p">)(</span><span class="n">app_v2</span><span class="p">)},</span>
 <span class="p">)</span>
 </code></pre></div>
 <hr />
@@ -5761,8 +5761,8 @@ for Kubernetes-native ML serving.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.serve_kserve</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_kserve_model_server</span>
 
 <span class="n">server</span> <span class="o">=</span> <span class="n">create_kserve_model_server</span><span class="p">(</span>
-    <span class="n">model_name</span><span class="o">=</span><span class="s2">&quot;sentiment&quot;</span><span class="p">,</span>
-    <span class="n">model_path</span><span class="o">=</span><span class="s2">&quot;results/experiment_run/model&quot;</span><span class="p">,</span>
+    <span class="n">model_name</span><span class="o">=</span><span class="s2">"sentiment"</span><span class="p">,</span>
+    <span class="n">model_path</span><span class="o">=</span><span class="s2">"results/experiment_run/model"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">server</span><span class="o">.</span><span class="n">start</span><span class="p">([</span><span class="n">server</span><span class="o">.</span><span class="n">model</span><span class="p">])</span>
 </code></pre></div>
@@ -5775,13 +5775,13 @@ curl<span class="w"> </span>http://localhost:8080/v2/models/sentiment
 
 <span class="c1"># Inference (v2 input format)</span>
 curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8080/v2/models/sentiment/infer<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{</span>
-<span class="s1">    &quot;inputs&quot;: [</span>
-<span class="s1">      {&quot;name&quot;: &quot;text&quot;, &quot;shape&quot;: [1], &quot;datatype&quot;: &quot;BYTES&quot;, &quot;data&quot;: [&quot;I love this!&quot;]},</span>
-<span class="s1">      {&quot;name&quot;: &quot;stars&quot;, &quot;shape&quot;: [1], &quot;datatype&quot;: &quot;INT32&quot;, &quot;data&quot;: [5]}</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">    "inputs": [</span>
+<span class="s1">      {"name": "text", "shape": [1], "datatype": "BYTES", "data": ["I love this!"]},</span>
+<span class="s1">      {"name": "stars", "shape": [1], "datatype": "INT32", "data": [5]}</span>
 <span class="s1">    ]</span>
-<span class="s1">  }&#39;</span>
+<span class="s1">  }'</span>
 </code></pre></div>
 <h4 id="deploy-on-kubernetes-with-kserve">Deploy on Kubernetes with KServe<a class="headerlink" href="#deploy-on-kubernetes-with-kserve" title="Permanent link">&para;</a></h4>
 <p>Create a <code>InferenceService</code> manifest:</p>
@@ -5794,7 +5794,7 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
 <span class="w">    </span><span class="nt">containers</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">predictor</span>
 <span class="w">        </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ludwigai/ludwig:latest</span>
-<span class="w">        </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;python&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;-m&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;ludwig.serve_kserve&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">        </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"python"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"-m"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"ludwig.serve_kserve"</span><span class="p p-Indicator">]</span>
 <span class="w">        </span><span class="nt">args</span><span class="p">:</span>
 <span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--model_name=sentiment</span>
 <span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">--model_path=/mnt/models</span>
@@ -6009,11 +6009,11 @@ kubectl<span class="w"> </span>get<span class="w"> </span>inferenceservice<span 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

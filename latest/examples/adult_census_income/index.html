@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Tabular Data Classification | Ludwig">
@@ -102,10 +102,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -129,7 +129,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -138,7 +138,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5699,7 +5699,7 @@
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">income</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">binary</span>
 <span class="w">    </span><span class="nt">preprocessing</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">fallback_true_label</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;</span><span class="nv"> </span><span class="s">&gt;50K&quot;</span>
+<span class="w">      </span><span class="nt">fallback_true_label</span><span class="p">:</span><span class="w"> </span><span class="s">"</span><span class="nv"> </span><span class="s">&gt;50K"</span>
 <span class="w">    </span><span class="nt">decoder</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">num_fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
 <span class="w">        </span><span class="nt">output_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32</span>
@@ -5714,41 +5714,41 @@
 <p><a href="../../user_guide/api/LudwigModel/">LudwigModel</a></p>
 <div class="highlight"><pre><span></span><code><span class="c1"># create Ludwig configuration dictionary</span>
 <span class="c1"># define model configuration</span>
-<span class="n">config</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;combiner&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;dropout&#39;</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">,</span>
-              <span class="s1">&#39;num_fc_layers&#39;</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
-              <span class="s1">&#39;output_size&#39;</span><span class="p">:</span> <span class="mi">128</span><span class="p">,</span>
-              <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;concat&#39;</span><span class="p">},</span>
- <span class="s1">&#39;input_features&#39;</span><span class="p">:</span> <span class="p">[{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;age&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;number&#39;</span><span class="p">},</span>
-                    <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;workclass&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;category&#39;</span><span class="p">},</span>
-                    <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;fnlwgt&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;number&#39;</span><span class="p">},</span>
-                    <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;education&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;category&#39;</span><span class="p">},</span>
-                    <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;education-num&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;number&#39;</span><span class="p">},</span>
-                    <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;marital-status&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;category&#39;</span><span class="p">},</span>
-                    <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;occupation&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;category&#39;</span><span class="p">},</span>
-                    <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;relationship&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;category&#39;</span><span class="p">},</span>
-                    <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;race&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;category&#39;</span><span class="p">},</span>
-                    <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;sex&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;category&#39;</span><span class="p">},</span>
-                    <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;capital-gain&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;number&#39;</span><span class="p">},</span>
-                    <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;capital-loss&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;number&#39;</span><span class="p">},</span>
-                    <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;hours-per-week&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;number&#39;</span><span class="p">},</span>
-                    <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;native-country&#39;</span><span class="p">,</span> <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;category&#39;</span><span class="p">}],</span>
- <span class="s1">&#39;output_features&#39;</span><span class="p">:</span> <span class="p">[{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;income&#39;</span><span class="p">,</span>
-                      <span class="s1">&#39;decoder&#39;</span><span class="p">:</span> <span class="p">{</span>
-                            <span class="s1">&#39;num_fc_layers&#39;</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
-                            <span class="s1">&#39;output_size&#39;</span><span class="p">:</span> <span class="mi">32</span>
+<span class="n">config</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'combiner'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'dropout'</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">,</span>
+              <span class="s1">'num_fc_layers'</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span>
+              <span class="s1">'output_size'</span><span class="p">:</span> <span class="mi">128</span><span class="p">,</span>
+              <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'concat'</span><span class="p">},</span>
+ <span class="s1">'input_features'</span><span class="p">:</span> <span class="p">[{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'age'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'number'</span><span class="p">},</span>
+                    <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'workclass'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'category'</span><span class="p">},</span>
+                    <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'fnlwgt'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'number'</span><span class="p">},</span>
+                    <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'education'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'category'</span><span class="p">},</span>
+                    <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'education-num'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'number'</span><span class="p">},</span>
+                    <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'marital-status'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'category'</span><span class="p">},</span>
+                    <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'occupation'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'category'</span><span class="p">},</span>
+                    <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'relationship'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'category'</span><span class="p">},</span>
+                    <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'race'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'category'</span><span class="p">},</span>
+                    <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'sex'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'category'</span><span class="p">},</span>
+                    <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'capital-gain'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'number'</span><span class="p">},</span>
+                    <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'capital-loss'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'number'</span><span class="p">},</span>
+                    <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'hours-per-week'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'number'</span><span class="p">},</span>
+                    <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'native-country'</span><span class="p">,</span> <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'category'</span><span class="p">}],</span>
+ <span class="s1">'output_features'</span><span class="p">:</span> <span class="p">[{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'income'</span><span class="p">,</span>
+                      <span class="s1">'decoder'</span><span class="p">:</span> <span class="p">{</span>
+                            <span class="s1">'num_fc_layers'</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+                            <span class="s1">'output_size'</span><span class="p">:</span> <span class="mi">32</span>
                       <span class="p">},</span>
-                      <span class="s1">&#39;preprocessing&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;fallback_true_label&#39;</span><span class="p">:</span> <span class="s1">&#39; &gt;50K&#39;</span><span class="p">},</span>
-                      <span class="s1">&#39;loss&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;binary_weighted_cross_entropy&#39;</span><span class="p">},</span>
-                      <span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;binary&#39;</span><span class="p">}],</span>
- <span class="s1">&#39;defaults&#39;</span><span class="p">:</span> <span class="p">{</span>
-    <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="p">{</span>
-      <span class="s1">&#39;preprocessing&#39;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s1">&#39;missing_value_strategy&#39;</span><span class="p">:</span> <span class="s1">&#39;fill_with_mean&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;normalization&#39;</span><span class="p">:</span> <span class="s1">&#39;zscore&#39;</span>
+                      <span class="s1">'preprocessing'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'fallback_true_label'</span><span class="p">:</span> <span class="s1">' &gt;50K'</span><span class="p">},</span>
+                      <span class="s1">'loss'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'type'</span><span class="p">:</span> <span class="s1">'binary_weighted_cross_entropy'</span><span class="p">},</span>
+                      <span class="s1">'type'</span><span class="p">:</span> <span class="s1">'binary'</span><span class="p">}],</span>
+ <span class="s1">'defaults'</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s1">'number'</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s1">'preprocessing'</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">'missing_value_strategy'</span><span class="p">:</span> <span class="s1">'fill_with_mean'</span><span class="p">,</span>
+        <span class="s1">'normalization'</span><span class="p">:</span> <span class="s1">'zscore'</span>
       <span class="p">}</span>
     <span class="p">}</span>
  <span class="p">}</span>
- <span class="s1">&#39;trainer&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;epochs&#39;</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">&#39;optimizer&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;type&#39;</span><span class="p">:</span> <span class="s1">&#39;adam&#39;</span><span class="p">}}}</span>
+ <span class="s1">'trainer'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'epochs'</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span> <span class="s1">'optimizer'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'type'</span><span class="p">:</span> <span class="s1">'adam'</span><span class="p">}}}</span>
 
 <span class="c1"># instantiate Ludwig model object</span>
 <span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span> <span class="n">logging_level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
@@ -5795,8 +5795,8 @@
     <span class="n">collect_overall_stats</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">skip_save_eval_stats</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
     <span class="n">skip_save_predictions</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-    <span class="n">output_directory</span><span class="o">=</span><span class="s2">&quot;test_results&quot;</span><span class="p">,</span>
-    <span class="n">return_type</span><span class="o">=</span><span class="s2">&quot;dict&quot;</span><span class="p">,</span>
+    <span class="n">output_directory</span><span class="o">=</span><span class="s2">"test_results"</span><span class="p">,</span>
+    <span class="n">return_type</span><span class="o">=</span><span class="s2">"dict"</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 </div>
@@ -5814,7 +5814,7 @@
 <span class="w">                  </span>--probabilities<span class="w"> </span>test_results/predictions.parquet<span class="w"> </span><span class="se">\</span>
 <span class="w">                  </span>--output_feature_name<span class="w"> </span>income<span class="w"> </span><span class="se">\</span>
 <span class="w">                  </span>--output_directory<span class="w"> </span>visualizations<span class="w"> </span><span class="se">\</span>
-<span class="w">                  </span>--model_names<span class="w"> </span><span class="s2">&quot;Adult Census Income Model&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">                  </span>--model_names<span class="w"> </span><span class="s2">"Adult Census Income Model"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">                  </span>--file_format<span class="w"> </span>png
 </code></pre></div>
 </div>
@@ -5823,14 +5823,14 @@
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.visualize</span><span class="w"> </span><span class="kn">import</span> <span class="n">roc_curves</span>
 
 <span class="n">roc_curves</span><span class="p">(</span>
-    <span class="p">[</span><span class="n">predictions</span><span class="p">[</span><span class="s2">&quot;income&quot;</span><span class="p">][</span><span class="s2">&quot;probabilities&quot;</span><span class="p">]],</span>
-    <span class="n">eval_df</span><span class="p">[</span><span class="s2">&quot;income&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="n">predictions</span><span class="p">[</span><span class="s2">"income"</span><span class="p">][</span><span class="s2">"probabilities"</span><span class="p">]],</span>
+    <span class="n">eval_df</span><span class="p">[</span><span class="s2">"income"</span><span class="p">],</span>
     <span class="n">preprocessed_data</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
-    <span class="s2">&quot;income&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;1&quot;</span><span class="p">,</span>
-    <span class="n">model_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Adult Census Income&quot;</span><span class="p">],</span>
-    <span class="n">output_directory</span><span class="o">=</span><span class="s2">&quot;visualization&quot;</span><span class="p">,</span>
-    <span class="n">file_format</span><span class="o">=</span><span class="s2">&quot;png&quot;</span><span class="p">,</span>
+    <span class="s2">"income"</span><span class="p">,</span>
+    <span class="s2">"1"</span><span class="p">,</span>
+    <span class="n">model_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"Adult Census Income"</span><span class="p">],</span>
+    <span class="n">output_directory</span><span class="o">=</span><span class="s2">"visualization"</span><span class="p">,</span>
+    <span class="n">file_format</span><span class="o">=</span><span class="s2">"png"</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 </div>
@@ -5849,7 +5849,7 @@
 <span class="w">                  </span>--output_feature_name<span class="w"> </span>income<span class="w"> </span><span class="se">\</span>
 <span class="w">                  </span>--positive_label<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
 <span class="w">                  </span>--output_directory<span class="w"> </span>visualizations<span class="w"> </span><span class="se">\</span>
-<span class="w">                  </span>--model_names<span class="w"> </span><span class="s2">&quot;Adult Census Income Model&quot;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">                  </span>--model_names<span class="w"> </span><span class="s2">"Adult Census Income Model"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">                  </span>--metrics<span class="w"> </span>accuracy<span class="w"> </span>precision<span class="w"> </span>recall<span class="w"> </span>f1<span class="se">\</span>
 <span class="w">                  </span>--file_format<span class="w"> </span>png
 </code></pre></div>
@@ -5859,15 +5859,15 @@
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.visualize</span><span class="w"> </span><span class="kn">import</span> <span class="n">binary_threshold_vs_metric</span>
 
 <span class="n">binary_threshold_vs_metric</span><span class="p">(</span>
-    <span class="p">[</span><span class="n">predictions</span><span class="p">[</span><span class="s2">&quot;income&quot;</span><span class="p">][</span><span class="s2">&quot;probabilities&quot;</span><span class="p">]],</span>
-    <span class="n">eval_df</span><span class="p">[</span><span class="s2">&quot;income&quot;</span><span class="p">],</span>
+    <span class="p">[</span><span class="n">predictions</span><span class="p">[</span><span class="s2">"income"</span><span class="p">][</span><span class="s2">"probabilities"</span><span class="p">]],</span>
+    <span class="n">eval_df</span><span class="p">[</span><span class="s2">"income"</span><span class="p">],</span>
     <span class="n">preprocessed_data</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
-    <span class="s2">&quot;income&quot;</span><span class="p">,</span>
-    <span class="p">[</span><span class="s2">&quot;accuracy&quot;</span><span class="p">,</span> <span class="s2">&quot;precision&quot;</span><span class="p">,</span> <span class="s2">&quot;recall&quot;</span><span class="p">,</span> <span class="s2">&quot;f1&quot;</span><span class="p">],</span>
+    <span class="s2">"income"</span><span class="p">,</span>
+    <span class="p">[</span><span class="s2">"accuracy"</span><span class="p">,</span> <span class="s2">"precision"</span><span class="p">,</span> <span class="s2">"recall"</span><span class="p">,</span> <span class="s2">"f1"</span><span class="p">],</span>
     <span class="mi">1</span><span class="p">,</span>
-    <span class="n">model_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Adult Census Income&quot;</span><span class="p">],</span>
-    <span class="n">output_directory</span><span class="o">=</span><span class="s2">&quot;visualization&quot;</span><span class="p">,</span>
-    <span class="n">file_format</span><span class="o">=</span><span class="s2">&quot;png&quot;</span><span class="p">,</span>
+    <span class="n">model_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"Adult Census Income"</span><span class="p">],</span>
+    <span class="n">output_directory</span><span class="o">=</span><span class="s2">"visualization"</span><span class="p">,</span>
+    <span class="n">file_format</span><span class="o">=</span><span class="s2">"png"</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 </div>
@@ -5894,7 +5894,7 @@
 <div class="tabbed-block">
 <p><a href="../../user_guide/api/LudwigModel/#ludwig.api.LudwigModel.predict"><code>predict()</code> method</a></p>
 <div class="highlight"><pre><span></span><code><span class="n">predictions</span><span class="p">,</span> <span class="n">prediction_results</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span>
-    <span class="n">dataset</span><span class="o">=</span><span class="n">eval_df</span><span class="p">,</span> <span class="n">skip_save_predictions</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">output_directory</span><span class="o">=</span><span class="s2">&quot;predictions_results&quot;</span>
+    <span class="n">dataset</span><span class="o">=</span><span class="n">eval_df</span><span class="p">,</span> <span class="n">skip_save_predictions</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">output_directory</span><span class="o">=</span><span class="s2">"predictions_results"</span>
 <span class="p">)</span>
 </code></pre></div>
 </div>
@@ -6054,11 +6054,11 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

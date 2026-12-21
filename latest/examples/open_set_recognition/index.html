@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Open set recognition | Ludwig">
@@ -98,10 +98,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -125,7 +125,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -134,7 +134,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5456,8 +5456,8 @@ columns are passed to Ludwig.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torchvision</span><span class="w"> </span><span class="kn">import</span> <span class="n">datasets</span><span class="p">,</span> <span class="n">transforms</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
 
-<span class="n">DATA_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;mnist_data&quot;</span><span class="p">)</span>
-<span class="n">IMG_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;mnist_images&quot;</span><span class="p">)</span>
+<span class="n">DATA_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"mnist_data"</span><span class="p">)</span>
+<span class="n">IMG_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"mnist_images"</span><span class="p">)</span>
 <span class="n">KNOWN_CLASSES</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span>
 <span class="n">UNKNOWN_CLASSES</span> <span class="o">=</span> <span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">]</span>
 
@@ -5468,8 +5468,8 @@ columns are passed to Ludwig.</p>
 <span class="k">def</span><span class="w"> </span><span class="nf">save_image</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">split</span><span class="p">,</span> <span class="n">digit</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
     <span class="n">folder</span> <span class="o">=</span> <span class="n">IMG_DIR</span> <span class="o">/</span> <span class="n">split</span> <span class="o">/</span> <span class="nb">str</span><span class="p">(</span><span class="n">digit</span><span class="p">)</span>
     <span class="n">folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">fpath</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">idx</span><span class="si">:</span><span class="s2">05d</span><span class="si">}</span><span class="s2">.png&quot;</span>
-    <span class="n">Image</span><span class="o">.</span><span class="n">fromarray</span><span class="p">((</span><span class="n">tensor</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span> <span class="o">*</span> <span class="mi">255</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">&quot;uint8&quot;</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;L&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">fpath</span><span class="p">)</span>
+    <span class="n">fpath</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">idx</span><span class="si">:</span><span class="s2">05d</span><span class="si">}</span><span class="s2">.png"</span>
+    <span class="n">Image</span><span class="o">.</span><span class="n">fromarray</span><span class="p">((</span><span class="n">tensor</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span> <span class="o">*</span> <span class="mi">255</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"uint8"</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"L"</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">fpath</span><span class="p">)</span>
     <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">fpath</span><span class="p">)</span>
 
 
@@ -5489,19 +5489,19 @@ columns are passed to Ludwig.</p>
             <span class="k">if</span> <span class="n">counts_unknown</span><span class="p">[</span><span class="n">digit</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">max_unknown</span><span class="p">:</span>
                 <span class="k">continue</span>
             <span class="n">path</span> <span class="o">=</span> <span class="n">save_image</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">split</span><span class="p">,</span> <span class="n">digit</span><span class="p">,</span> <span class="n">global_idx</span><span class="p">)</span>
-            <span class="n">label</span> <span class="o">=</span> <span class="s2">&quot;background&quot;</span> <span class="k">if</span> <span class="n">label_unknown_as_background</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">digit</span><span class="p">)</span>
+            <span class="n">label</span> <span class="o">=</span> <span class="s2">"background"</span> <span class="k">if</span> <span class="n">label_unknown_as_background</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">digit</span><span class="p">)</span>
             <span class="n">counts_unknown</span><span class="p">[</span><span class="n">digit</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">continue</span>
-        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">&quot;image_path&quot;</span><span class="p">:</span> <span class="n">path</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">:</span> <span class="n">label</span><span class="p">})</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">csv_path</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-        <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;image_path&quot;</span><span class="p">,</span> <span class="s2">&quot;label&quot;</span><span class="p">])</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"image_path"</span><span class="p">:</span> <span class="n">path</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="n">label</span><span class="p">})</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">csv_path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="p">[</span><span class="s2">"image_path"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">])</span>
         <span class="n">writer</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
         <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
 
 
-<span class="n">build_csv</span><span class="p">(</span><span class="n">mnist_train</span><span class="p">,</span> <span class="s2">&quot;train.csv&quot;</span><span class="p">,</span> <span class="s2">&quot;train&quot;</span><span class="p">,</span> <span class="n">label_unknown_as_background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">build_csv</span><span class="p">(</span><span class="n">mnist_test</span><span class="p">,</span> <span class="s2">&quot;test.csv&quot;</span><span class="p">,</span> <span class="s2">&quot;test&quot;</span><span class="p">,</span> <span class="n">label_unknown_as_background</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">build_csv</span><span class="p">(</span><span class="n">mnist_train</span><span class="p">,</span> <span class="s2">"train.csv"</span><span class="p">,</span> <span class="s2">"train"</span><span class="p">,</span> <span class="n">label_unknown_as_background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">build_csv</span><span class="p">(</span><span class="n">mnist_test</span><span class="p">,</span> <span class="s2">"test.csv"</span><span class="p">,</span> <span class="s2">"test"</span><span class="p">,</span> <span class="n">label_unknown_as_background</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <p>The resulting <code>train.csv</code> has labels <code>"0"</code> through <code>"7"</code> for known digits and <code>"background"</code> for
 digits 8–9.  The <code>test.csv</code> preserves the true digit labels so we can separately evaluate
@@ -5516,11 +5516,11 @@ the <code>str2idx</code> field of the <code>label</code> output feature:</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">&quot;model&quot;</span> <span class="o">/</span> <span class="s2">&quot;training_set_metadata.json&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"model"</span> <span class="o">/</span> <span class="s2">"training_set_metadata.json"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
     <span class="n">metadata</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 
-<span class="n">BACKGROUND_CLASS</span> <span class="o">=</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">&quot;label&quot;</span><span class="p">][</span><span class="s2">&quot;str2idx&quot;</span><span class="p">][</span><span class="s2">&quot;background&quot;</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;background_class = </span><span class="si">{</span><span class="n">BACKGROUND_CLASS</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">BACKGROUND_CLASS</span> <span class="o">=</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">"label"</span><span class="p">][</span><span class="s2">"str2idx"</span><span class="p">][</span><span class="s2">"background"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"background_class = </span><span class="si">{</span><span class="n">BACKGROUND_CLASS</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <hr />
 <h3 id="ludwig-configuration">Ludwig configuration<a class="headerlink" href="#ludwig-configuration" title="Permanent link">&para;</a></h3>
@@ -5598,17 +5598,17 @@ from ≈ 0.70 for the baseline to ≈ 0.90–0.95 for both agnostophobia models.
 <h4 id="max-softmax-probability-all-models">Max softmax probability (all models)<a class="headerlink" href="#max-softmax-probability-all-models" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">LudwigModel</span>
 
-<span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;results/my_experiment/model&quot;</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"results/my_experiment/model"</span><span class="p">)</span>
 <span class="n">preds</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="n">test_df</span><span class="p">)</span>
 
-<span class="c1"># Ludwig writes the winning class probability into &quot;&lt;feature&gt;_probability&quot;</span>
-<span class="n">max_probs</span> <span class="o">=</span> <span class="n">preds</span><span class="p">[</span><span class="s2">&quot;label_probability&quot;</span><span class="p">]</span>
+<span class="c1"># Ludwig writes the winning class probability into "&lt;feature&gt;_probability"</span>
+<span class="n">max_probs</span> <span class="o">=</span> <span class="n">preds</span><span class="p">[</span><span class="s2">"label_probability"</span><span class="p">]</span>
 <span class="n">is_unknown</span> <span class="o">=</span> <span class="n">max_probs</span> <span class="o">&lt;</span> <span class="mf">0.5</span>  <span class="c1"># tune on validation set</span>
 </code></pre></div>
 <h4 id="logit-norm-objectosphere">Logit norm (Objectosphere)<a class="headerlink" href="#logit-norm-objectosphere" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="c1"># Collect logits before the softmax</span>
-<span class="n">acts</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">collect_activations</span><span class="p">(</span><span class="n">layer_names</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;label/decoder/logits&quot;</span><span class="p">],</span> <span class="n">dataset</span><span class="o">=</span><span class="n">test_df</span><span class="p">)</span>
-<span class="n">logit_norms</span> <span class="o">=</span> <span class="n">acts</span><span class="p">[</span><span class="s2">&quot;label/decoder/logits&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">acts</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">collect_activations</span><span class="p">(</span><span class="n">layer_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"label/decoder/logits"</span><span class="p">],</span> <span class="n">dataset</span><span class="o">=</span><span class="n">test_df</span><span class="p">)</span>
+<span class="n">logit_norms</span> <span class="o">=</span> <span class="n">acts</span><span class="p">[</span><span class="s2">"label/decoder/logits"</span><span class="p">]</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">is_unknown</span> <span class="o">=</span> <span class="n">logit_norms</span> <span class="o">&lt;</span> <span class="mf">3.0</span>  <span class="c1"># tune on validation set</span>
 </code></pre></div>
 <hr />
@@ -5740,11 +5740,11 @@ python<span class="w"> </span>train_open_set.py
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Combiner | Ludwig">
@@ -102,10 +102,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -129,7 +129,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -138,7 +138,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5771,7 +5771,7 @@ to the output feature decoders.</p>
 the <code>concat</code> combiner will be used.</p>
 <h3 id="combiner-types">Combiner Types<a class="headerlink" href="#combiner-types" title="Permanent link">&para;</a></h3>
 <h4 id="concat-combiner">Concat Combiner<a class="headerlink" href="#concat-combiner" title="Permanent link">&para;</a></h4>
-<p><pre class="mermaid"><code>graph LR
+<p data-search-exclude><pre class="mermaid"><code>graph LR
   I1[Encoder Output 1] --&gt; C[Concat];
   IK[...] --&gt; C;
   IN[Encoder Output N] --&gt; C;
@@ -5836,7 +5836,7 @@ initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn
 <li><strong><code>num_ensemble_members</code></strong> (default: <code>4</code>): Number of ensemble members when batch_ensemble is enabled.</li>
 </ul>
 <h4 id="sequence-concat-combiner">Sequence Concat Combiner<a class="headerlink" href="#sequence-concat-combiner" title="Permanent link">&para;</a></h4>
-<p><pre class="mermaid"><code>graph LR
+<p data-search-exclude><pre class="mermaid"><code>graph LR
   I1 --&gt; X1{Tile};
   IK --&gt; X1;
   IN --&gt; X1;
@@ -5906,7 +5906,7 @@ have identical <code>s</code> dimension, otherwise an error will be thrown.</p>
 </li>
 </ul>
 <h4 id="sequence-combiner">Sequence Combiner<a class="headerlink" href="#sequence-combiner" title="Permanent link">&para;</a></h4>
-<p><pre class="mermaid"><code>graph LR
+<p data-search-exclude><pre class="mermaid"><code>graph LR
   I1 --&gt; X1{Tile};
   IK --&gt; X1;
   IN --&gt; X1;
@@ -6000,7 +6000,7 @@ have identical <code>s</code> dimension, otherwise an error will be thrown.</p>
 <li><strong><code>encoder</code></strong> (default: <code>null</code>): </li>
 </ul>
 <h4 id="tabnet-combiner">TabNet Combiner<a class="headerlink" href="#tabnet-combiner" title="Permanent link">&para;</a></h4>
-<p><pre class="mermaid"><code>graph LR
+<p data-search-exclude><pre class="mermaid"><code>graph LR
   I1[Encoder Output 1] --&gt; C[TabNet];
   IK[...] --&gt; C;
   IN[Encoder Output N] --&gt; C;
@@ -6043,7 +6043,7 @@ It returns the final <code>b x h'</code> tensor where <code>h'</code> is the use
 <li><strong><code>entmax_alpha</code></strong> (default: <code>1.5</code>): Must be a number between 1.0 and 2.0. If entmax_mode is <code>adaptive</code>, <code>entmax_alpha</code> is used as the initial value for the learnable parameter. 1 corresponds to softmax, 2 is sparsemax.</li>
 </ul>
 <h4 id="transformer-combiner">Transformer Combiner<a class="headerlink" href="#transformer-combiner" title="Permanent link">&para;</a></h4>
-<p><pre class="mermaid"><code>graph LR
+<p data-search-exclude><pre class="mermaid"><code>graph LR
   I1[Encoder Output 1] --&gt; C["Transformer Stack"];
   IK[...] --&gt; C;
   IN[Encoder Output N] --&gt; C;
@@ -6124,7 +6124,7 @@ initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn
 <li><strong><code>reduce_output</code></strong> (default: <code>mean</code>): Strategy to use to aggregate the output of the transformer. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>none</code>, <code>None</code>, <code>null</code>.</li>
 </ul>
 <h4 id="tabtransformer-combiner">TabTransformer Combiner<a class="headerlink" href="#tabtransformer-combiner" title="Permanent link">&para;</a></h4>
-<p><pre class="mermaid"><code>graph LR
+<p data-search-exclude><pre class="mermaid"><code>graph LR
   I1[Cat Emb 1] --&gt; T1["Concat"];
   IK[...] --&gt; T1;
   IN[Cat Emb N] --&gt; T1;
@@ -6217,7 +6217,7 @@ initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn
 <li><strong><code>reduce_output</code></strong> (default: <code>concat</code>): Strategy to use to aggregate the output of the transformer. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>none</code>, <code>None</code>, <code>null</code>.</li>
 </ul>
 <h4 id="comparator-combiner">Comparator Combiner<a class="headerlink" href="#comparator-combiner" title="Permanent link">&para;</a></h4>
-<p><pre class="mermaid"><code>graph LR
+<p data-search-exclude><pre class="mermaid"><code>graph LR
   I1[Entity 1 Embed 1] --&gt; C1[Concat];
   IK[...] --&gt; C1;
   IN[Entity 1 Embed N] --&gt; C1;
@@ -6948,11 +6948,11 @@ when the batch size that maximizes throughput is significantly higher than the b
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

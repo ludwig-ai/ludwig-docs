@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../../favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
 
   <meta property="og:title" content="Release Process | Ludwig">
@@ -102,10 +102,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -129,7 +129,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/colorful.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -138,7 +138,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-H8VVJF9L6G"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-H8VVJF9L6G",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-H8VVJF9L6G",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5684,11 +5684,11 @@
 <p>Version names always begin with <code>v</code>.</p>
 </div>
 <p>Examples of version names:</p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;vX.Y&quot;</span>  <span class="c1"># Release major version X (starts at 0), minor version Y (starts at 1).</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"vX.Y"</span>  <span class="c1"># Release major version X (starts at 0), minor version Y (starts at 1).</span>
 
-<span class="s2">&quot;vX.Y.Z&quot;</span>  <span class="c1"># Release major version X (starts at 0), minor version Y (starts at 1), patch Z (starts at 1).</span>
-<span class="s2">&quot;vX.YrcZ&quot;</span>  <span class="c1"># Release candidate Z, without a period. (starts at 1)</span>
-<span class="s2">&quot;vX.Y.dev&quot;</span>  <span class="c1"># Developer version, with a period.</span>
+<span class="s2">"vX.Y.Z"</span>  <span class="c1"># Release major version X (starts at 0), minor version Y (starts at 1), patch Z (starts at 1).</span>
+<span class="s2">"vX.YrcZ"</span>  <span class="c1"># Release candidate Z, without a period. (starts at 1)</span>
+<span class="s2">"vX.Y.dev"</span>  <span class="c1"># Developer version, with a period.</span>
 </code></pre></div>
 <p>Inspiration:</p>
 <ul>
@@ -5702,7 +5702,7 @@ git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </
 git<span class="w"> </span>push<span class="w"> </span>--set-upstream<span class="w"> </span>origin<span class="w"> </span>ludwig_release
 </code></pre></div>
 <p>Update the versions referenced in globals and setup. <a href="https://github.com/ludwig-ai/ludwig/pull/1723/files">Reference PR</a>.</p>
-<div class="highlight"><pre><span></span><code>git commit -m &quot;Update ludwig version to vX.YrcZ.&quot;
+<div class="highlight"><pre><span></span><code>git commit -m "Update ludwig version to vX.YrcZ."
 git push
 </code></pre></div>
 <p>Create a PR with the change requesting a merge from <code>ludwig_release</code> to the target branch.</p>
@@ -5716,7 +5716,7 @@ should be the PR that upgrades ludwig versions in code.</p>
 git<span class="w"> </span>pull
 </code></pre></div>
 <p>Add a tag to the commit locally:</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>vX.YrcZ<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Ludwig vX.YrcZ&quot;</span>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>vX.YrcZ<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Ludwig vX.YrcZ"</span>
 </code></pre></div>
 <p>Push tags to the repo.</p>
 <div class="highlight"><pre><span></span><code>git push --follow-tags
@@ -5742,7 +5742,7 @@ with the newest version.</p>
 &gt; python code_doc_autogen.py
 </code></pre></div>
 <p>If there are any changes, commit them.</p>
-<div class="highlight"><pre><span></span><code>&gt; git commit -m &quot;Update auto-generated docs.&quot;
+<div class="highlight"><pre><span></span><code>&gt; git commit -m "Update auto-generated docs."
 &gt; git push --set-upstream origin update_docs
 </code></pre></div>
 <p>Create a PR.</p>
@@ -5947,11 +5947,11 @@ git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.tabs.sticky", "content.tabs.link", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "latest", "provider": "mike"}}</script>
     
     
   
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   <script>

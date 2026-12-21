@@ -28,7 +28,7 @@ repos:
       - id: trailing-whitespace
       - id: mixed-line-ending
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.14
+    rev: v0.17.8
     hooks:
       - id: ruff
         name: Lint and fix (ruff)
@@ -36,7 +36,7 @@ repos:
       - id: ruff-format
         name: Format code (ruff)
   - repo: https://github.com/asottile/blacken-docs
-    rev: 1.20.0
+    rev: 1.21.0
     hooks:
       - id: blacken-docs
         args: [--line-length=120, --skip-errors]

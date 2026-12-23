@@ -7,6 +7,8 @@ definition of "normal". Unlike supervised classification, anomaly detection typi
 to abundant normal training data but few or no labeled anomalies — making it a natural fit for
 **one-class learning** objectives.
 
+This example requires Ludwig 0.18.3 or later.
+
 Ludwig's `anomaly` output feature implements three hypersphere-based objectives from the
 Deep One-Class Classification family:
 
@@ -71,10 +73,7 @@ trainer:
   learning_rate: 0.001
 
 combiner:
-  type: concat
-  fc_layers:
-    - output_size: 64
-    - output_size: 32
+  type: concat   # without layers, whose bias parameters would allow a collapse
 ```
 
 The `nu` parameter controls the **soft-boundary** relaxation. Set `nu: 0` for hard-boundary
@@ -113,11 +112,11 @@ output_features:
 
 DROCC prevents **hypersphere collapse** — a failure mode where an expressive encoder learns
 to map all inputs to the same point, trivially minimising the SVDD loss while learning
-nothing. It works by generating adversarial perturbations around each normal training point
-and penalising the model if the perturbed points score as normal.
+nothing. It works by generating adversarial perturbations around each training sample
+and penalising the model if the perturbed samples score as normal.
 
-Use DROCC when training with expressive encoders (e.g. transformer-based input features or
-deep combiner stacks) that are prone to degenerate solutions.
+Ludwig perturbs the output of the combiner, so DROCC protects the layers of the decoder, but not the encoders and the
+combiner. See [Avoiding collapse](../configuration/features/anomaly_features.md#avoiding-collapse) for those.
 
 ## Training
 
@@ -159,14 +158,14 @@ results = model.train(dataset=train_df)
 train_stats = results.train_stats
 
 # Predict — returns a DataFrame; anomaly scores are in the
-# 'anomaly_anomaly_score_predictions' column
+# 'anomaly_anomaly_score' column
 predictions, _ = model.predict(dataset=test_df)
-print(predictions[["anomaly_anomaly_score_predictions"]].describe())
+print(predictions[["anomaly_anomaly_score"]].describe())
 ```
 
 ## Evaluation
 
-After prediction, each sample has an `anomaly_anomaly_score_predictions` value (the squared
+After prediction, each sample has an `anomaly_anomaly_score` value (the squared
 distance from the hypersphere centre). To convert scores into binary predictions you need
 a **threshold**:
 
@@ -174,17 +173,17 @@ a **threshold**:
   threshold. Samples above this value are classified as anomalies.
 - **Auto threshold**: set `threshold: auto` in the output feature config. Ludwig will
   automatically select the `threshold_percentile`-th percentile of validation scores after
-  training.
+  training. This is the default, and the `anomaly_predictions` column uses it.
 - **Fixed threshold**: set `threshold: 0.5` (or any float) in the output feature config.
 
 ```python
 import numpy as np
 
 # Compute threshold from normal validation scores
-normal_val_scores = predictions.loc[test_df["anomaly"] == 0, "anomaly_anomaly_score_predictions"].values
+normal_val_scores = predictions.loc[test_df["anomaly"] == 0, "anomaly_anomaly_score"].values
 threshold = np.percentile(normal_val_scores, 95)
 
-is_anomaly = predictions["anomaly_anomaly_score_predictions"] > threshold
+is_anomaly = predictions["anomaly_anomaly_score"] > threshold
 print(f"Flagged as anomalous: {is_anomaly.sum()} / {len(is_anomaly)}")
 ```
 
@@ -193,7 +192,7 @@ To measure ranking quality (independent of threshold choice), compute **AUC-ROC*
 ```python
 from sklearn.metrics import roc_auc_score
 
-scores = predictions["anomaly_anomaly_score_predictions"].values
+scores = predictions["anomaly_anomaly_score"].values
 labels = test_df["anomaly"].values  # 0 = normal, 1 = anomalous
 
 auc = roc_auc_score(labels, scores)
@@ -206,15 +205,16 @@ print(f"AUC-ROC: {auc:.4f}")
 |------|----------------|----------|---------------|
 | `deep_svdd` | None (fully unsupervised) | General-purpose baseline; simple tabular data | `nu` (soft-boundary fraction) |
 | `deep_sad` | Small set of labeled anomalies | When a few verified anomalies are available | `eta` (repulsion strength) |
-| `drocc` | None (fully unsupervised) | Expressive encoders prone to collapse; structured data | `perturbation_strength`, `num_perturbation_steps` |
+| `drocc` | None (fully unsupervised) | Decoders with several layers | `perturbation_strength`, `num_perturbation_steps` |
 
 **Rules of thumb:**
 
 - Start with `deep_svdd`. It is the simplest and most widely validated variant.
 - If you have even a handful of confirmed anomaly examples, try `deep_sad`. A ratio as low
   as 5% labeled anomalies in the training set often improves AUC-ROC by several points.
-- Switch to `drocc` if you observe that validation anomaly scores do not increase over
-  training epochs (a sign of collapse), or if you are using transformer-based input features.
+- Switch to `drocc` if you give the decoder more layers.
+- With encoders or combiners that have trainable layers, check `anomaly_auroc` on a validation set with labeled
+  anomalies. The training loss does not show a collapse.
 
 ## Full config reference
 

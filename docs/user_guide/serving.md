@@ -75,6 +75,21 @@ The same timeout is exposed as the `--prediction_timeout` flag on `ludwig serve`
 that exceed the timeout return HTTP 504 and are emitted through the structured-logging
 middleware so they can be aggregated by downstream log collectors.
 
+### Limits
+
+Since Ludwig 0.18.3, this server and the Ray Serve deployment refuse work that would use up the resources of the machine:
+
+| Limit | Value | Status |
+|-------|-------|--------|
+| Size of a request | 64 MiB | 413 |
+| Rows of a batch | 256 | 413 |
+| Predictions at the same time, per process or replica | 2 | 503 |
+| Duration of a prediction | `prediction_timeout`, 30 seconds with Ray Serve | 504 |
+
+A prediction that timed out cannot be interrupted, so it counts as running until it ends. Ray Serve queues up to 100
+requests before it answers with 503. Split larger datasets into several requests, or use `ludwig predict`. Calls through a
+Ray Serve handle (`handle.predict.remote(...)`) are not limited in size or duration.
+
 ## LLM Serving with vLLM
 
 For LLM models, Ludwig provides an OpenAI-compatible serving backend powered by vLLM with PagedAttention and continuous batching.

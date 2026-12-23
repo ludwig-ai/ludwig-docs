@@ -263,7 +263,12 @@ output_features:
           value: "negative"
 ```
 
-Constrained decoding requires a HuggingFace tokenizer (the default for `llm` models).
+Constrained decoding requires a HuggingFace tokenizer (the default for `llm` models). Before Ludwig 0.18.3, the output could
+contain several labels or parts of them.
+
+- The labels have to fit in `max_new_tokens`. The prediction is `fallback_label` if the output is cut off before it.
+- The probabilities of the categories come from the first generated token, so labels that start with the same token get the
+  same probability.
 
 # Prompt
 
@@ -790,6 +795,9 @@ Check out the description for these parameters below!
 
 {{ render_fields(schema_class_to_fields(gen)) }}
 
+Parameters that do not apply are left out: `temperature`, `top_k`, `top_p` and the like without `do_sample`, and
+`early_stopping`, `length_penalty` and the like without beam search. A `temperature` of 0 means greedy decoding.
+
 ## Generation Strategies
 
 Text generation can be performed in a variety of ways for inference. Broadly, there are 5 strategies:
@@ -849,6 +857,10 @@ If you want to enable a decoding strategy other than **greedy decoding**, you ca
     num_beams: 2 # Must be > 1
     num_beam_groups: 2 # Must be > 1
   ```
+
+Contrastive search and diverse beam search are no longer part of the `transformers` library. It downloads their code from the
+[transformers-community](https://huggingface.co/transformers-community) repositories and runs it on your machine, so you have
+to allow it with `trust_remote_code: true` at the top level of the config (since Ludwig 0.18.3).
 
 To read more about how these decoding strategies work in a visual manner, check out [this](https://huggingface.co/blog/how-to-generate) excellent blogpost by HuggingFace.
 

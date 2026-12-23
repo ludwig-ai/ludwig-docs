@@ -1,10 +1,14 @@
 # Loss Functions
 
-This page documents the loss functions available in Ludwig 0.15. Each loss is registered for a
+This page documents additional loss functions. Each loss is registered for a
 specific set of feature types and is selected by setting `loss.type` on the output feature.
 
 For the complete loss catalog (including classic cross-entropy, MSE, MAE, and sequence
 losses), see the per-feature-type pages under **Features**.
+
+!!! note "Ludwig 0.18.3 or later"
+
+    In earlier versions, training with most of these losses fails.
 
 ---
 
@@ -22,7 +26,7 @@ output_features:
   - name: label
     type: category
     loss:
-      type: focal_loss
+      type: focal
       alpha: 0.25     # class-balance factor
       gamma: 2.0      # focusing parameter (0 → plain cross-entropy)
 ```
@@ -48,7 +52,7 @@ output_features:
     decoder:
       type: unet
     loss:
-      type: dice_loss
+      type: dice
       smooth: 1.0     # Laplace smoothing added to numerator and denominator
 ```
 
@@ -73,7 +77,7 @@ output_features:
   - name: mask
     type: image
     loss:
-      type: lovasz_softmax_loss
+      type: lovasz_softmax
 ```
 
 Lovász-Softmax has no tunable hyperparameters beyond the overall `weight`. It is more
@@ -96,7 +100,7 @@ output_features:
   - name: class
     type: category
     loss:
-      type: poly_loss
+      type: poly
       epsilon: 1.0
 ```
 
@@ -120,9 +124,15 @@ output_features:
   - name: embedding
     type: vector
     loss:
-      type: nt_xent_loss
+      type: nt_xent
       temperature: 0.07
+
+trainer:
+  should_shuffle: false   # keep the pairs next to each other
 ```
+
+Ludwig shuffles the training set by default, which separates the pairs. Set `should_shuffle: false`, use an even
+`batch_size`, and make sure that the split keeps the two rows of a pair together and in order.
 
 Lower temperatures produce sharper contrasts and are preferred when the embedding space is
 high-dimensional (the SimCLR paper uses `0.1`). Feed the model two augmented views of each
@@ -130,12 +140,11 @@ example so that every batch contains an even number of rows ordered as pairs.
 
 ---
 
-## Entmax-1.5
+## Entmax-1.5 and sparsemax
 
 Registered on: `category`, `text`, `sequence`.
 
-`entmax_1.5_loss` was already implemented in earlier versions but is first registered for
-configuration use in 0.15. It trains the model under the sparse `entmax-1.5` projection
+`entmax15` trains the model under the sparse `entmax-1.5` projection
 ([Peters et al., ACL 2019](https://arxiv.org/abs/1905.05702)), which sits between softmax
 and sparsemax and often yields more interpretable, sparse output distributions for
 classification tasks with many labels.
@@ -145,10 +154,11 @@ output_features:
   - name: tag
     type: category
     loss:
-      type: entmax_1.5_loss
+      type: entmax15
 ```
 
-No extra hyperparameters are required.
+`sparsemax` is even sparser. Neither has any hyperparameters. The predicted probabilities use the same projection, so they
+can be exactly 0.
 
 ---
 

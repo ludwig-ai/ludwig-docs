@@ -233,6 +233,10 @@ trainer:
     validation_metric: accuracy
 ```
 
+A metric that is not a number (NaN) is never the best one. This happens if it cannot be computed on the validation set,
+for example `roc_auc` if all examples have the same class. If it never has a value, the last model is kept and early
+stopping does not apply.
+
 ## Disabling early stopping
 
 `trainer.early_stop` can be set to `-1`, which disables early stopping entirely.
@@ -286,6 +290,33 @@ trainer:
 Users training on GPUs can often increase training throughput by increasing
 the `batch_size` so that more examples are computed every training step. Set
 `batch_size` to `auto` to use the largest batch size that can fit in memory.
+
+## Start and end tokens of the response
+
+During fine-tuning, the model sees the prompt, the response and one end token. Tokenizers such as those of Llama add a start
+token to every text. Since Ludwig 0.18.3, only the prompt has it. Earlier versions also put one between the prompt and the
+response, so models learned to generate it first.
+
+Predictions of models trained with an earlier version do not change. Their `loss` and `perplexity` do, and Ludwig warns
+about it when they are loaded. Train such a model again for the best result.
+
+## Pack short sequences together
+
+=== "LLM"
+
+```yaml
+trainer:
+    type: finetune
+    packing: true
+    packing_max_sequences_per_pack: 8
+```
+
+By default, every example of a batch is padded to the length of the longest one. With `packing`, short examples share a row
+instead, which saves the computation on padding when the lengths differ a lot. The model does not see the other examples
+of its row, so training gives the same result.
+
+Packing requires Ludwig 0.18.3 (earlier versions ignore the option) and the `finetune` trainer. Models that cannot keep the
+examples of a row apart, such as those with recurrent layers, are refused with an error before the first training step.
 
 ## Use mixed precision
 

@@ -92,10 +92,11 @@ print(response.json())
 
 ### Autoscaling
 
-Ray Serve supports autoscaling out of the box. Modify `deploy_ludwig_model` to pass
-`autoscaling_config`:
+Ray Serve supports autoscaling out of the box. Each replica runs up to 2 predictions at the same time, so the target has to
+be lower than that:
 
 ```python
+from ray import serve
 from ray.serve.config import AutoscalingConfig
 from ludwig.serve_ray_serve import make_ludwig_deployment_class
 
@@ -109,7 +110,7 @@ app = DeploymentClass.options(
     autoscaling_config=AutoscalingConfig(
         min_replicas=1,
         max_replicas=10,
-        target_num_ongoing_requests_per_replica=5,
+        target_ongoing_requests=1,
     )
 ).bind("results/experiment_run/model")
 
@@ -125,14 +126,11 @@ from ludwig.serve_ray_serve import make_ludwig_deployment_class
 ModelV1 = make_ludwig_deployment_class(num_replicas=1)
 ModelV2 = make_ludwig_deployment_class(num_replicas=1)
 
-app_v1 = ModelV1.bind("results/model_v1")
-app_v2 = ModelV2.bind("results/model_v2")
-
-# Route 80% to v1, 20% to v2
-serve.run(
-    {"v1": serve.options(route_prefix="/v1")(app_v1), "v2": serve.options(route_prefix="/v2")(app_v2)},
-)
+serve.run(ModelV1.bind("results/model_v1"), name="v1", route_prefix="/v1")
+serve.run(ModelV2.bind("results/model_v2"), name="v2", route_prefix="/v2")
 ```
+
+Both versions run side by side. Split the traffic between `/v1` and `/v2` in the client or in a load balancer.
 
 ---
 

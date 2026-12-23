@@ -32,7 +32,7 @@ hyperopt:
 - `goal` which indicates if to minimize or maximize a metric or a loss of any of the output features on any of the dataset splits. Available values are: `minimize` (default) or `maximize`.
 - `output_feature` is a `str` containing the name of the output feature that we want to optimize the metric or loss of. Available values are `combined` (default) or the name of any output feature provided in the configuration. `combined` is a special output feature that allows to optimize for the aggregated loss and metrics of all output features.
 - `metric` is the metric that we want to optimize for. The default one is `loss`, but depending on the type of the feature defined in `output_feature`, different metrics and losses are available. Check the metrics section of the specific output feature type to figure out what metrics are available to use.
-- `split` is the split of data that we want to compute our metric on. By default it is the `validation` split, but you have the flexibility to specify also `train` or `test` splits.
+- `split` is the split of data that we want to compute our metric on. By default it is the `validation` split, but you have the flexibility to specify also `train` or `test` splits. Before Ludwig 0.18.2, only `validation` worked with every executor.
 - `parameters` section consists of a set of hyperparameters to optimize. They are provided as keys (the names of the parameters) and values associated with them (that define the search space). The values vary depending on the type of the hyperparameter. Syntax for this section is based on [Ray Tune's Search Space parameters](https://docs.ray.io/en/latest/tune/api_docs/search_space.html).
 - `search_alg` section specifies the algorithm to sample the defined `parameters` space. Candidate algorithms are those found in [Ray Tune's Search Algorithms](https://docs.ray.io/en/latest/tune/api_docs/suggestion.html).
 - `executor` section specifies how to execute the hyperparameter optimization. The execution could happen locally in a serial manner or in parallel across multiple workers and with GPUs as well if available.  The `executor` section includes specification for work scheduling and the number of samples to generate.
@@ -204,7 +204,7 @@ hyperopt:
     - `tpe` — Tree-structured Parzen Estimator.
     - `cmaes` — Covariance Matrix Adaptation Evolution Strategy. Effective for continuous spaces.
     - `random` — Random search baseline.
-- `pruner`: Early-stopping strategy for unpromising trials, based on their validation metric after each evaluation.
+- `pruner`: Early-stopping strategy for unpromising trials, based on their metric on the `split` of the search after each evaluation.
     - `null` (default) — no pruning.
     - `median` — prune trials worse than the median at each step.
     - `hyperband` — HyperbandPruner.

@@ -59,6 +59,10 @@ backend:
     type: dask
 ```
 
+If no Ray cluster is running, Ludwig starts one on your machine. Since version 0.18.2, it turns off the export of Ray's own
+metrics there, because it can crash the process at exit. To see them in the Ray dashboard, set the environment variable
+`RAY_enable_open_telemetry=true`.
+
 ## Running Ludwig with Ray
 
 To use the Ray with Ludwig, you will need to have a running Ray cluster. The simplest way to start a Ray cluster is to

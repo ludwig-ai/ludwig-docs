@@ -14,10 +14,13 @@ from __future__ import annotations
 
 import contextlib
 import io
+import logging
 import warnings
 
+log = logging.getLogger("mkdocs.hooks.suppress_import_warnings")
 
-def on_startup(**kwargs) -> None:  # noqa: ARG001
+
+def on_startup(**kwargs) -> None:
     # sentencepiece SWIG wrappers lack __module__
     warnings.filterwarnings("ignore", message="builtin type Swig.*has no __module__")
     warnings.filterwarnings(
@@ -35,5 +38,5 @@ def on_startup(**kwargs) -> None:  # noqa: ARG001
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             import bitsandbytes  # noqa: F401
-    except Exception:
-        pass
+    except (ImportError, OSError, RuntimeError) as error:
+        log.debug("bitsandbytes is not available: %s", error)

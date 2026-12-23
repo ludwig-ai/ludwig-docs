@@ -255,7 +255,9 @@ hooks:
 
 plugins:
   - search
-  - macros
+  - macros:
+      # Otherwise, a page with a failed macro is published with the error instead of its content.
+      on_error_fail: true
   - mkdocstrings:
       default_handler: python
       handlers:

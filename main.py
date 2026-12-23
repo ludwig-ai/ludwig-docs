@@ -1,7 +1,7 @@
-# ruff: noqa: E402
 import json
 import os
 import sys
+
 import yaml
 from pydantic.fields import PydanticUndefined
 
@@ -13,15 +13,16 @@ if os.path.isdir(_ludwig_src) and _ludwig_src not in sys.path:
     sys.path.insert(0, _ludwig_src)
 
 # Force populate combiner registry:
-from ludwig.constants import MODEL_ECD  # noqa: E402
+from ludwig.constants import MODEL_ECD
+from ludwig.error import ConfigValidationError
 from ludwig.schema.combiners.utils import get_combiner_registry
 from ludwig.schema.decoders.utils import get_decoder_cls
 from ludwig.schema.encoders.text_encoders import HFEncoderConfig
-from ludwig.schema.encoders.utils import get_encoder_cls, get_encoder_classes
+from ludwig.schema.encoders.utils import get_encoder_classes, get_encoder_cls
 from ludwig.schema.features.augmentation.utils import get_augmentation_cls
+from ludwig.schema.features.loss import get_loss_classes, get_loss_schema_registry
 from ludwig.schema.features.preprocessing.utils import preprocessing_registry
 from ludwig.schema.features.utils import get_input_feature_cls, get_output_feature_cls
-from ludwig.schema.features.loss import get_loss_schema_registry, get_loss_classes
 from ludwig.schema.llms.generation import LLMGenerationConfig
 from ludwig.schema.llms.model_parameters import ModelParametersConfig, RoPEScalingConfig
 from ludwig.schema.llms.peft import adapter_registry
@@ -53,9 +54,8 @@ def flatten(d, prefix=""):
         ):
             default = v.default_factory()
             cls = type(default)
-            if hasattr(cls, "model_fields"):
-                if "type" not in cls.model_fields:
-                    o_dict.update(flatten(cls.model_fields, key))
+            if hasattr(cls, "model_fields") and "type" not in cls.model_fields:
+                o_dict.update(flatten(cls.model_fields, key))
         elif (
             v is not None
             and hasattr(v, "default")
@@ -63,9 +63,8 @@ def flatten(d, prefix=""):
         ):
             default = v.default
             cls = type(default)
-            if hasattr(cls, "model_fields"):
-                if "type" not in cls.model_fields:
-                    o_dict.update(flatten(cls.model_fields, key))
+            if hasattr(cls, "model_fields") and "type" not in cls.model_fields:
+                o_dict.update(flatten(cls.model_fields, key))
 
     return o_dict
 
@@ -81,9 +80,7 @@ def _get_parameter_metadata(field):
 
 def is_internal(field):
     param_meta = _get_parameter_metadata(field)
-    if param_meta and param_meta.get("internal_only"):
-        return True
-    return False
+    return bool(param_meta and param_meta.get("internal_only"))
 
 
 def expected_impact(field):
@@ -223,9 +220,9 @@ def define_env(env):
         internal_fields = {n for n, f in schema_fields.items() if is_internal(f)}
         try:
             instance_dict = cls(**updates).to_dict()
-        except Exception:
-            # Some configs have required fields (e.g. vocab) that can't be
-            # instantiated with defaults; fall back to raw field defaults.
+        except (ConfigValidationError, ImportError, TypeError, ValueError):
+            # Some configs have required fields (e.g. vocab) or need optional packages, so
+            # they can't be instantiated with defaults; fall back to raw field defaults.
             instance_dict = {
                 k: (f.default if f.default is not PydanticUndefined else None)
                 for k, f in schema_fields.items()
@@ -234,7 +231,7 @@ def define_env(env):
 
         if sort_by_impact:
             sorted_fields = flatten(sort_fields(schema_fields))
-            d = {k: d[k] for k in sorted_fields.keys() if k in d}
+            d = {k: d[k] for k in sorted_fields if k in d}
 
         exclude = exclude or []
         d = {k: v for k, v in d.items() if k not in exclude}

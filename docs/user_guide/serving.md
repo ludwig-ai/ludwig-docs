@@ -91,7 +91,7 @@ Since Ludwig 0.18.3, all servers refuse work that would use up the resources of 
 | Rows of a batch | 256, or `--max_batch_rows` of `ludwig serve` | 413, or 400 with KServe |
 | Columns of a batch besides the inputs of the model | 1000 | 413 |
 | Time to receive a request | 30 seconds | 408 |
-| Requests over 1 MiB that are received at the same time | 4 | 503 |
+| Incomplete requests over 1 MiB, together | 256 MiB | 503 |
 | Predictions at the same time, per process or replica | 2 | 503 |
 | Duration of a prediction | 30 seconds, or `--prediction_timeout` of `ludwig serve` | 504 |
 

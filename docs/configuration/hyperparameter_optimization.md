@@ -169,17 +169,22 @@ You can find the full list of supported search algorithm names in Ray Tune's [cr
 
 ## Native Optuna Executor
 
-Ludwig 0.15 adds a native Optuna executor that runs hyperparameter optimization directly without
-requiring Ray Tune as an intermediary. This is the simplest option for single-machine hyperopt.
+The native Optuna executor runs the trials one after the other, without Ray Tune. This is the simplest option for
+single-machine hyperopt.
+
+!!! warning
+    This executor requires Ludwig 0.18.1. Earlier versions replaced `type: optuna` with `ray` when loading the config.
 
 ```yaml
 hyperopt:
   executor:
     type: optuna
     num_samples: 50
-    sampler: auto       # auto | gp | tpe | cmaes | random
+    sampler: auto       # auto (= tpe) | gp | tpe | cmaes | random
     pruner: null        # null | median | hyperband | sha | nop
     storage: null       # null or a SQLite/PostgreSQL URL for persistence
+    study_name: null    # name of the study in the storage
+    time_budget_s: 3600
   goal: minimize
   metric: loss
   parameters:
@@ -192,22 +197,27 @@ hyperopt:
 **Parameters:**
 
 - `num_samples`: Number of trials to run.
+- `time_budget_s`: No more trials are started after this number of seconds (default: 3600).
 - `sampler`: Optuna sampler algorithm.
-    - `auto` — Optuna's `AutoSampler` (selects the best algorithm for the search space).
+    - `auto` (default) — the same as `tpe`.
     - `gp` — Gaussian-process Bayesian optimization (`GPSampler`). High quality but slow on large spaces.
-    - `tpe` — Tree-structured Parzen Estimator (default when `auto` is unavailable).
+    - `tpe` — Tree-structured Parzen Estimator.
     - `cmaes` — Covariance Matrix Adaptation Evolution Strategy. Effective for continuous spaces.
     - `random` — Random search baseline.
-- `pruner`: Early-stopping strategy for unpromising trials.
+- `pruner`: Early-stopping strategy for unpromising trials, based on their validation metric after each evaluation.
     - `null` (default) — no pruning.
     - `median` — prune trials worse than the median at each step.
     - `hyperband` — HyperbandPruner.
     - `sha` — Successive Halving.
     - `nop` — no pruning (explicit no-op).
 - `storage`: Optuna storage URL for persistence and resumability. Use a SQLite URL like
-  `sqlite:///hyperopt.db` to save trial results to disk so runs can be resumed after
-  interruption. Supports PostgreSQL (`postgresql://user:pass@host/db`) for multi-process
-  parallelism.
+  `sqlite:///hyperopt.db` to save trial results to disk. Running the same study again adds
+  `num_samples` trials to it, and the results include the successful trials of earlier runs.
+- `study_name`: Name of the study in the storage (default: `ludwig_hyperopt`). Use a different one for each search: a
+  study of another metric, goal, split or output feature cannot be resumed.
+
+The supported spaces are `uniform`, `quniform`, `loguniform`, `randint`, `qrandint`, `lograndint`, `choice` and
+`grid_search`, which samples from its values like `choice`.
 
 **Example: SQLite-backed resumable run**
 
@@ -222,7 +232,7 @@ hyperopt:
 ```
 
 !!! note
-    Install the `optuna` package before using this executor: `pip install optuna`.
+    Install Optuna with `pip install 'ludwig[hyperopt]'`.
 
 ## Ray Tune Executor
 

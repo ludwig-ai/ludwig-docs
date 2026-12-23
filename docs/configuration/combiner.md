@@ -433,37 +433,12 @@ Parameters:
 
 ### TabPFN v2 Combiner
 
-The `tabpfn_v2` combiner wraps the pretrained [TabPFN v2](https://github.com/PriorLabs/TabPFN)
-foundation model as the ECD fusion block. TabPFN v2 uses in-context learning — it treats the
-training set as context and makes predictions without gradient-based fine-tuning, similar to how
-GPT-4 does few-shot learning.
+!!! warning
 
-**When to use**: Small tabular datasets (≤ 10k rows) where gradient-based fine-tuning tends to
-overfit. TabPFN v2 consistently outperforms tuned gradient boosting and neural networks on
-small tabular benchmarks. For large datasets, use `concat`, `ft_transformer`, or `tabnet` instead.
-
-```bash
-pip install tabpfn  # optional dependency
-```
-
-```yaml
-combiner:
-  type: tabpfn_v2
-  output_size: 128      # Width of the learnable projection head on top of TabPFN
-  n_estimators: 4       # Ensemble members (higher = better accuracy, slower inference)
-  device: auto          # auto | cpu | cuda
-```
-
-!!! note
-    TabPFN v2 requires the optional `tabpfn` package. The combiner will raise a clear
-    `ImportError` with install instructions if the package is not found.
-
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `output_size` | 128 | Width of the learnable projection head on top of TabPFN's encoder |
-| `tabpfn_hidden_size` | 512 | TabPFN v2's internal hidden width |
-| `n_estimators` | 4 | Number of ensemble members used during prediction |
-| `device` | `auto` | Device for TabPFN inference: `auto`, `cpu`, `cuda` |
+    This combiner does not run TabPFN, despite its name. It is a single linear projection of the concatenated
+    encoder outputs. Use `concat`, `ft_transformer` or `tabnet` instead. The name remains valid so that existing
+    configs keep working. Since Ludwig 0.18.1 it no longer needs the `tabpfn` package, and AutoML no longer
+    selects it.
 
 {% set tabpfn_combiner = get_combiner_schema("tabpfn_v2") %}
 {{ render_yaml(tabpfn_combiner, parent="combiner") }}

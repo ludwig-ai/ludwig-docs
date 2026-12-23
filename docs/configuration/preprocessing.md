@@ -114,6 +114,19 @@ such a key is available for a couple of reasons:
 {% set hash_split = get_split_schema("hash") %}
 {{ render_yaml(hash_split, parent="split", updates={"column": "user_id"}) }}
 
+## Group Split
+
+Like hash splitting, group splitting (since Ludwig 0.18.1) keeps all rows that share a value in the same split.
+It also takes the size of the groups into account, so the splits come closer to the requested proportions when
+there are few groups or their sizes differ a lot. The assignment depends on the random seed.
+
+Rows without a value in the column form one group.
+
+Use hash splitting instead when existing samples must keep their split as new ones are added.
+
+{% set group_split = get_split_schema("group") %}
+{{ render_yaml(group_split, parent="split", updates={"column": "user_id"}) }}
+
 # Data Balancing
 
 Users working with imbalanced datasets can specify an oversampling or

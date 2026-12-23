@@ -67,7 +67,8 @@ trainer:
   type: dpo
   epochs: 1
   learning_rate: 5.0e-7
-  beta: 0.1  # KL penalty coefficient
+  rejected_column: rejected
+  dpo_beta: 0.1  # higher values keep the policy closer to the reference model
 
 input_features:
   - name: prompt
@@ -87,8 +88,10 @@ trainer:
   type: kto
   epochs: 1
   learning_rate: 5.0e-7
-  desirable_weight: 1.0
-  undesirable_weight: 1.0
+  batch_size: 2  # at least 2
+  label_column: label
+  kto_desirable_weight: 1.0
+  kto_undesirable_weight: 1.0
 ```
 
 ## Uploading to HuggingFace Hub

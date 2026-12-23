@@ -7852,12 +7852,14 @@ column (containing rejected completions).</p>
 <p>Parameters:</p>
 <ul>
 <li><strong><code>dpo_beta</code></strong> (default <code>0.1</code>): Temperature parameter controlling how much the policy can deviate from
-  the reference model. Lower values keep the policy closer to the reference. Typical range: 0.05 to 0.5.</li>
+  the reference model. Higher values keep the policy closer to the reference. Typical range: 0.05 to 0.5.</li>
 <li><strong><code>dpo_loss_type</code></strong> (default <code>sigmoid</code>): DPO loss variant. <code>sigmoid</code> is the standard DPO loss.
   <code>ipo</code> is Identity Preference Optimization which uses a squared loss.</li>
 <li><strong><code>dpo_label_smoothing</code></strong> (default <code>0.0</code>): Label smoothing for DPO preference targets. 0 means no smoothing.</li>
-<li><strong><code>rejected_column</code></strong> (default <code>rejected</code>): Name of the column containing rejected completions.</li>
+<li><strong><code>rejected_column</code></strong> (default <code>rejected</code>): Name of the dataset column with the rejected response to each
+  prompt. The chosen response is the output feature.</li>
 </ul>
+<p>DPO, KTO and ORPO read their preference data since Ludwig 0.18.1.</p>
 <h4 id="kto-trainer">KTO Trainer<a class="headerlink" href="#kto-trainer" title="Permanent link">&para;</a></h4>
 <p>Kahneman-Tversky Optimization (Ethayarajh et al., 2024) is a preference optimization method that works
 with binary feedback (good/bad) rather than requiring paired preferences. This makes it practical when
@@ -7865,9 +7867,22 @@ paired preference data is unavailable.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">model_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">llm</span>
 <span class="nt">trainer</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">kto</span>
+<span class="w">    </span><span class="nt">batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
 <span class="w">    </span><span class="nt">kto_beta</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
-<span class="w">    </span><span class="nt">rejected_column</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rejected</span>
+<span class="w">    </span><span class="nt">kto_desirable_weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">    </span><span class="nt">kto_undesirable_weight</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">    </span><span class="nt">label_column</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">label</span>
 </code></pre></div>
+<p>Parameters:</p>
+<ul>
+<li><strong><code>label_column</code></strong> (default <code>label</code>): Name of the dataset column that says whether each response is
+  desirable (true/false, 1/0 or yes/no). It replaces <code>rejected_column</code> since Ludwig 0.18.1. The response is
+  the output feature.</li>
+<li><strong><code>kto_beta</code></strong> (default <code>0.1</code>): Temperature parameter. Higher values keep the policy closer to the reference.</li>
+<li><strong><code>kto_desirable_weight</code></strong>, <strong><code>kto_undesirable_weight</code></strong> (default <code>1.0</code>): Loss weights of the two kinds of
+  responses. Raise the one that is in the minority.</li>
+<li><strong><code>batch_size</code></strong> (default <code>2</code>): Must be at least 2.</li>
+</ul>
 <h4 id="orpo-trainer">ORPO Trainer<a class="headerlink" href="#orpo-trainer" title="Permanent link">&para;</a></h4>
 <p>Odds Ratio Preference Optimization (Hong et al., 2024) combines supervised fine-tuning with preference
 optimization in a single training step, eliminating the need for a reference model.</p>

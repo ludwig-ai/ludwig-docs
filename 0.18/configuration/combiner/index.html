@@ -6598,57 +6598,13 @@ growing the hidden size linearly with the number of features.</p>
 <li><strong><code>weights_initializer</code></strong> (default: <code>xavier_uniform</code>): Initializer to use for the weights of the projection and for the fully connected layers.</li>
 </ul>
 <h4 id="tabpfn-v2-combiner">TabPFN v2 Combiner<a class="headerlink" href="#tabpfn-v2-combiner" title="Permanent link">&para;</a></h4>
-<p>The <code>tabpfn_v2</code> combiner wraps the pretrained <a href="https://github.com/PriorLabs/TabPFN">TabPFN v2</a>
-foundation model as the ECD fusion block. TabPFN v2 uses in-context learning — it treats the
-training set as context and makes predictions without gradient-based fine-tuning, similar to how
-GPT-4 does few-shot learning.</p>
-<p><strong>When to use</strong>: Small tabular datasets (≤ 10k rows) where gradient-based fine-tuning tends to
-overfit. TabPFN v2 consistently outperforms tuned gradient boosting and neural networks on
-small tabular benchmarks. For large datasets, use <code>concat</code>, <code>ft_transformer</code>, or <code>tabnet</code> instead.</p>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>tabpfn<span class="w">  </span><span class="c1"># optional dependency</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="nt">combiner</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tabpfn_v2</span>
-<span class="w">  </span><span class="nt">output_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">128</span><span class="w">      </span><span class="c1"># Width of the learnable projection head on top of TabPFN</span>
-<span class="w">  </span><span class="nt">n_estimators</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span><span class="w">       </span><span class="c1"># Ensemble members (higher = better accuracy, slower inference)</span>
-<span class="w">  </span><span class="nt">device</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auto</span><span class="w">          </span><span class="c1"># auto | cpu | cuda</span>
-</code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>TabPFN v2 requires the optional <code>tabpfn</code> package. The combiner will raise a clear
-<code>ImportError</code> with install instructions if the package is not found.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This combiner does not run TabPFN, despite its name. It is a single linear projection of the concatenated
+encoder outputs. Use <code>concat</code>, <code>ft_transformer</code> or <code>tabnet</code> instead. The name remains valid so that existing
+configs keep working. Since Ludwig 0.18.1 it no longer needs the <code>tabpfn</code> package, and AutoML no longer
+selects it.</p>
 </div>
-<table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>output_size</code></td>
-<td>128</td>
-<td>Width of the learnable projection head on top of TabPFN's encoder</td>
-</tr>
-<tr>
-<td><code>tabpfn_hidden_size</code></td>
-<td>512</td>
-<td>TabPFN v2's internal hidden width</td>
-</tr>
-<tr>
-<td><code>n_estimators</code></td>
-<td>4</td>
-<td>Number of ensemble members used during prediction</td>
-</tr>
-<tr>
-<td><code>device</code></td>
-<td><code>auto</code></td>
-<td>Device for TabPFN inference: <code>auto</code>, <code>cpu</code>, <code>cuda</code></td>
-</tr>
-</tbody>
-</table>
 <div class="highlight"><pre><span></span><code><span class="nt">combiner</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tabpfn_v2</span>
 <span class="w">    </span><span class="nt">output_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">128</span>
@@ -6658,10 +6614,10 @@ small tabular benchmarks. For large datasets, use <code>concat</code>, <code>ft_
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>output_size</code></strong> (default: <code>128</code>): Width of the learnable projection head applied to TabPFN's encoder output.</li>
-<li><strong><code>tabpfn_hidden_size</code></strong> (default: <code>512</code>): TabPFN v2's internal hidden width. The v2 default is 512; only change this if loading a variant.</li>
-<li><strong><code>n_estimators</code></strong> (default: <code>4</code>): Number of TabPFN ensemble members to use during prediction. Higher values improve accuracy at the cost of inference latency.</li>
-<li><strong><code>device</code></strong> (default: <code>auto</code>): Device used for TabPFN inference. 'auto' picks CUDA if available. Options: <code>auto</code>, <code>cpu</code>, <code>cuda</code>.</li>
+<li><strong><code>output_size</code></strong> (default: <code>128</code>): Output width of the linear projection.</li>
+<li><strong><code>tabpfn_hidden_size</code></strong> (default: <code>512</code>): Has no effect. Accepted for backward compatibility.</li>
+<li><strong><code>n_estimators</code></strong> (default: <code>4</code>): Has no effect. Accepted for backward compatibility.</li>
+<li><strong><code>device</code></strong> (default: <code>auto</code>): Has no effect. Accepted for backward compatibility. Options: <code>auto</code>, <code>cpu</code>, <code>cuda</code>.</li>
 </ul>
 <h4 id="hypernetwork-combiner">HyperNetwork Combiner<a class="headerlink" href="#hypernetwork-combiner" title="Permanent link">&para;</a></h4>
 <p>The <code>hypernetwork</code> combiner implements a <strong>data-dependent feature fusion</strong> strategy based on

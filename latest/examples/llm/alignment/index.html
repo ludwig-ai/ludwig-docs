@@ -5445,6 +5445,11 @@ standard fine-tuning.</p>
 </ul>
 <p>The full runnable notebook is in
 <a href="https://github.com/ludwig-ai/ludwig/blob/main/examples/alignment/alignment_dpo.ipynb"><code>examples/alignment/alignment_dpo.ipynb</code></a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Use Ludwig 0.18.1 or later for DPO, KTO and ORPO</p>
+<p>Earlier versions accepted these trainers but never read the preference column: they fine-tuned on the
+output feature alone.</p>
+</div>
 <h3 id="alignment-trainers">Alignment trainers<a class="headerlink" href="#alignment-trainers" title="Permanent link">&para;</a></h3>
 <p>Ludwig supports four preference learning trainers, all accessible via <code>trainer.type</code>:</p>
 <table>
@@ -5461,13 +5466,13 @@ standard fine-tuning.</p>
 <td><code>dpo</code></td>
 <td><a href="https://arxiv.org/abs/2305.18290">Rafailov et al., 2023</a></td>
 <td><code>prompt</code>, <code>chosen</code>, <code>rejected</code></td>
-<td><code>beta</code> — KL penalty (default 0.1)</td>
+<td><code>dpo_beta</code> — higher keeps the policy closer to the reference model (default 0.1)</td>
 </tr>
 <tr>
 <td><code>kto</code></td>
 <td><a href="https://arxiv.org/abs/2402.01306">Ethayarajh et al., 2024</a></td>
 <td><code>prompt</code>, <code>response</code>, <code>label</code> (bool)</td>
-<td><code>desirable_weight</code>, <code>undesirable_weight</code></td>
+<td><code>kto_desirable_weight</code>, <code>kto_undesirable_weight</code></td>
 </tr>
 <tr>
 <td><code>orpo</code></td>
@@ -5487,7 +5492,7 @@ standard fine-tuning.</p>
 <p><strong>Direct Preference Optimization</strong> reformulates the RLHF objective so the policy is the only
 learned parameter — no reward model is required. The loss increases the log-probability of the
 chosen response relative to the rejected response, subject to a KL-divergence penalty controlled
-by <code>beta</code>.</p>
+by <code>dpo_beta</code>.</p>
 <p>DPO is the most widely studied alignment method and a natural first choice when you have
 paired preference data.</p>
 <h4 id="kto">KTO<a class="headerlink" href="#kto" title="Permanent link">&para;</a></h4>
@@ -5525,7 +5530,9 @@ Ludwig 0.18). It receives the prompt, one sampled completion, and the row's outp
 for a complete example.</p>
 <h3 id="dataset-preparation">Dataset preparation<a class="headerlink" href="#dataset-preparation" title="Permanent link">&para;</a></h3>
 <h4 id="dpo-and-orpo">DPO and ORPO<a class="headerlink" href="#dpo-and-orpo" title="Permanent link">&para;</a></h4>
-<p>Your dataset must contain <code>prompt</code>, <code>chosen</code>, and <code>rejected</code> columns.</p>
+<p>Your dataset must contain <code>prompt</code>, <code>chosen</code>, and <code>rejected</code> columns. The prompt is the input feature and the
+chosen response is the output feature. Name the column with the rejected response in <code>trainer.rejected_column</code>
+(default <code>rejected</code>), and do not declare it as a feature.</p>
 <div class="highlight"><pre><span></span><code>prompt,chosen,rejected
 "Explain gravity in simple terms","Gravity is a force that pulls objects with mass toward each other...","IDK lol"
 "Write a haiku about autumn","Leaves drift silently / Crimson and gold fill the air / Winter waits below","autumn is nice i guess"
@@ -5565,7 +5572,8 @@ directory downloads it and converts it automatically:</p>
 <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"train.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <h4 id="kto_1">KTO<a class="headerlink" href="#kto_1" title="Permanent link">&para;</a></h4>
-<p>Expand each preference pair into two rows with a boolean <code>label</code>:</p>
+<p>The output feature is the response. Name the column that says whether it is desirable in <code>trainer.label_column</code>
+(default <code>label</code>). To use preference pairs, expand each one into two rows:</p>
 <div class="highlight"><pre><span></span><code><span class="n">kto_rows</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
     <span class="n">kto_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"prompt"</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">"prompt"</span><span class="p">],</span> <span class="s2">"response"</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="s2">"chosen"</span><span class="p">],</span> <span class="s2">"label"</span><span class="p">:</span> <span class="kc">True</span><span class="p">})</span>
@@ -5602,7 +5610,8 @@ directory downloads it and converts it automatically:</p>
 <span class="s2">  learning_rate: 5.0e-7</span>
 <span class="s2">  batch_size: 2</span>
 <span class="s2">  gradient_accumulation_steps: 8</span>
-<span class="s2">  beta: 0.1</span>
+<span class="s2">  rejected_column: rejected</span>
+<span class="s2">  dpo_beta: 0.1</span>
 
 <span class="s2">input_features:</span>
 <span class="s2">  - name: prompt</span>
@@ -5639,15 +5648,17 @@ directory downloads it and converts it automatically:</p>
     <span class="s2">"learning_rate"</span><span class="p">:</span> <span class="mf">5e-7</span><span class="p">,</span>
     <span class="s2">"batch_size"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
     <span class="s2">"gradient_accumulation_steps"</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span>
-    <span class="s2">"beta"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
-    <span class="s2">"desirable_weight"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
-    <span class="s2">"undesirable_weight"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="s2">"label_column"</span><span class="p">:</span> <span class="s2">"label"</span><span class="p">,</span>
+    <span class="s2">"kto_beta"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>
+    <span class="s2">"kto_desirable_weight"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+    <span class="s2">"kto_undesirable_weight"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
 <span class="p">}</span>
 <span class="n">config</span><span class="p">[</span><span class="s2">"output_features"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"response"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"text"</span><span class="p">}]</span>
 </code></pre></div>
 </div>
 </div>
 </div>
+<p>KTO needs a <code>batch_size</code> of at least 2.</p>
 <h4 id="orpo_1">ORPO<a class="headerlink" href="#orpo_1" title="Permanent link">&para;</a></h4>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:1"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">CLI</label></div>
 <div class="tabbed-content">

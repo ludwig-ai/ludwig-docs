@@ -2093,6 +2093,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#group-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Group Split
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5489,6 +5500,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#group-split" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Group Split
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5712,6 +5734,20 @@ such a key is available for a couple of reasons:</p>
 </ul>
 <div class="highlight"><pre><span></span><code><span class="nt">split</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hash</span>
+<span class="w">    </span><span class="nt">column</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">user_id</span>
+<span class="w">    </span><span class="nt">probabilities</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.7</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2</span>
+</code></pre></div>
+<h3 id="group-split">Group Split<a class="headerlink" href="#group-split" title="Permanent link">&para;</a></h3>
+<p>Like hash splitting, group splitting (since Ludwig 0.18.1) keeps all rows that share a value in the same split.
+It also takes the size of the groups into account, so the splits come closer to the requested proportions when
+there are few groups or their sizes differ a lot. The assignment depends on the random seed.</p>
+<p>Rows without a value in the column form one group.</p>
+<p>Use hash splitting instead when existing samples must keep their split as new ones are added.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">split</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">group</span>
 <span class="w">    </span><span class="nt">column</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">user_id</span>
 <span class="w">    </span><span class="nt">probabilities</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.7</span>

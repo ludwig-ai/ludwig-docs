@@ -71,7 +71,8 @@ Ludwig 0.15 includes five optimizers on top of the existing PyTorch family. Quic
 - **`schedule_free_adamw`** — Schedule-Free AdamW (Defazio et al., 2024). Matches cosine-decay
   AdamW without needing an LR scheduler at all. The optimizer maintains two iterate states —
   Ludwig handles the required `optimizer.train()` / `optimizer.eval()` calls automatically at
-  the train/eval boundaries.
+  the train/eval boundaries. Requires Ludwig 0.18.2 or later and the optional `schedulefree`
+  package (`pip install schedulefree`).
 - **`muon`** — Muon (Jordan et al., 2024). Uses momentum plus Newton–Schulz orthogonalization
   to produce stable, well-conditioned updates. Competitive with AdamW for pretraining and
   typically uses a **much higher base learning rate than Adam** (default `0.02`).
@@ -84,8 +85,7 @@ Ludwig 0.15 includes five optimizers on top of the existing PyTorch family. Quic
     will fail validation — use `adagrad` or `sgd` with momentum as replacements.
 
 !!! note
-    New in 0.15: `muon` and `schedule_free_adamw` optimizers are now stable and recommended
-    for large-scale pretraining and fine-tuning respectively.
+    `schedule_free_adamw` failed at the first training step in versions before 0.18.2.
 
 ## Learning rate schedulers
 
@@ -428,7 +428,7 @@ Parameters:
 - **`kto_beta`** (default `0.1`): Temperature parameter. Higher values keep the policy closer to the reference.
 - **`kto_desirable_weight`**, **`kto_undesirable_weight`** (default `1.0`): Loss weights of the two kinds of
   responses. Raise the one that is in the minority.
-- **`batch_size`** (default `2`): Must be at least 2.
+- **`batch_size`** (default `2`): Must be at least 2. If it is `auto`, `max_batch_size` must be at least 2.
 
 ### ORPO Trainer
 

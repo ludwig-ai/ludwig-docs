@@ -253,6 +253,33 @@ ORPO uses the same `prompt`/`chosen`/`rejected` columns as DPO. The trainer merg
 and alignment losses so no reference model is needed — this saves roughly half the GPU memory
 compared to DPO.
 
+## Evaluate
+
+Evaluate the model on held-out preferences:
+
+```python
+from ludwig.api import LudwigModel
+
+model = LudwigModel.load("results/experiment_run/model")
+stats, _, _ = model.evaluate("data/test.csv")
+print(stats["chosen"]["reward_accuracy"], stats["chosen"]["reward_margin"])
+```
+
+For DPO, KTO and ORPO, the statistics include the metrics that training reports:
+
+| Metric | Meaning |
+|--------|---------|
+| `loss` | Loss of the trainer |
+| `chosen_reward`, `rejected_reward` | Average reward of the preferred and dispreferred responses |
+| `reward_margin` | Difference between the two |
+| `reward_accuracy` | Share of the preferences that the model respects |
+
+The dataset needs the `rejected` or `label` column too. Without it, `loss` is the next token loss, which says nothing about
+the preferences, and a warning tells you so. DPO and KTO compare the model with the base model, so evaluating a model
+without an adapter, or with a merged one, needs memory for both.
+
+This requires Ludwig 0.18.2 and the local backend.
+
 ## Upload to HuggingFace Hub
 
 After training, share the aligned model:

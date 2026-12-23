@@ -190,6 +190,10 @@ preprocessing:
 
     `sample_size` can only be used when `sample_ratio` is 1.0, which is the default value.
 
+The dataset is sampled before it is split. To predict or evaluate with `split: test`, pass the whole dataset that you
+trained on: Ludwig takes the same sample and splits it in the same way. Versions before 0.18.2 split the whole dataset
+instead, so the test split contained rows that the model was trained on.
+
 # Global Max Sequence Length
 
 There are [many factors at play](https://www.youtube.com/watch?v=g68qlo9Izf0&t=2685s)

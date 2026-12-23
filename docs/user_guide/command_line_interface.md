@@ -1177,7 +1177,7 @@ No parameters.
 
 # upload_to_hf_hub
 
-Pushes fine-tuned LLM model artifacts to HuggingFace Hub.
+Pushes a trained model to HuggingFace Hub. Models that are not LLMs need Ludwig 0.18.2 or later.
 
 ```
 ludwig upload [options]
@@ -1205,7 +1205,7 @@ optional arguments:
                         Name of the repo. This will be created if it doesn't exist. Format: username/repo_name
   -m MODEL_PATH, --model_path MODEL_PATH
                         Path of the trained model on disk
-  -p {True,False}, --private {True,False}
+  -p PRIVATE, --private PRIVATE
                         Make the repo private
   -t {model,space,dataset}, --repo_type {model,space,dataset}
                         Type of repo
@@ -1224,7 +1224,21 @@ Example:
 ludwig upload hf_hub --repo_id ludwig/test_model --model_path ~/trained_models/my_model
 ```
 
-This will upload the fine-tuned weights in ` ~/trained_models/my_model` to `ludwig/test_model` on HuggingFace Hub.
+This will upload the model in `~/trained_models/my_model` to `ludwig/test_model` on HuggingFace Hub.
+
+- For LLMs, the repository has the format of the `transformers` or `peft` library, plus the Ludwig config.
+- For other models, it has the files that Ludwig needs to load the model: the weights, the config and the metadata of the
+  training set. The metadata holds values of the training data, such as category names and vocabularies. Check that you
+  can share them, or add `--private true`.
+
+To use a model that is not an LLM, download the repository and load it:
+
+```python
+from huggingface_hub import snapshot_download
+from ludwig.api import LudwigModel
+
+model = LudwigModel.load(snapshot_download("ludwig/test_model"))
+```
 
 # forecast
 

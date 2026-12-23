@@ -153,6 +153,7 @@ apply also in this case, but the main difference is that this combiner uses the 
 concat combiner, where `b` is the batch size, `s` is the sequence length and `h'` is the sum of the hidden dimensions of
 all input features, as input for any of the sequence encoders described in the [sequence features encoders section](features/sequence_features.md#input-features).
 Refer to that section for more detailed information about the sequence encoders and their parameters.
+The combiner sets `should_embed`, `embedding_size`, `max_sequence_length` and `reduce_output` of the encoder itself.
 All considerations on the shape of the outputs for the sequence encoders also apply to sequence combiner.
 
 {% set sequence_combiner = get_combiner_schema("sequence") %}

@@ -155,6 +155,10 @@ encoder:
 Audio feature encoders include all [Sequence Features](sequence_features.md#input-features) encoders as well as the
 pretrained audio encoders described below.
 
+The pretrained encoders take the waveform. For features with one of them, Ludwig sets `type: raw`,
+`sampling_rate_in_hz: 16000`, `padding_value: 0` and `norm: null` in the `preprocessing` section, and converts files with
+other sampling rates. They need Ludwig 0.18.3 or later.
+
 Encoder type and encoder parameters can also be defined once and applied to all audio input features using the [Type-Global Encoder](../defaults.md#type-global-encoder) section.
 
 ### Wav2Vec2 Encoder
@@ -163,8 +167,6 @@ The Wav2Vec2 encoder (Baevski et al., "wav2vec 2.0: A Framework for Self-Supervi
 Representations", NeurIPS 2020) processes raw audio waveforms using self-supervised contrastive learning
 over masked latent representations. It produces contextualized speech features suitable for speech
 recognition, audio classification, and speaker identification.
-
-Wav2Vec2 expects raw waveform input at 16kHz sample rate.
 
 Default pretrained model: `facebook/wav2vec2-base`
 
@@ -181,7 +183,8 @@ The Whisper encoder (Radford et al., "Robust Speech Recognition via Large-Scale 
 ICML 2023) is the encoder portion of OpenAI's Whisper model, trained on 680,000 hours of multilingual
 audio data. It excels at noisy and multilingual speech tasks.
 
-Whisper expects log-mel spectrogram input (80 mel bins).
+The encoder computes the log-mel spectrogram from the waveform. It works on 30 seconds of audio: shorter audio is padded, and
+the rest of longer audio is ignored.
 
 Default pretrained model: `openai/whisper-base`
 
@@ -198,8 +201,6 @@ The HuBERT encoder (Hsu et al., "HuBERT: Self-Supervised Speech Representation L
 Prediction of Hidden Units", IEEE/ACM TASLP 2021) uses self-supervised masked prediction to learn
 speech representations. It is particularly effective for speaker verification, emotion recognition,
 and audio classification tasks.
-
-HuBERT expects raw waveform input at 16kHz sample rate.
 
 Default pretrained model: `facebook/hubert-base-ls960`
 

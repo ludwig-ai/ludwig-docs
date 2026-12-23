@@ -394,11 +394,14 @@ trainer:
 Parameters:
 
 - **`dpo_beta`** (default `0.1`): Temperature parameter controlling how much the policy can deviate from
-  the reference model. Lower values keep the policy closer to the reference. Typical range: 0.05 to 0.5.
+  the reference model. Higher values keep the policy closer to the reference. Typical range: 0.05 to 0.5.
 - **`dpo_loss_type`** (default `sigmoid`): DPO loss variant. `sigmoid` is the standard DPO loss.
   `ipo` is Identity Preference Optimization which uses a squared loss.
 - **`dpo_label_smoothing`** (default `0.0`): Label smoothing for DPO preference targets. 0 means no smoothing.
-- **`rejected_column`** (default `rejected`): Name of the column containing rejected completions.
+- **`rejected_column`** (default `rejected`): Name of the dataset column with the rejected response to each
+  prompt. The chosen response is the output feature.
+
+DPO, KTO and ORPO read their preference data since Ludwig 0.18.1.
 
 ### KTO Trainer
 
@@ -410,9 +413,22 @@ paired preference data is unavailable.
 model_type: llm
 trainer:
     type: kto
+    batch_size: 2
     kto_beta: 0.1
-    rejected_column: rejected
+    kto_desirable_weight: 1.0
+    kto_undesirable_weight: 1.0
+    label_column: label
 ```
+
+Parameters:
+
+- **`label_column`** (default `label`): Name of the dataset column that says whether each response is
+  desirable (true/false, 1/0 or yes/no). It replaces `rejected_column` since Ludwig 0.18.1. The response is
+  the output feature.
+- **`kto_beta`** (default `0.1`): Temperature parameter. Higher values keep the policy closer to the reference.
+- **`kto_desirable_weight`**, **`kto_undesirable_weight`** (default `1.0`): Loss weights of the two kinds of
+  responses. Raise the one that is in the minority.
+- **`batch_size`** (default `2`): Must be at least 2.
 
 ### ORPO Trainer
 

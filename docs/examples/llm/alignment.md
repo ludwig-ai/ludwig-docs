@@ -18,14 +18,19 @@ This page covers:
 The full runnable notebook is in
 [`examples/alignment/alignment_dpo.ipynb`](https://github.com/ludwig-ai/ludwig/blob/main/examples/alignment/alignment_dpo.ipynb).
 
+!!! warning "Use Ludwig 0.18.1 or later for DPO, KTO and ORPO"
+
+    Earlier versions accepted these trainers but never read the preference column: they fine-tuned on the
+    output feature alone.
+
 ## Alignment trainers
 
 Ludwig supports four preference learning trainers, all accessible via `trainer.type`:
 
 | Trainer | Paper | Data format | Key hyperparameter |
 |---------|-------|-------------|-------------------|
-| `dpo` | [Rafailov et al., 2023](https://arxiv.org/abs/2305.18290) | `prompt`, `chosen`, `rejected` | `beta` — KL penalty (default 0.1) |
-| `kto` | [Ethayarajh et al., 2024](https://arxiv.org/abs/2402.01306) | `prompt`, `response`, `label` (bool) | `desirable_weight`, `undesirable_weight` |
+| `dpo` | [Rafailov et al., 2023](https://arxiv.org/abs/2305.18290) | `prompt`, `chosen`, `rejected` | `dpo_beta` — higher keeps the policy closer to the reference model (default 0.1) |
+| `kto` | [Ethayarajh et al., 2024](https://arxiv.org/abs/2402.01306) | `prompt`, `response`, `label` (bool) | `kto_desirable_weight`, `kto_undesirable_weight` |
 | `orpo` | [Hong et al., 2024](https://arxiv.org/abs/2403.07691) | `prompt`, `chosen`, `rejected` | — (no reference model) |
 | `grpo` | [Shao et al., 2024](https://arxiv.org/abs/2402.03300) | `prompt` + reward function | `grpo_reward_function` (required), `grpo_num_generations` — rollouts per prompt |
 
@@ -34,7 +39,7 @@ Ludwig supports four preference learning trainers, all accessible via `trainer.t
 **Direct Preference Optimization** reformulates the RLHF objective so the policy is the only
 learned parameter — no reward model is required. The loss increases the log-probability of the
 chosen response relative to the rejected response, subject to a KL-divergence penalty controlled
-by `beta`.
+by `dpo_beta`.
 
 DPO is the most widely studied alignment method and a natural first choice when you have
 paired preference data.
@@ -89,7 +94,9 @@ for a complete example.
 
 ### DPO and ORPO
 
-Your dataset must contain `prompt`, `chosen`, and `rejected` columns.
+Your dataset must contain `prompt`, `chosen`, and `rejected` columns. The prompt is the input feature and the
+chosen response is the output feature. Name the column with the rejected response in `trainer.rejected_column`
+(default `rejected`), and do not declare it as a feature.
 
 ```
 prompt,chosen,rejected
@@ -139,7 +146,8 @@ pd.DataFrame(rows).to_csv("train.csv", index=False)
 
 ### KTO
 
-Expand each preference pair into two rows with a boolean `label`:
+The output feature is the response. Name the column that says whether it is desirable in `trainer.label_column`
+(default `label`). To use preference pairs, expand each one into two rows:
 
 ```python
 kto_rows = []
@@ -183,7 +191,8 @@ pd.DataFrame(kto_rows).to_csv("train_kto.csv", index=False)
       learning_rate: 5.0e-7
       batch_size: 2
       gradient_accumulation_steps: 8
-      beta: 0.1
+      rejected_column: rejected
+      dpo_beta: 0.1
 
     input_features:
       - name: prompt
@@ -222,12 +231,15 @@ pd.DataFrame(kto_rows).to_csv("train_kto.csv", index=False)
         "learning_rate": 5e-7,
         "batch_size": 2,
         "gradient_accumulation_steps": 8,
-        "beta": 0.1,
-        "desirable_weight": 1.0,
-        "undesirable_weight": 1.0,
+        "label_column": "label",
+        "kto_beta": 0.1,
+        "kto_desirable_weight": 1.0,
+        "kto_undesirable_weight": 1.0,
     }
     config["output_features"] = [{"name": "response", "type": "text"}]
     ```
+
+KTO needs a `batch_size` of at least 2.
 
 ### ORPO
 

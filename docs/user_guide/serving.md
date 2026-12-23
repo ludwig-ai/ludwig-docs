@@ -89,6 +89,9 @@ Since Ludwig 0.18.3, all servers refuse work that would use up the resources of 
 |-------|-------|--------|
 | Size of a request | 64 MiB | 413 |
 | Rows of a batch | 256, or `--max_batch_rows` of `ludwig serve` | 413, or 400 with KServe |
+| Columns of a batch besides the inputs of the model | 1000 | 413 |
+| Time to receive a request | 30 seconds | 408 |
+| Requests over 1 MiB that are received at the same time | 4 | 503 |
 | Predictions at the same time, per process or replica | 2 | 503 |
 | Duration of a prediction | 30 seconds, or `--prediction_timeout` of `ludwig serve` | 504 |
 
@@ -104,9 +107,13 @@ Uploads to `ludwig serve` have further limits. Images and audio count once for e
 | Pixels of an image, and of all images of a request | 16 million, 32 million |
 | Length of an audio file, and of all audio of a request | 10 minutes, 1 hour |
 | Samples of all audio of a request, over all channels | 64 million |
-| Image formats | JPEG, PNG, GIF and WebP with a single frame |
-| Audio formats | WAV, MP3, FLAC, Ogg, AIFF, AAC, M4A and WebM |
-| Sampling rate | 4 to 384 kHz, in multiples of 25 Hz |
+| Image formats | JPEG, also with embedded previews, and PNG, GIF and WebP with a single frame |
+| Audio formats | WAV, MP3, FLAC, Ogg, AIFF, AAC, M4A, WebM, AU, CAF, WMA, Wave64, AC-3, TTA, VOC, WavPack, AMR and MPEG-TS |
+| Sampling rate | 4 to 384 kHz |
+
+If a feature has `sampling_rate_in_hz`, files with an unusual sampling rate, such as 47,999 Hz, can be refused, because
+the conversion takes too much work. A model that uses the same column as image or audio and as another type cannot be
+served.
 
 The servers do not authenticate clients. Put a gateway that does in front of a server that others can reach.
 

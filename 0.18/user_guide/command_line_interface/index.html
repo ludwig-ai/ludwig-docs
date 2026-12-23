@@ -6875,7 +6875,7 @@ optional arguments:
 <li><code>vector_size</code> (int, default: <code>10</code>): size of the vectors to generate.</li>
 </ul>
 <h2 id="upload_to_hf_hub">upload_to_hf_hub<a class="headerlink" href="#upload_to_hf_hub" title="Permanent link">&para;</a></h2>
-<p>Pushes fine-tuned LLM model artifacts to HuggingFace Hub.</p>
+<p>Pushes a trained model to HuggingFace Hub. Models that are not LLMs need Ludwig 0.18.2 or later.</p>
 <div class="highlight"><pre><span></span><code>ludwig upload [options]
 </code></pre></div>
 <p>or with:</p>
@@ -6895,7 +6895,7 @@ optional arguments:
                         Name of the repo. This will be created if it doesn't exist. Format: username/repo_name
   -m MODEL_PATH, --model_path MODEL_PATH
                         Path of the trained model on disk
-  -p {True,False}, --private {True,False}
+  -p PRIVATE, --private PRIVATE
                         Make the repo private
   -t {model,space,dataset}, --repo_type {model,space,dataset}
                         Type of repo
@@ -6909,7 +6909,19 @@ optional arguments:
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>upload<span class="w"> </span>hf_hub<span class="w"> </span>--repo_id<span class="w"> </span>ludwig/test_model<span class="w"> </span>--model_path<span class="w"> </span>~/trained_models/my_model
 </code></pre></div>
-<p>This will upload the fine-tuned weights in <code>~/trained_models/my_model</code> to <code>ludwig/test_model</code> on HuggingFace Hub.</p>
+<p>This will upload the model in <code>~/trained_models/my_model</code> to <code>ludwig/test_model</code> on HuggingFace Hub.</p>
+<ul>
+<li>For LLMs, the repository has the format of the <code>transformers</code> or <code>peft</code> library, plus the Ludwig config.</li>
+<li>For other models, it has the files that Ludwig needs to load the model: the weights, the config and the metadata of the
+  training set. The metadata holds values of the training data, such as category names and vocabularies. Check that you
+  can share them, or add <code>--private true</code>.</li>
+</ul>
+<p>To use a model that is not an LLM, download the repository and load it:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">huggingface_hub</span><span class="w"> </span><span class="kn">import</span> <span class="n">snapshot_download</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">LudwigModel</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">snapshot_download</span><span class="p">(</span><span class="s2">"ludwig/test_model"</span><span class="p">))</span>
+</code></pre></div>
 <h2 id="forecast">forecast<a class="headerlink" href="#forecast" title="Permanent link">&para;</a></h2>
 <p>Load a pretrained Ludwig time series model and forecast the next <code>n</code> data points beyond the end of the dataset.</p>
 <div class="highlight"><pre><span></span><code>ludwig forecast [options]

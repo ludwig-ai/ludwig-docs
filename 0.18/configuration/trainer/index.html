@@ -7549,7 +7549,8 @@ Other optimizer specific parameters, shown with their Ludwig default settings, f
 <li><strong><code>schedule_free_adamw</code></strong> — Schedule-Free AdamW (Defazio et al., 2024). Matches cosine-decay
   AdamW without needing an LR scheduler at all. The optimizer maintains two iterate states —
   Ludwig handles the required <code>optimizer.train()</code> / <code>optimizer.eval()</code> calls automatically at
-  the train/eval boundaries.</li>
+  the train/eval boundaries. Requires Ludwig 0.18.2 or later and the optional <code>schedulefree</code>
+  package (<code>pip install schedulefree</code>).</li>
 <li><strong><code>muon</code></strong> — Muon (Jordan et al., 2024). Uses momentum plus Newton–Schulz orthogonalization
   to produce stable, well-conditioned updates. Competitive with AdamW for pretraining and
   typically uses a <strong>much higher base learning rate than Adam</strong> (default <code>0.02</code>).</li>
@@ -7564,8 +7565,7 @@ will fail validation — use <code>adagrad</code> or <code>sgd</code> with momen
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>New in 0.15: <code>muon</code> and <code>schedule_free_adamw</code> optimizers are now stable and recommended
-for large-scale pretraining and fine-tuning respectively.</p>
+<p><code>schedule_free_adamw</code> failed at the first training step in versions before 0.18.2.</p>
 </div>
 <h3 id="learning-rate-schedulers">Learning rate schedulers<a class="headerlink" href="#learning-rate-schedulers" title="Permanent link">&para;</a></h3>
 <p>The <code>learning_rate_scheduler</code> section of the trainer controls how the learning rate evolves
@@ -7881,7 +7881,7 @@ paired preference data is unavailable.</p>
 <li><strong><code>kto_beta</code></strong> (default <code>0.1</code>): Temperature parameter. Higher values keep the policy closer to the reference.</li>
 <li><strong><code>kto_desirable_weight</code></strong>, <strong><code>kto_undesirable_weight</code></strong> (default <code>1.0</code>): Loss weights of the two kinds of
   responses. Raise the one that is in the minority.</li>
-<li><strong><code>batch_size</code></strong> (default <code>2</code>): Must be at least 2.</li>
+<li><strong><code>batch_size</code></strong> (default <code>2</code>): Must be at least 2. If it is <code>auto</code>, <code>max_batch_size</code> must be at least 2.</li>
 </ul>
 <h4 id="orpo-trainer">ORPO Trainer<a class="headerlink" href="#orpo-trainer" title="Permanent link">&para;</a></h4>
 <p>Odds Ratio Preference Optimization (Hong et al., 2024) combines supervised fine-tuning with preference

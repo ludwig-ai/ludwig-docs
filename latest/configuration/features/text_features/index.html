@@ -9048,7 +9048,10 @@ tokens are generated or tagged.</li>
 <li><code>edit_distance</code> Levenshtein distance: the minimum number of single-token edits (insertions, deletions or substitutions)
 required to change predicted sequence to ground truth.</li>
 <li><code>perplexity</code> Perplexity is the inverse of the predicted probability of the ground truth sequence, normalized by the
-number of tokens. The lower the perplexity, the higher the probability of predicting the true sequence.</li>
+number of tokens. The lower the perplexity, the higher the probability of predicting the true sequence. Values before
+Ludwig 0.18.2 were wrong and cannot be compared.</li>
+<li><code>next_token_perplexity</code> The same for LLMs, where each prediction is compared with the next token. Use this one for
+fine-tuned LLMs.</li>
 <li><code>loss</code> The value of the loss function.</li>
 </ul>
 <p>You can set any of the above as <code>validation_metric</code> in the <code>training</code> section of the configuration if <code>validation_field</code>

@@ -5800,6 +5800,9 @@ you could specify a config like this:</p>
 <p class="admonition-title">Warning</p>
 <p><code>sample_size</code> can only be used when <code>sample_ratio</code> is 1.0, which is the default value.</p>
 </div>
+<p>The dataset is sampled before it is split. To predict or evaluate with <code>split: test</code>, pass the whole dataset that you
+trained on: Ludwig takes the same sample and splits it in the same way. Versions before 0.18.2 split the whole dataset
+instead, so the test split contained rows that the model was trained on.</p>
 <h2 id="global-max-sequence-length">Global Max Sequence Length<a class="headerlink" href="#global-max-sequence-length" title="Permanent link">&para;</a></h2>
 <p>There are <a href="https://www.youtube.com/watch?v=g68qlo9Izf0&amp;t=2685s">many factors at play</a>
 when it comes to fine-tuning LLMs efficiently on a single GPU.</p>

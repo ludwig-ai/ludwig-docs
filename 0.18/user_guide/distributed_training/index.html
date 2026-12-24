@@ -5369,8 +5369,9 @@ either through the command line:</p>
 <span class="w">  </span><span class="nt">processor</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dask</span>
 </code></pre></div>
-<p>If no Ray cluster is running, Ludwig starts one on your machine. Since version 0.18.2, it turns off the export of Ray's own
-metrics there, because it can crash the process at exit. To see them in the Ray dashboard, set the environment variable
+<p>If no Ray cluster is running, Ludwig starts one on your machine. It turns off the export of Ray's own metrics, because it can
+crash the process at exit. Since version 0.18.3, it also does so in a process that joins a running cluster, which does not
+change the cluster itself. To see the metrics in the Ray dashboard, set the environment variable
 <code>RAY_enable_open_telemetry=true</code>.</p>
 <h3 id="running-ludwig-with-ray">Running Ludwig with Ray<a class="headerlink" href="#running-ludwig-with-ray" title="Permanent link">&para;</a></h3>
 <p>To use the Ray with Ludwig, you will need to have a running Ray cluster. The simplest way to start a Ray cluster is to

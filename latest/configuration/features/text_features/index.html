@@ -6636,22 +6636,19 @@ mapping, each text string is converted first to a sequence of tokens, and next t
 <p>The list of tokens and their integer representations (vocabulary) is stored in the metadata of the model. In the case of
 a text output feature, this same mapping is used to post-process predictions to text.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">preprocessing</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">pretrained_model_name_or_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">tokenizer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">space_punct</span>
-<span class="w">    </span><span class="nt">vocab_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">sequence_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">max_sequence_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+<span class="w">    </span><span class="nt">missing_value_strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fill_with_const</span>
 <span class="w">    </span><span class="nt">most_common</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20000</span>
+<span class="w">    </span><span class="nt">lowercase</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">fill_value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;UNK&gt;</span>
+<span class="w">    </span><span class="nt">ngram_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
 <span class="w">    </span><span class="nt">padding_symbol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;PAD&gt;</span>
 <span class="w">    </span><span class="nt">unknown_symbol</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;UNK&gt;</span>
 <span class="w">    </span><span class="nt">padding</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">right</span>
-<span class="w">    </span><span class="nt">lowercase</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">missing_value_strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fill_with_const</span>
-<span class="w">    </span><span class="nt">fill_value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;UNK&gt;</span>
-<span class="w">    </span><span class="nt">computed_fill_value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">&lt;UNK&gt;</span>
-<span class="w">    </span><span class="nt">ngram_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
 <span class="w">    </span><span class="nt">cache_encoder_embeddings</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">compute_idf</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">vocab_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">sequence_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">prompt</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">        </span><span class="nt">task</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
@@ -6663,23 +6660,28 @@ a text output feature, this same mapping is used to post-process predictions to 
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>tokenizer</code></strong> (default: <code>space_punct</code>): </li>
-<li><strong><code>vocab_file</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>sequence_length</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>max_sequence_length</code></strong> (default: <code>256</code>): </li>
-<li><strong><code>most_common</code></strong> (default: <code>20000</code>): </li>
-<li><strong><code>padding_symbol</code></strong> (default: <code>&lt;PAD&gt;</code>): </li>
-<li><strong><code>unknown_symbol</code></strong> (default: <code>&lt;UNK&gt;</code>): </li>
-<li><strong><code>padding</code></strong> (default: <code>right</code>): </li>
-<li><strong><code>lowercase</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>missing_value_strategy</code></strong> (default: <code>fill_with_const</code>):  See <a href="../input_features/#missing-value-strategy">Missing Value Strategy</a> for details.</li>
-<li><strong><code>fill_value</code></strong> (default: <code>&lt;UNK&gt;</code>): </li>
-<li><strong><code>computed_fill_value</code></strong> (default: <code>&lt;UNK&gt;</code>): </li>
-<li><strong><code>ngram_size</code></strong> (default: <code>2</code>): </li>
-<li><strong><code>cache_encoder_embeddings</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>compute_idf</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>prompt</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>tokenizer</code></strong> (default: <code>space_punct</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Defines how to map from the raw string content of the dataset column to a sequence of elements. Options: <code>space</code>, <code>space_punct</code>, <code>characters</code>, <code>underscore</code>, <code>comma</code>, <code>untokenized</code>, <code>stripped</code>, <code>english_tokenize</code>, <code>english_tokenize_filter</code>, <code>english_tokenize_remove_stopwords</code>, <code>english_lemmatize</code>, <code>english_lemmatize_filter</code>, <code>english_lemmatize_remove_stopwords</code>, <code>italian_tokenize</code>, <code>italian_tokenize_filter</code>, <code>italian_tokenize_remove_stopwords</code>, <code>italian_lemmatize</code>, <code>italian_lemmatize_filter</code>, <code>italian_lemmatize_remove_stopwords</code>, <code>spanish_tokenize</code>, <code>spanish_tokenize_filter</code>, <code>spanish_tokenize_remove_stopwords</code>, <code>spanish_lemmatize</code>, <code>spanish_lemmatize_filter</code>, <code>spanish_lemmatize_remove_stopwords</code>, <code>german_tokenize</code>, <code>german_tokenize_filter</code>, <code>german_tokenize_remove_stopwords</code>, <code>german_lemmatize</code>, <code>german_lemmatize_filter</code>, <code>german_lemmatize_remove_stopwords</code>, <code>french_tokenize</code>, <code>french_tokenize_filter</code>, <code>french_tokenize_remove_stopwords</code>, <code>french_lemmatize</code>, <code>french_lemmatize_filter</code>, <code>french_lemmatize_remove_stopwords</code>, <code>portuguese_tokenize</code>, <code>portuguese_tokenize_filter</code>, <code>portuguese_tokenize_remove_stopwords</code>, <code>portuguese_lemmatize</code>, <code>portuguese_lemmatize_filter</code>, <code>portuguese_lemmatize_remove_stopwords</code>, <code>dutch_tokenize</code>, <code>dutch_tokenize_filter</code>, <code>dutch_tokenize_remove_stopwords</code>, <code>dutch_lemmatize</code>, <code>dutch_lemmatize_filter</code>, <code>dutch_lemmatize_remove_stopwords</code>, <code>greek_tokenize</code>, <code>greek_tokenize_filter</code>, <code>greek_tokenize_remove_stopwords</code>, <code>greek_lemmatize</code>, <code>greek_lemmatize_filter</code>, <code>greek_lemmatize_remove_stopwords</code>, <code>norwegian_tokenize</code>, <code>norwegian_tokenize_filter</code>, <code>norwegian_tokenize_remove_stopwords</code>, <code>norwegian_lemmatize</code>, <code>norwegian_lemmatize_filter</code>, <code>norwegian_lemmatize_remove_stopwords</code>, <code>lithuanian_tokenize</code>, <code>lithuanian_tokenize_filter</code>, <code>lithuanian_tokenize_remove_stopwords</code>, <code>lithuanian_lemmatize</code>, <code>lithuanian_lemmatize_filter</code>, <code>lithuanian_lemmatize_remove_stopwords</code>, <code>danish_tokenize</code>, <code>danish_tokenize_filter</code>, <code>danish_tokenize_remove_stopwords</code>, <code>danish_lemmatize</code>, <code>danish_lemmatize_filter</code>, <code>danish_lemmatize_remove_stopwords</code>, <code>polish_tokenize</code>, <code>polish_tokenize_filter</code>, <code>polish_tokenize_remove_stopwords</code>, <code>polish_lemmatize</code>, <code>polish_lemmatize_filter</code>, <code>polish_lemmatize_remove_stopwords</code>, <code>romanian_tokenize</code>, <code>romanian_tokenize_filter</code>, <code>romanian_tokenize_remove_stopwords</code>, <code>romanian_lemmatize</code>, <code>romanian_lemmatize_filter</code>, <code>romanian_lemmatize_remove_stopwords</code>, <code>japanese_tokenize</code>, <code>japanese_tokenize_filter</code>, <code>japanese_tokenize_remove_stopwords</code>, <code>japanese_lemmatize</code>, <code>japanese_lemmatize_filter</code>, <code>japanese_lemmatize_remove_stopwords</code>, <code>chinese_tokenize</code>, <code>chinese_tokenize_filter</code>, <code>chinese_tokenize_remove_stopwords</code>, <code>chinese_lemmatize</code>, <code>chinese_lemmatize_filter</code>, <code>chinese_lemmatize_remove_stopwords</code>, <code>multi_tokenize</code>, <code>multi_tokenize_filter</code>, <code>multi_tokenize_remove_stopwords</code>, <code>multi_lemmatize</code>, <code>multi_lemmatize_filter</code>, <code>multi_lemmatize_remove_stopwords</code>, <code>sentencepiece</code>, <code>clip</code>, <code>gpt2bpe</code>, <code>bert</code>, <code>hf_tokenizer</code>.</li>
+<li><strong><code>max_sequence_length</code></strong> (default: <code>256</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: The maximum length (number of tokens) of the sequence. Sequences that are longer than this value will be truncated. Useful as a stopgap measure if <code>sequence_length</code> is set to <code>None</code>. If <code>None</code>, max sequence length will be inferred from the training dataset.</li>
+<li><strong><code>missing_value_strategy</code></strong> (default: <code>fill_with_const</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: What strategy to follow when there's a missing value in a text column. Options: <code>fill_with_const</code>, <code>fill_with_mode</code>, <code>bfill</code>, <code>ffill</code>, <code>drop_row</code>. See <a href="../input_features/#missing-value-strategy">Missing Value Strategy</a> for details.</li>
+<li><strong><code>most_common</code></strong> (default: <code>20000</code>): The maximum number of most common tokens in the vocabulary. If the data contains more than this amount, the most infrequent symbols will be treated as unknown.</li>
+<li><strong><code>lowercase</code></strong> (default: <code>false</code>): If true, converts the string to lowercase before tokenizing.</li>
+<li><strong><code>fill_value</code></strong> (default: <code>&lt;UNK&gt;</code>): The value to replace missing values with in case the <code>missing_value_strategy</code> is <code>fill_with_const</code>.</li>
+<li><strong><code>ngram_size</code></strong> (default: <code>2</code>): The size of the ngram when using the <code>ngram</code> tokenizer (e.g, 2 = bigram, 3 = trigram, etc.).</li>
+<li><strong><code>padding_symbol</code></strong> (default: <code>&lt;PAD&gt;</code>): The string used as the padding symbol for sequence features. Ignored for features using huggingface encoders, which have their own vocabulary.</li>
+<li><strong><code>unknown_symbol</code></strong> (default: <code>&lt;UNK&gt;</code>): The string used as the unknown symbol for sequence features. Ignored for features using huggingface encoders, which have their own vocabulary.</li>
+<li><strong><code>padding</code></strong> (default: <code>right</code>): The direction of the padding. Options: <code>left</code>, <code>right</code>.</li>
+<li>
+<p><strong><code>cache_encoder_embeddings</code></strong> (default: <code>false</code>): For pretrained encoders, compute encoder embeddings in preprocessing, speeding up training time considerably. Only supported when <code>encoder.trainable=false</code>.</p>
+</li>
+<li>
+<p><strong><code>vocab_file</code></strong> (default: <code>null</code>): Filepath string to a UTF-8 encoded file containing the sequence's vocabulary. On each line the first string until <code>\t</code> or <code>\n</code> is considered a word.</p>
+</li>
+<li>
+<p><strong><code>sequence_length</code></strong> (default: <code>null</code>): The desired length (number of tokens) of the sequence. Sequences that are longer than this value will be truncated and sequences shorter than this value will be padded. If None, sequence length will be inferred from the training dataset.</p>
+</li>
+<li>
+<p><strong><code>prompt</code></strong> (default: <code>null</code>): </p>
+</li>
 <li><strong><code>prompt.template</code></strong> (default: <code>null</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: The template to use for the prompt. Must contain at least one of the columns from the input dataset or <code>__sample__</code> as a variable surrounded in curly brackets {} to indicate where to insert the current feature. Multiple columns can be inserted, e.g.: <code>The {color} {animal} jumped over the {size} {object}</code>, where every term in curly brackets is a column in the dataset. If a <code>task</code> is specified, then the template must also contain the <code>__task__</code> variable. If <code>retrieval</code> is specified, then the template must also contain the <code>__context__</code> variable. If no template is provided, then a default will be used based on the retrieval settings, and a task must be set in the config.</li>
 <li><strong><code>prompt.task</code></strong> (default: <code>null</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: The task to use for the prompt. Required if <code>template</code> is not set.</li>
 <li><strong><code>prompt.retrieval</code></strong> (default: <code>null</code>): </li>
@@ -6734,7 +6736,6 @@ If you want to output the full <code>b x s x h</code> tensor, you can specify <c
 <span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sum</span>
 <span class="w">    </span><span class="nt">embeddings_on_cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">embeddings_trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">pretrained_embeddings</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
@@ -6753,10 +6754,11 @@ initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn
 <p><strong><code>reduce_output</code></strong> (default: <code>sum</code>): How to reduce the output tensor along the <code>s</code> sequence length dimension if the rank of the tensor is greater than 2. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>none</code>, <code>None</code>, <code>null</code>.</p>
 </li>
 <li><strong><code>embeddings_on_cpu</code></strong> (default: <code>false</code>): Whether to force the placement of the embedding matrix in regular memory and have the CPU resolve them. By default embedding matrices are stored on GPU memory if a GPU is used, as it allows for faster access, but in some cases the embedding matrix may be too large. This parameter forces the placement of the embedding matrix in regular memory and the CPU is used for embedding lookup, slightly slowing down the process as a result of data transfer between CPU and GPU memory.</li>
-<li><strong><code>embeddings_trainable</code></strong> (default: <code>true</code>): If <code>true</code> embeddings are trained during the training process, if <code>false</code> embeddings are fixed. It may be useful when loading pretrained embeddings for avoiding finetuning them. This parameter has effect only when <code>representation</code> is <code>dense</code>; <code>sparse</code> one-hot encodings are not trainable.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
 <li>
-<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+<p><strong><code>embeddings_trainable</code></strong> (default: <code>true</code>): If <code>true</code> embeddings are trained during the training process, if <code>false</code> embeddings are fixed. It may be useful when loading pretrained embeddings for avoiding finetuning them. This parameter has effect only when <code>representation</code> is <code>dense</code>; <code>sparse</code> one-hot encodings are not trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
 <li>
 <p><strong><code>pretrained_embeddings</code></strong> (default: <code>null</code>): Path to a file containing pretrained embeddings. By default <code>dense</code> embeddings are initialized randomly, but this parameter allows to specify a path to a file containing embeddings in the <a href="https://nlp.stanford.edu/projects/glove/">GloVe format</a>. When the file containing the embeddings is loaded, only the embeddings with labels present in the vocabulary are kept, the others are discarded. If the vocabulary contains strings that have no match in the embeddings file, their embeddings are initialized with the average of all other embedding plus some random noise to make them different from each other. This parameter has effect only if <code>representation</code> is <code>dense</code>.</p>
@@ -6804,7 +6806,6 @@ If you want to output the full <code>b x s x h</code> tensor, you can specify <c
 <span class="w">    </span><span class="nt">norm_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">pretrained_embeddings</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_filters</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
@@ -6855,10 +6856,11 @@ missing from the dictionary, the default one specified as a parameter of the enc
 <li><strong><code>pool_size</code></strong> (default: <code>null</code>): The default pool_size that will be used for each layer. If a pool_size is not already specified in conv_layers this is the default pool_size that will be used for each layer. It indicates the size of the max pooling that will be performed along the <code>s</code> sequence dimension after the convolution operation.</li>
 <li><strong><code>norm_params</code></strong> (default: <code>null</code>): Parameters used if norm is either <code>batch</code> or <code>layer</code>.</li>
 <li><strong><code>num_fc_layers</code></strong> (default: <code>null</code>): Number of parallel fully connected layers to use.</li>
-<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters for each fully connected layer.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
 <li>
-<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+<p><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters for each fully connected layer.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
 <li>
 <p><strong><code>pretrained_embeddings</code></strong> (default: <code>null</code>): Path to a file containing pretrained embeddings. By default <code>dense</code> embeddings are initialized randomly, but this parameter allows to specify a path to a file containing embeddings in the <a href="https://nlp.stanford.edu/projects/glove/">GloVe format</a>. When the file containing the embeddings is loaded, only the embeddings with labels present in the vocabulary are kept, the others are discarded. If the vocabulary contains strings that have no match in the embeddings file, their embeddings are initialized with the average of all other embedding plus some random noise to make them different from each other. This parameter has effect only if <code>representation</code> is <code>dense</code>.</p>
@@ -6907,7 +6909,6 @@ returned tensor will be of shape <code>b x s' x h</code>, where <code>s'</code> 
 <span class="w">    </span><span class="nt">norm_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_filters</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
 <span class="w">    </span><span class="nt">padding</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">same</span>
@@ -6963,10 +6964,11 @@ initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn
 <li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): How to reduce the output tensor along the <code>s</code> sequence length dimension if the rank of the tensor is greater than 2. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>none</code>, <code>None</code>, <code>null</code>.</li>
 <li><strong><code>norm_params</code></strong> (default: <code>null</code>): Parameters used if norm is either <code>batch</code> or <code>layer</code>.</li>
 <li><strong><code>num_fc_layers</code></strong> (default: <code>null</code>): Number of parallel fully connected layers to use.</li>
-<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters for each fully connected layer.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
 <li>
-<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+<p><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters for each fully connected layer.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
 <li>
 <p><strong><code>num_filters</code></strong> (default: <code>256</code>): Number of filters, and by consequence number of output channels of the 1d convolution.</p>
@@ -7020,7 +7022,6 @@ If you want to output the full <code>b x s x h</code> tensor, you can specify <c
 <span class="w">    </span><span class="nt">norm_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">stacked_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_filters</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
@@ -7058,10 +7059,11 @@ initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn
 <li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): How to reduce the output tensor along the <code>s</code> sequence length dimension if the rank of the tensor is greater than 2. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>none</code>, <code>None</code>, <code>null</code>.</li>
 <li><strong><code>norm_params</code></strong> (default: <code>null</code>): Parameters used if norm is either <code>batch</code> or <code>layer</code>.</li>
 <li><strong><code>num_fc_layers</code></strong> (default: <code>null</code>): Number of parallel fully connected layers to use.</li>
-<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters for each fully connected layer.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
 <li>
-<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+<p><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters for each fully connected layer.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
 <li>
 <p><strong><code>stacked_layers</code></strong> (default: <code>null</code>): a nested list of lists of dictionaries containing the parameters of the stack of parallel convolutional layers. The length of the list determines the number of stacked parallel convolutional layers, length of the sub-lists determines the number of parallel conv layers and the content of each dictionary determines the parameters for a specific layer. </p>
@@ -7111,7 +7113,6 @@ If you want to output the full <code>b x s x h</code> where <code>h</code> is th
 <span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">last</span>
 <span class="w">    </span><span class="nt">norm_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">bidirectional</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">pretrained_embeddings</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
@@ -7153,10 +7154,11 @@ initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn
 <li><strong><code>embeddings_trainable</code></strong> (default: <code>true</code>): If <code>true</code> embeddings are trained during the training process, if <code>false</code> embeddings are fixed. It may be useful when loading pretrained embeddings for avoiding finetuning them. This parameter has effect only when <code>representation</code> is <code>dense</code>; <code>sparse</code> one-hot encodings are not trainable.</li>
 <li><strong><code>reduce_output</code></strong> (default: <code>last</code>): How to reduce the output tensor along the <code>s</code> sequence length dimension if the rank of the tensor is greater than 2. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>none</code>, <code>None</code>, <code>null</code>.</li>
 <li><strong><code>norm_params</code></strong> (default: <code>null</code>): Default parameters passed to the <code>norm</code> module.</li>
-<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters of all the fully connected layers. The length of the list determines the number of stacked fully connected layers and the content of each dictionary determines the parameters for a specific layer. The available parameters for each layer are: <code>activation</code>, <code>dropout</code>, <code>norm</code>, <code>norm_params</code>, <code>output_size</code>, <code>use_bias</code>, <code>bias_initializer</code> and <code>weights_initializer</code>. If any of those values is missing from the dictionary, the default one provided as a standalone parameter will be used instead.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
 <li>
-<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+<p><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters of all the fully connected layers. The length of the list determines the number of stacked fully connected layers and the content of each dictionary determines the parameters for a specific layer. The available parameters for each layer are: <code>activation</code>, <code>dropout</code>, <code>norm</code>, <code>norm_params</code>, <code>output_size</code>, <code>use_bias</code>, <code>bias_initializer</code> and <code>weights_initializer</code>. If any of those values is missing from the dictionary, the default one provided as a standalone parameter will be used instead.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
 <li>
 <p><strong><code>bidirectional</code></strong> (default: <code>false</code>): If true, two recurrent networks will perform encoding in the forward and backward direction and their outputs will be concatenated.</p>
@@ -7214,7 +7216,6 @@ If you want to output the full <code>b x s x h</code> where <code>h</code> is th
 <span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">last</span>
 <span class="w">    </span><span class="nt">norm_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_filters</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
 <span class="w">    </span><span class="nt">padding</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">same</span>
@@ -7282,10 +7283,11 @@ initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn
 <li><strong><code>embeddings_trainable</code></strong> (default: <code>true</code>): If <code>true</code> embeddings are trained during the training process, if <code>false</code> embeddings are fixed. It may be useful when loading pretrained embeddings for avoiding finetuning them. This parameter has effect only when <code>representation</code> is <code>dense</code>; <code>sparse</code> one-hot encodings are not trainable.</li>
 <li><strong><code>reduce_output</code></strong> (default: <code>last</code>): How to reduce the output tensor along the <code>s</code> sequence length dimension if the rank of the tensor is greater than 2. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>none</code>, <code>None</code>, <code>null</code>.</li>
 <li><strong><code>norm_params</code></strong> (default: <code>null</code>): Default parameters passed to the <code>norm</code> module.</li>
-<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters of all the fully connected layers. The length of the list determines the number of stacked fully connected layers and the content of each dictionary determines the parameters for a specific layer. The available parameters for each layer are: <code>activation</code>, <code>dropout</code>, <code>norm</code>, <code>norm_params</code>, <code>output_size</code>, <code>use_bias</code>, <code>bias_initializer</code> and <code>weights_initializer</code>. If any of those values is missing from the dictionary, the default one provided as a standalone parameter will be used instead.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
 <li>
-<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+<p><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters of all the fully connected layers. The length of the list determines the number of stacked fully connected layers and the content of each dictionary determines the parameters for a specific layer. The available parameters for each layer are: <code>activation</code>, <code>dropout</code>, <code>norm</code>, <code>norm_params</code>, <code>output_size</code>, <code>use_bias</code>, <code>bias_initializer</code> and <code>weights_initializer</code>. If any of those values is missing from the dictionary, the default one provided as a standalone parameter will be used instead.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
 <li>
 <p><strong><code>num_filters</code></strong> (default: <code>256</code>): Number of filters, and by consequence number of output channels of the 1d convolution.</p>
@@ -7329,7 +7331,6 @@ layers at the end.</p>
 <span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">last</span>
 <span class="w">    </span><span class="nt">norm_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_heads</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
 <span class="w">    </span><span class="nt">pretrained_embeddings</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
@@ -7367,10 +7368,11 @@ initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn
 <li><strong><code>embeddings_trainable</code></strong> (default: <code>true</code>): If <code>true</code> embeddings are trained during the training process, if <code>false</code> embeddings are fixed. It may be useful when loading pretrained embeddings for avoiding finetuning them. This parameter has effect only when <code>representation</code> is <code>dense</code>; <code>sparse</code> one-hot encodings are not trainable.</li>
 <li><strong><code>reduce_output</code></strong> (default: <code>last</code>): How to reduce the output tensor along the <code>s</code> sequence length dimension if the rank of the tensor is greater than 2. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>none</code>, <code>None</code>, <code>null</code>.</li>
 <li><strong><code>norm_params</code></strong> (default: <code>null</code>): Default parameters passed to the <code>norm</code> module.</li>
-<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters of all the fully connected layers. The length of the list determines the number of stacked fully connected layers and the content of each dictionary determines the parameters for a specific layer. The available parameters for each layer are: <code>activation</code>, <code>dropout</code>, <code>norm</code>, <code>norm_params</code>, <code>output_size</code>, <code>use_bias</code>, <code>bias_initializer</code> and <code>weights_initializer</code>. If any of those values is missing from the dictionary, the default one provided as a standalone parameter will be used instead.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
 <li>
-<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+<p><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters of all the fully connected layers. The length of the list determines the number of stacked fully connected layers and the content of each dictionary determines the parameters for a specific layer. The available parameters for each layer are: <code>activation</code>, <code>dropout</code>, <code>norm</code>, <code>norm_params</code>, <code>output_size</code>, <code>use_bias</code>, <code>bias_initializer</code> and <code>weights_initializer</code>. If any of those values is missing from the dictionary, the default one provided as a standalone parameter will be used instead.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
 <li>
 <p><strong><code>num_heads</code></strong> (default: <code>8</code>): Number of attention heads in each transformer block.</p>
@@ -7405,7 +7407,6 @@ due to Flash Attention and unpadding optimizations. It is the recommended defaul
 <span class="w">    </span><span class="nt">layer_norm_eps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-05</span>
 <span class="w">    </span><span class="nt">pad_token_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50283</span>
 <span class="w">    </span><span class="nt">pretrained_kwargs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <p>Parameters:</p>
@@ -7415,7 +7416,7 @@ due to Flash Attention and unpadding optimizations. It is the recommended defaul
 <li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>answerdotai/ModernBERT-base</code>): Name or path of the pretrained model.</li>
 <li><strong><code>hidden_dropout_prob</code></strong> (default: <code>0.0</code>): The dropout probability for all fully connected layers in the embeddings, encoder, and pooler.</li>
 <li><strong><code>max_position_embeddings</code></strong> (default: <code>8192</code>): The maximum sequence length that this model might ever be used with.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>cls_pooled</code>): The method used to reduce a sequence of tensors down to a single tensor.</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>cls_pooled</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>cls_pooled</code>, <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</li>
 <li><strong><code>hidden_size</code></strong> (default: <code>768</code>): Dimensionality of the encoder layers and the pooler layer.</li>
 <li><strong><code>num_hidden_layers</code></strong> (default: <code>22</code>): Number of hidden layers in the Transformer encoder.</li>
 <li><strong><code>num_attention_heads</code></strong> (default: <code>12</code>): Number of attention heads for each attention layer in the Transformer encoder.</li>
@@ -7424,9 +7425,12 @@ due to Flash Attention and unpadding optimizations. It is the recommended defaul
 <li><strong><code>initializer_range</code></strong> (default: <code>0.02</code>): The standard deviation of the truncated_normal_initializer for initializing all weight matrices.</li>
 <li><strong><code>layer_norm_eps</code></strong> (default: <code>1e-05</code>): The epsilon used by the layer normalization layers.</li>
 <li><strong><code>pad_token_id</code></strong> (default: <code>50283</code>): The ID of the token to use as padding.</li>
-<li><strong><code>pretrained_kwargs</code></strong> (default: <code>null</code>): Additional kwargs to pass to the pretrained model.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
+<li>
+<p><strong><code>pretrained_kwargs</code></strong> (default: <code>null</code>): Additional kwargs to pass to the pretrained model.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+</li>
 </ul>
 <h4 id="tf-idf-encoder">TF-IDF Encoder<a class="headerlink" href="#tf-idf-encoder" title="Permanent link">&para;</a></h4>
 <p>The <code>tf_idf</code> encoder computes Term Frequency-Inverse Document Frequency features for text input. This is a
@@ -7436,7 +7440,6 @@ pretrained transformers may overfit, or when you need a simple baseline for comp
 <code>max_df</code> parameters.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tf_idf</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">ngram_range</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
@@ -7446,9 +7449,8 @@ pretrained transformers may overfit, or when you need a simple baseline for comp
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
 <li>
-<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
 <li>
 <p><strong><code>ngram_range</code></strong> (default: <code>null</code>): The range of n-gram sizes to use for tokenization, as a (min_n, max_n) tuple. For example, (1, 1) means only unigrams, (1, 2) means unigrams and bigrams, (1, 3) means unigrams, bigrams, and trigrams. Applied during preprocessing.</p>
@@ -7484,7 +7486,6 @@ bottleneck. Mamba-2 is 2-4× faster than equivalent Transformer encoders on sequ
 <span class="w">    </span><span class="nt">embeddings_on_cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">embeddings_trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mean</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">pretrained_embeddings</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">should_embed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -7502,10 +7503,11 @@ bottleneck. Mamba-2 is 2-4× faster than equivalent Transformer encoders on sequ
 <li><strong><code>representation</code></strong> (default: <code>dense</code>): Representation of the embedding. <code>dense</code> means the embeddings are initialized randomly, <code>sparse</code> means they are initialized to be one-hot encodings. Options: <code>dense</code>, <code>sparse</code>.</li>
 <li><strong><code>embeddings_on_cpu</code></strong> (default: <code>false</code>): Whether to force the placement of the embedding matrix in regular memory and have the CPU resolve them. By default embedding matrices are stored on GPU memory if a GPU is used, as it allows for faster access, but in some cases the embedding matrix may be too large. This parameter forces the placement of the embedding matrix in regular memory and the CPU is used for embedding lookup, slightly slowing down the process as a result of data transfer between CPU and GPU memory.</li>
 <li><strong><code>embeddings_trainable</code></strong> (default: <code>true</code>): If <code>true</code> embeddings are trained during the training process, if <code>false</code> embeddings are fixed. It may be useful when loading pretrained embeddings for avoiding finetuning them. This parameter has effect only when <code>representation</code> is <code>dense</code>; <code>sparse</code> one-hot encodings are not trainable.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>mean</code>): How to reduce the output tensor along the <code>s</code> sequence length dimension if the rank of the tensor is greater than 2. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>none</code>, <code>None</code>, <code>null</code>.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
 <li>
-<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+<p><strong><code>reduce_output</code></strong> (default: <code>mean</code>): How to reduce the output tensor along the <code>s</code> sequence length dimension if the rank of the tensor is greater than 2. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>none</code>, <code>None</code>, <code>null</code>.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
 <li>
 <p><strong><code>pretrained_embeddings</code></strong> (default: <code>null</code>): Path to a file containing pretrained embeddings. By default <code>dense</code> embeddings are initialized randomly, but this parameter allows to specify a path to a file containing embeddings in the <a href="https://nlp.stanford.edu/projects/glove/">GloVe format</a>. When the file containing the embeddings is loaded, only the embeddings with labels present in the vocabulary are kept, the others are discarded. If the vocabulary contains strings that have no match in the embeddings file, their embeddings are initialized with the average of all other embedding plus some random noise to make them different from each other. This parameter has effect only if <code>representation</code> is <code>dense</code>.</p>
@@ -7548,7 +7550,6 @@ accuracy than pure SSM. The 1:3 default attention:SSM ratio is a good starting p
 <span class="w">    </span><span class="nt">embeddings_on_cpu</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">embeddings_trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mean</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">pretrained_embeddings</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">should_embed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -7568,10 +7569,11 @@ accuracy than pure SSM. The 1:3 default attention:SSM ratio is a good starting p
 <li><strong><code>representation</code></strong> (default: <code>dense</code>): Representation of the embedding. <code>dense</code> means the embeddings are initialized randomly, <code>sparse</code> means they are initialized to be one-hot encodings. Options: <code>dense</code>, <code>sparse</code>.</li>
 <li><strong><code>embeddings_on_cpu</code></strong> (default: <code>false</code>): Whether to force the placement of the embedding matrix in regular memory and have the CPU resolve them. By default embedding matrices are stored on GPU memory if a GPU is used, as it allows for faster access, but in some cases the embedding matrix may be too large. This parameter forces the placement of the embedding matrix in regular memory and the CPU is used for embedding lookup, slightly slowing down the process as a result of data transfer between CPU and GPU memory.</li>
 <li><strong><code>embeddings_trainable</code></strong> (default: <code>true</code>): If <code>true</code> embeddings are trained during the training process, if <code>false</code> embeddings are fixed. It may be useful when loading pretrained embeddings for avoiding finetuning them. This parameter has effect only when <code>representation</code> is <code>dense</code>; <code>sparse</code> one-hot encodings are not trainable.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>mean</code>): How to reduce the output tensor along the <code>s</code> sequence length dimension if the rank of the tensor is greater than 2. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>none</code>, <code>None</code>, <code>null</code>.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
 <li>
-<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+<p><strong><code>reduce_output</code></strong> (default: <code>mean</code>): How to reduce the output tensor along the <code>s</code> sequence length dimension if the rank of the tensor is greater than 2. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>none</code>, <code>None</code>, <code>null</code>.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
 <li>
 <p><strong><code>pretrained_embeddings</code></strong> (default: <code>null</code>): Path to a file containing pretrained embeddings. By default <code>dense</code> embeddings are initialized randomly, but this parameter allows to specify a path to a file containing embeddings in the <a href="https://nlp.stanford.edu/projects/glove/">GloVe format</a>. When the file containing the embeddings is loaded, only the embeddings with labels present in the vocabulary are kept, the others are discarded. If the vocabulary contains strings that have no match in the embeddings file, their embeddings are initialized with the average of all other embedding plus some random noise to make them different from each other. This parameter has effect only if <code>representation</code> is <code>dense</code>.</p>
@@ -7612,7 +7614,6 @@ accuracy than pure SSM. The 1:3 default attention:SSM ratio is a good starting p
 <span class="w">    </span><span class="nt">pretrained_model_name_or_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bert</span>
 <span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sum</span>
 <span class="w">    </span><span class="nt">pretrained_kwargs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
@@ -7620,10 +7621,13 @@ accuracy than pure SSM. The 1:3 default attention:SSM ratio is a good starting p
 <ul>
 <li><strong><code>trainable</code></strong> (default: <code>false</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to finetune the model on your dataset.</li>
 <li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>null</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Name or path of the pretrained model.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>none</code>, <code>None</code>, <code>null</code>.</li>
-<li><strong><code>pretrained_kwargs</code></strong> (default: <code>null</code>): Additional kwargs to pass to the pretrained model.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>cls_pooled</code>, <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</li>
+<li>
+<p><strong><code>pretrained_kwargs</code></strong> (default: <code>null</code>): Additional kwargs to pass to the pretrained model.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+</li>
 <li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Whether to use the pretrained weights for the model. Always True for AutoTransformers.</li>
 </ul>
 <h5 id="albert">ALBERT<a class="headerlink" href="#albert" title="Permanent link">&para;</a></h5>
@@ -7654,7 +7658,6 @@ accuracy than pure SSM. The 1:3 default attention:SSM ratio is a good starting p
 <span class="w">    </span><span class="nt">bos_token_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
 <span class="w">    </span><span class="nt">eos_token_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 <span class="w">    </span><span class="nt">pretrained_kwargs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <p>Parameters:</p>
@@ -7662,7 +7665,7 @@ accuracy than pure SSM. The 1:3 default attention:SSM ratio is a good starting p
 <li><strong><code>trainable</code></strong> (default: <code>false</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to finetune the model on your dataset.</li>
 <li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to use the pretrained weights for the model. If false, the model will train from scratch which is very computationally expensive.</li>
 <li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>albert-base-v2</code>): Name or path of the pretrained model.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>cls_pooled</code>): The method used to reduce a sequence of tensors down to a single tensor.</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>cls_pooled</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>cls_pooled</code>, <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</li>
 <li><strong><code>embedding_size</code></strong> (default: <code>128</code>): Dimensionality of vocabulary embeddings.</li>
 <li><strong><code>hidden_size</code></strong> (default: <code>768</code>): Dimensionality of the encoder layers and the pooler layer.</li>
 <li><strong><code>num_hidden_layers</code></strong> (default: <code>12</code>): Number of hidden layers in the Transformer encoder.</li>
@@ -7682,9 +7685,12 @@ accuracy than pure SSM. The 1:3 default attention:SSM ratio is a good starting p
 <li><strong><code>pad_token_id</code></strong> (default: <code>0</code>): The ID of the token to use as padding.</li>
 <li><strong><code>bos_token_id</code></strong> (default: <code>2</code>): The beginning of sequence token ID.</li>
 <li><strong><code>eos_token_id</code></strong> (default: <code>3</code>): The end of sequence token ID.</li>
-<li><strong><code>pretrained_kwargs</code></strong> (default: <code>null</code>): Additional kwargs to pass to the pretrained model.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
+<li>
+<p><strong><code>pretrained_kwargs</code></strong> (default: <code>null</code>): Additional kwargs to pass to the pretrained model.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+</li>
 </ul>
 <h5 id="bert">BERT<a class="headerlink" href="#bert" title="Permanent link">&para;</a></h5>
 <p>The bert encoder loads a pretrained BERT (default bert-base-uncased) model using the Hugging Face transformers package. BERT is a bidirectional transformer pretrained using a combination of masked language modeling objective and next sentence prediction on a large corpus comprising the Toronto Book Corpus and Wikipedia.</p>
@@ -7710,7 +7716,6 @@ accuracy than pure SSM. The 1:3 default attention:SSM ratio is a good starting p
 <span class="w">    </span><span class="nt">gradient_checkpointing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">position_embedding_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">absolute</span>
 <span class="w">    </span><span class="nt">pretrained_kwargs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <p>Parameters:</p>
@@ -7722,7 +7727,7 @@ accuracy than pure SSM. The 1:3 default attention:SSM ratio is a good starting p
 <li><strong><code>attention_probs_dropout_prob</code></strong> (default: <code>0.1</code>): The dropout ratio for the attention probabilities.</li>
 <li><strong><code>max_position_embeddings</code></strong> (default: <code>512</code>): The maximum sequence length that this model might ever be used with. Typically set this to something large just in case (e.g., 512 or 1024 or 2048).</li>
 <li><strong><code>classifier_dropout</code></strong> (default: <code>null</code>): The dropout ratio for the classification head.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>cls_pooled</code>): The method used to reduce a sequence of tensors down to a single tensor.</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>cls_pooled</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>cls_pooled</code>, <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</li>
 <li><strong><code>hidden_size</code></strong> (default: <code>768</code>): Dimensionality of the encoder layers and the pooler layer.</li>
 <li><strong><code>num_hidden_layers</code></strong> (default: <code>12</code>): Number of hidden layers in the Transformer encoder.</li>
 <li><strong><code>num_attention_heads</code></strong> (default: <code>12</code>): Number of attention heads for each attention layer in the Transformer encoder.</li>
@@ -7734,9 +7739,12 @@ accuracy than pure SSM. The 1:3 default attention:SSM ratio is a good starting p
 <li><strong><code>pad_token_id</code></strong> (default: <code>0</code>): The ID of the token to use as padding.</li>
 <li><strong><code>gradient_checkpointing</code></strong> (default: <code>false</code>): Whether to use gradient checkpointing.</li>
 <li><strong><code>position_embedding_type</code></strong> (default: <code>absolute</code>): Type of position embedding. Options: <code>absolute</code>, <code>relative_key</code>, <code>relative_key_query</code>.</li>
-<li><strong><code>pretrained_kwargs</code></strong> (default: <code>null</code>): Additional kwargs to pass to the pretrained model.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
+<li>
+<p><strong><code>pretrained_kwargs</code></strong> (default: <code>null</code>): Additional kwargs to pass to the pretrained model.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+</li>
 </ul>
 <h5 id="camembert">CamemBERT<a class="headerlink" href="#camembert" title="Permanent link">&para;</a></h5>
 <p>The <code>camembert</code> encoder loads a pretrained <a href="https://arxiv.org/abs/1911.03894">CamemBERT</a> (default <code>jplu/tf-camembert-base</code>) model using the Hugging Face transformers package. CamemBERT is pre-trained on a large French language web-crawled text corpus.</p>
@@ -7753,7 +7761,6 @@ accuracy than pure SSM. The 1:3 default attention:SSM ratio is a good starting p
 <span class="w">    </span><span class="nt">hidden_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">768</span>
 <span class="w">    </span><span class="nt">hidden_act</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gelu</span>
 <span class="w">    </span><span class="nt">initializer_range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.02</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_hidden_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12</span>
 <span class="w">    </span><span class="nt">num_attention_heads</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12</span>
@@ -7774,11 +7781,12 @@ accuracy than pure SSM. The 1:3 default attention:SSM ratio is a good starting p
 <li><strong><code>attention_probs_dropout_prob</code></strong> (default: <code>0.1</code>): The dropout ratio for the attention probabilities.</li>
 <li><strong><code>max_position_embeddings</code></strong> (default: <code>514</code>): The maximum sequence length that this model might ever be used with. Typically set this to something large just in case (e.g., 512 or 1024 or 2048).</li>
 <li><strong><code>classifier_dropout</code></strong> (default: <code>null</code>): The dropout ratio for the classification head.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor.</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>cls_pooled</code>, <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</li>
 <li><strong><code>hidden_size</code></strong> (default: <code>768</code>): Dimensionality of the encoder layers and the pooler layer.</li>
 <li><strong><code>hidden_act</code></strong> (default: <code>gelu</code>): The non-linear activation function (function or string) in the encoder and pooler. Options: <code>gelu</code>, <code>relu</code>, <code>silu</code>, <code>gelu_new</code>.</li>
-<li><strong><code>initializer_range</code></strong> (default: <code>0.02</code>): The standard deviation of the truncated_normal_initializer for initializing all weight matrices.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
+<li>
+<p><strong><code>initializer_range</code></strong> (default: <code>0.02</code>): The standard deviation of the truncated_normal_initializer for initializing all weight matrices.</p>
+</li>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
 </li>
@@ -7799,8 +7807,9 @@ accuracy than pure SSM. The 1:3 default attention:SSM ratio is a good starting p
 In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors further improved the efficiency of DeBERTa using ELECTRA-Style pre-training with Gradient Disentangled Embedding Sharing. Compared to DeBERTa, the V3 version significantly improves the model performance on downstream tasks.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">deberta</span>
+<span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">pretrained_model_name_or_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bert</span>
-<span class="w">    </span><span class="nt">vocab_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">hidden_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1536</span>
 <span class="w">    </span><span class="nt">num_hidden_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">24</span>
 <span class="w">    </span><span class="nt">num_attention_heads</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">24</span>
@@ -7811,7 +7820,7 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <span class="w">    </span><span class="nt">max_position_embeddings</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span>
 <span class="w">    </span><span class="nt">type_vocab_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
 <span class="w">    </span><span class="nt">initializer_range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.02</span>
-<span class="w">    </span><span class="nt">layer_norm_eps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-12</span>
+<span class="w">    </span><span class="nt">layer_norm_eps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-07</span>
 <span class="w">    </span><span class="nt">relative_attention</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">max_relative_positions</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">-1</span>
 <span class="w">    </span><span class="nt">pad_token_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
@@ -7825,49 +7834,52 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <span class="w">    </span><span class="nt">position_buckets</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
 <span class="w">    </span><span class="nt">share_att_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">norm_rel_ebd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">layer_norm</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sum</span>
 <span class="w">    </span><span class="nt">pretrained_kwargs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">max_sequence_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>tasksource/deberta-base-long-nli</code>): Name or path of the pretrained model.</li>
-<li><strong><code>vocab_size</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>hidden_size</code></strong> (default: <code>1536</code>): </li>
-<li><strong><code>num_hidden_layers</code></strong> (default: <code>24</code>): </li>
-<li><strong><code>num_attention_heads</code></strong> (default: <code>24</code>): </li>
-<li><strong><code>intermediate_size</code></strong> (default: <code>6144</code>): </li>
-<li><strong><code>hidden_act</code></strong> (default: <code>gelu</code>): </li>
-<li><strong><code>hidden_dropout_prob</code></strong> (default: <code>0.1</code>): </li>
-<li><strong><code>attention_probs_dropout_prob</code></strong> (default: <code>0.1</code>): </li>
-<li><strong><code>max_position_embeddings</code></strong> (default: <code>512</code>): </li>
-<li><strong><code>type_vocab_size</code></strong> (default: <code>0</code>): </li>
-<li><strong><code>initializer_range</code></strong> (default: <code>0.02</code>): </li>
-<li><strong><code>layer_norm_eps</code></strong> (default: <code>1e-12</code>): </li>
-<li><strong><code>relative_attention</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>max_relative_positions</code></strong> (default: <code>-1</code>): </li>
-<li><strong><code>pad_token_id</code></strong> (default: <code>0</code>): </li>
-<li><strong><code>position_biased_input</code></strong> (default: <code>false</code>): </li>
+<li><strong><code>trainable</code></strong> (default: <code>false</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to finetune the model on your dataset.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to use the pretrained weights for the model. If false, the model will train from scratch which is very computationally expensive.</li>
+<li>
+<p><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>tasksource/deberta-base-long-nli</code>): Name or path of the pretrained model.</p>
+</li>
+<li>
+<p><strong><code>hidden_size</code></strong> (default: <code>1536</code>): Dimensionality of the encoder layers and the pooler layer.</p>
+</li>
+<li><strong><code>num_hidden_layers</code></strong> (default: <code>24</code>): Number of hidden layers in the Transformer encoder.</li>
+<li><strong><code>num_attention_heads</code></strong> (default: <code>24</code>): Number of attention heads for each attention layer in the Transformer encoder.</li>
+<li><strong><code>intermediate_size</code></strong> (default: <code>6144</code>): Dimensionality of the 'intermediate' (often named feed-forward) layer in the Transformer encoder.</li>
+<li><strong><code>hidden_act</code></strong> (default: <code>gelu</code>): The non-linear activation function (function or string) in the encoder and pooler. Options: <code>gelu</code>, <code>relu</code>, <code>silu</code>, <code>tanh</code>, <code>gelu_fast</code>, <code>mish</code>, <code>linear</code>, <code>sigmoid</code>, <code>gelu_new</code>.</li>
+<li><strong><code>hidden_dropout_prob</code></strong> (default: <code>0.1</code>): The dropout probability for all fully connected layers in the embeddings, encoder, and pooler.</li>
+<li><strong><code>attention_probs_dropout_prob</code></strong> (default: <code>0.1</code>): The dropout ratio for the attention probabilities.</li>
+<li><strong><code>max_position_embeddings</code></strong> (default: <code>512</code>): The maximum sequence length that this model might ever be used with. Typically set this to something large just in case (e.g., 512 or 1024 or 2048).</li>
+<li><strong><code>type_vocab_size</code></strong> (default: <code>0</code>): The vocabulary size of the <code>token_type_ids</code>.</li>
+<li><strong><code>initializer_range</code></strong> (default: <code>0.02</code>): The standard deviation of the truncated_normal_initializer for initializing all weight matrices.</li>
+<li><strong><code>layer_norm_eps</code></strong> (default: <code>1e-07</code>): The epsilon used by the layer normalization layers.</li>
+<li><strong><code>relative_attention</code></strong> (default: <code>true</code>): Whether use relative position encoding.</li>
+<li><strong><code>max_relative_positions</code></strong> (default: <code>-1</code>): The range of relative positions <code>[-max_position_embeddings, max_position_embeddings]</code>. Use the same value as <code>max_position_embeddings</code>.</li>
+<li><strong><code>pad_token_id</code></strong> (default: <code>0</code>): The value used to pad input_ids.</li>
+<li><strong><code>position_biased_input</code></strong> (default: <code>false</code>): Whether add absolute position embedding to content embedding.</li>
 <li><strong><code>pos_att_type</code></strong> (default: <code>null</code>): The type of relative position attention, it can be a combination of <code>['p2c', 'c2p']</code>, e.g. <code>['p2c']</code>, <code>['p2c', 'c2p']</code>, <code>['p2c', 'c2p']</code>.</li>
-<li><strong><code>pooler_hidden_size</code></strong> (default: <code>1536</code>): </li>
-<li><strong><code>pooler_dropout</code></strong> (default: <code>0</code>): </li>
-<li><strong><code>pooler_hidden_act</code></strong> (default: <code>gelu</code>): </li>
-<li><strong><code>position_buckets</code></strong> (default: <code>256</code>): </li>
-<li><strong><code>share_att_key</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>norm_rel_ebd</code></strong> (default: <code>layer_norm</code>): </li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor. Options: <code>cls_pooled</code>, <code>last</code>, <code>sum</code>, <code>mean</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>null</code>.</li>
-<li><strong><code>pretrained_kwargs</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>max_sequence_length</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
+<li><strong><code>pooler_hidden_size</code></strong> (default: <code>1536</code>): The hidden size of the pooler layers.</li>
+<li><strong><code>pooler_dropout</code></strong> (default: <code>0</code>): The dropout ratio for the pooler layers.</li>
+<li><strong><code>pooler_hidden_act</code></strong> (default: <code>gelu</code>): The activation function (function or string) in the pooler. Options: <code>gelu</code>, <code>relu</code>, <code>silu</code>, <code>tanh</code>, <code>gelu_fast</code>, <code>mish</code>, <code>linear</code>, <code>sigmoid</code>, <code>gelu_new</code>.</li>
+<li><strong><code>position_buckets</code></strong> (default: <code>256</code>): The number of buckets to use for each attention layer.</li>
+<li><strong><code>share_att_key</code></strong> (default: <code>true</code>): Whether to share attention key across layers.</li>
+<li>
+<p><strong><code>norm_rel_ebd</code></strong> (default: <code>layer_norm</code>): The normalization method for relative embeddings. Options: <code>layer_norm</code>, <code>none</code>.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+</li>
+<li>
+<p><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>cls_pooled</code>, <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</p>
+</li>
+<li>
+<p><strong><code>pretrained_kwargs</code></strong> (default: <code>null</code>): Additional kwargs to pass to the pretrained model.</p>
+</li>
 </ul>
 <h5 id="distilbert">DistilBERT<a class="headerlink" href="#distilbert" title="Permanent link">&para;</a></h5>
 <p>The <code>distilbert</code> encoder loads a pretrained <a href="https://medium.com/huggingface/distilbert-8cf3380435b5">DistilBERT</a> (default <code>distilbert-base-uncased</code>) model using the Hugging Face transformers package. DistilBERT is a small, fast, cheap and light Transformer model trained by distilling BERT base. It has 40% less parameters than bert-base-uncased, runs 60% faster while preserving over 95% of BERT’s performances as measured on the GLUE language understanding benchmark.</p>
@@ -7884,7 +7896,6 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <span class="w">    </span><span class="nt">initializer_range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.02</span>
 <span class="w">    </span><span class="nt">qa_dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
 <span class="w">    </span><span class="nt">seq_classif_dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">sinusoidal_pos_embds</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">n_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
@@ -7902,11 +7913,12 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <li><strong><code>max_position_embeddings</code></strong> (default: <code>512</code>): The maximum sequence length that this model might ever be used with. Typically set this to something large just in case (e.g., 512 or 1024 or 2048).</li>
 <li><strong><code>attention_dropout</code></strong> (default: <code>0.1</code>): The dropout ratio for the attention probabilities.</li>
 <li><strong><code>activation</code></strong> (default: <code>gelu</code>): The non-linear activation function (function or string) in the encoder and pooler. If string, 'gelu', 'relu', 'silu' and 'gelu_new' are supported. Options: <code>gelu</code>, <code>relu</code>, <code>silu</code>, <code>gelu_new</code>.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor.</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</li>
 <li><strong><code>initializer_range</code></strong> (default: <code>0.02</code>): The standard deviation of the truncated_normal_initializer for initializing all weight matrices.</li>
 <li><strong><code>qa_dropout</code></strong> (default: <code>0.1</code>): The dropout probabilities used in the question answering model DistilBertForQuestionAnswering.</li>
-<li><strong><code>seq_classif_dropout</code></strong> (default: <code>0.2</code>): The dropout probabilities used in the sequence classification and the multiple choice model DistilBertForSequenceClassification.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
+<li>
+<p><strong><code>seq_classif_dropout</code></strong> (default: <code>0.2</code>): The dropout probabilities used in the sequence classification and the multiple choice model DistilBertForSequenceClassification.</p>
+</li>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
 </li>
@@ -7935,7 +7947,6 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <span class="w">    </span><span class="nt">hidden_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
 <span class="w">    </span><span class="nt">hidden_act</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gelu</span>
 <span class="w">    </span><span class="nt">initializer_range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.02</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_hidden_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12</span>
 <span class="w">    </span><span class="nt">num_attention_heads</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
@@ -7954,12 +7965,13 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <li><strong><code>attention_probs_dropout_prob</code></strong> (default: <code>0.1</code>): The dropout ratio for the attention probabilities.</li>
 <li><strong><code>max_position_embeddings</code></strong> (default: <code>512</code>): The maximum sequence length that this model might ever be used with. Typically set this to something large just in case (e.g., 512 or 1024 or 2048).</li>
 <li><strong><code>classifier_dropout</code></strong> (default: <code>null</code>): The dropout ratio for the classification head.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor.</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</li>
 <li><strong><code>embedding_size</code></strong> (default: <code>128</code>): Dimensionality of the encoder layers and the pooler layer.</li>
 <li><strong><code>hidden_size</code></strong> (default: <code>256</code>): Dimensionality of the encoder layers and the pooler layer.</li>
 <li><strong><code>hidden_act</code></strong> (default: <code>gelu</code>): The non-linear activation function (function or string) in the encoder and pooler. Options: <code>gelu</code>, <code>relu</code>, <code>silu</code>, <code>gelu_new</code>.</li>
-<li><strong><code>initializer_range</code></strong> (default: <code>0.02</code>): The standard deviation of the truncated_normal_initializer for initializing all weight matrices.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
+<li>
+<p><strong><code>initializer_range</code></strong> (default: <code>0.02</code>): The standard deviation of the truncated_normal_initializer for initializing all weight matrices.</p>
+</li>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
 </li>
@@ -7982,7 +7994,6 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <span class="w">    </span><span class="nt">pretrained_model_name_or_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bert</span>
 <span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sum</span>
 <span class="w">    </span><span class="nt">initializer_range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.02</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">n_positions</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">40478</span>
 <span class="w">    </span><span class="nt">n_ctx</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span>
@@ -8001,9 +8012,10 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <li><strong><code>trainable</code></strong> (default: <code>false</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to finetune the model on your dataset.</li>
 <li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to use the pretrained weights for the model. If false, the model will train from scratch which is very computationally expensive.</li>
 <li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>openai-gpt</code>): Name or path of the pretrained model.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor.</li>
-<li><strong><code>initializer_range</code></strong> (default: <code>0.02</code>): The standard deviation of the truncated_normal_initializer for initializing all weight matrices.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</li>
+<li>
+<p><strong><code>initializer_range</code></strong> (default: <code>0.02</code>): The standard deviation of the truncated_normal_initializer for initializing all weight matrices.</p>
+</li>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
 </li>
@@ -8030,7 +8042,6 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <span class="w">    </span><span class="nt">pretrained_model_name_or_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bert</span>
 <span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sum</span>
 <span class="w">    </span><span class="nt">initializer_range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.02</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">n_positions</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1024</span>
 <span class="w">    </span><span class="nt">n_ctx</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1024</span>
@@ -8051,9 +8062,10 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <li><strong><code>trainable</code></strong> (default: <code>false</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to finetune the model on your dataset.</li>
 <li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to use the pretrained weights for the model. If false, the model will train from scratch which is very computationally expensive.</li>
 <li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>gpt2</code>): Name or path of the pretrained model.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor.</li>
-<li><strong><code>initializer_range</code></strong> (default: <code>0.02</code>): The standard deviation of the truncated_normal_initializer for initializing all weight matrices.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</li>
+<li>
+<p><strong><code>initializer_range</code></strong> (default: <code>0.02</code>): The standard deviation of the truncated_normal_initializer for initializing all weight matrices.</p>
+</li>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
 </li>
@@ -8082,7 +8094,6 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <span class="w">    </span><span class="nt">pretrained_model_name_or_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bert</span>
 <span class="w">    </span><span class="nt">max_position_embeddings</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4098</span>
 <span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cls_pooled</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">attention_window</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span>
 <span class="w">    </span><span class="nt">sep_token_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
@@ -8095,8 +8106,9 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to use the pretrained weights for the model. If false, the model will train from scratch which is very computationally expensive.</li>
 <li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>allenai/longformer-base-4096</code>): Name or path of the pretrained model.</li>
 <li><strong><code>max_position_embeddings</code></strong> (default: <code>4098</code>): The maximum sequence length that this model might ever be used with. Typically set this to something large just in case (e.g., 512 or 1024 or 2048).</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>cls_pooled</code>): The method used to reduce a sequence of tensors down to a single tensor.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
+<li>
+<p><strong><code>reduce_output</code></strong> (default: <code>cls_pooled</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>cls_pooled</code>, <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</p>
+</li>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
 </li>
@@ -8130,7 +8142,6 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <span class="w">    </span><span class="nt">layer_norm_eps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-05</span>
 <span class="w">    </span><span class="nt">pad_token_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50283</span>
 <span class="w">    </span><span class="nt">pretrained_kwargs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <p>Parameters:</p>
@@ -8140,7 +8151,7 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>answerdotai/ModernBERT-base</code>): Name or path of the pretrained model.</li>
 <li><strong><code>hidden_dropout_prob</code></strong> (default: <code>0.0</code>): The dropout probability for all fully connected layers in the embeddings, encoder, and pooler.</li>
 <li><strong><code>max_position_embeddings</code></strong> (default: <code>8192</code>): The maximum sequence length that this model might ever be used with.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>cls_pooled</code>): The method used to reduce a sequence of tensors down to a single tensor.</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>cls_pooled</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>cls_pooled</code>, <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</li>
 <li><strong><code>hidden_size</code></strong> (default: <code>768</code>): Dimensionality of the encoder layers and the pooler layer.</li>
 <li><strong><code>num_hidden_layers</code></strong> (default: <code>22</code>): Number of hidden layers in the Transformer encoder.</li>
 <li><strong><code>num_attention_heads</code></strong> (default: <code>12</code>): Number of attention heads for each attention layer in the Transformer encoder.</li>
@@ -8149,9 +8160,12 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <li><strong><code>initializer_range</code></strong> (default: <code>0.02</code>): The standard deviation of the truncated_normal_initializer for initializing all weight matrices.</li>
 <li><strong><code>layer_norm_eps</code></strong> (default: <code>1e-05</code>): The epsilon used by the layer normalization layers.</li>
 <li><strong><code>pad_token_id</code></strong> (default: <code>50283</code>): The ID of the token to use as padding.</li>
-<li><strong><code>pretrained_kwargs</code></strong> (default: <code>null</code>): Additional kwargs to pass to the pretrained model.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
+<li>
+<p><strong><code>pretrained_kwargs</code></strong> (default: <code>null</code>): Additional kwargs to pass to the pretrained model.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+</li>
 </ul>
 <h5 id="roberta">RoBERTa<a class="headerlink" href="#roberta" title="Permanent link">&para;</a></h5>
 <p>The <code>roberta</code> encoder loads a pretrained <a href="https://arxiv.org/abs/1907.11692">RoBERTa</a> (default <code>roberta-base</code>) model using the Hugging Face transformers package. Replication of BERT pretraining which may match or exceed the performance of BERT. RoBERTa builds on BERT and modifies key hyperparameters, removing the next-sentence pretraining objective and training with much larger mini-batches and learning rates.</p>
@@ -8162,7 +8176,6 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <span class="w">    </span><span class="nt">pretrained_model_name_or_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bert</span>
 <span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cls_pooled</span>
 <span class="w">    </span><span class="nt">eos_token_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">pad_token_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">    </span><span class="nt">bos_token_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
@@ -8173,9 +8186,10 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <li><strong><code>trainable</code></strong> (default: <code>false</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to finetune the model on your dataset.</li>
 <li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to use the pretrained weights for the model. If false, the model will train from scratch which is very computationally expensive.</li>
 <li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>roberta-base</code>): Name or path of the pretrained model.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>cls_pooled</code>): The method used to reduce a sequence of tensors down to a single tensor.</li>
-<li><strong><code>eos_token_id</code></strong> (default: <code>2</code>): The end of sequence token ID.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>cls_pooled</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>cls_pooled</code>, <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</li>
+<li>
+<p><strong><code>eos_token_id</code></strong> (default: <code>2</code>): The end of sequence token ID.</p>
+</li>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
 </li>
@@ -8196,7 +8210,6 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <span class="w">    </span><span class="nt">dropout_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
 <span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sum</span>
 <span class="w">    </span><span class="nt">d_ff</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2048</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">d_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span>
 <span class="w">    </span><span class="nt">d_kv</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">64</span>
@@ -8204,7 +8217,7 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <span class="w">    </span><span class="nt">num_heads</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
 <span class="w">    </span><span class="nt">relative_attention_num_buckets</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32</span>
 <span class="w">    </span><span class="nt">layer_norm_eps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-06</span>
-<span class="w">    </span><span class="nt">initializer_factor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">    </span><span class="nt">initializer_factor</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
 <span class="w">    </span><span class="nt">feed_forward_proj</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">relu</span>
 <span class="w">    </span><span class="nt">pretrained_kwargs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
@@ -8215,9 +8228,10 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>t5-small</code>): Name or path of the pretrained model.</li>
 <li><strong><code>num_layers</code></strong> (default: <code>6</code>): Number of hidden layers in the Transformer encoder.</li>
 <li><strong><code>dropout_rate</code></strong> (default: <code>0.1</code>): The ratio for all dropout layers.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor.</li>
-<li><strong><code>d_ff</code></strong> (default: <code>2048</code>): Size of the intermediate feed forward layer in each T5Block.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</li>
+<li>
+<p><strong><code>d_ff</code></strong> (default: <code>2048</code>): Size of the intermediate feed forward layer in each T5Block.</p>
+</li>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
 </li>
@@ -8229,7 +8243,7 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <li><strong><code>num_heads</code></strong> (default: <code>8</code>): Number of attention heads for each attention layer in the Transformer encoder.</li>
 <li><strong><code>relative_attention_num_buckets</code></strong> (default: <code>32</code>): The number of buckets to use for each attention layer.</li>
 <li><strong><code>layer_norm_eps</code></strong> (default: <code>1e-06</code>): The epsilon used by the layer normalization layers.</li>
-<li><strong><code>initializer_factor</code></strong> (default: <code>1</code>): A factor for initializing all weight matrices (should be kept to 1, used internally for initialization testing).</li>
+<li><strong><code>initializer_factor</code></strong> (default: <code>1.0</code>): A factor for initializing all weight matrices (should be kept to 1, used internally for initialization testing).</li>
 <li><strong><code>feed_forward_proj</code></strong> (default: <code>relu</code>): Type of feed forward layer to be used. Should be one of 'relu' or 'gated-gelu'. T5v1.1 uses the 'gated-gelu' feed forward projection. Original T5 uses 'relu'. Options: <code>relu</code>, <code>gated-gelu</code>.</li>
 <li><strong><code>pretrained_kwargs</code></strong> (default: <code>null</code>): Additional kwargs to pass to the pretrained model.</li>
 </ul>
@@ -8243,7 +8257,6 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cls_pooled</span>
 <span class="w">    </span><span class="nt">max_position_embeddings</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">514</span>
 <span class="w">    </span><span class="nt">type_vocab_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">pad_token_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">    </span><span class="nt">bos_token_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
@@ -8256,10 +8269,11 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <li><strong><code>trainable</code></strong> (default: <code>false</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to finetune the model on your dataset.</li>
 <li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to use the pretrained weights for the model. If false, the model will train from scratch which is very computationally expensive.</li>
 <li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>xlm-roberta-base</code>): Name or path of the pretrained model.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>cls_pooled</code>): The method used to reduce a sequence of tensors down to a single tensor.</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>cls_pooled</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>cls_pooled</code>, <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</li>
 <li><strong><code>max_position_embeddings</code></strong> (default: <code>514</code>): The maximum sequence length that this model might ever be used with. Typically set this to something large just in case (e.g., 512 or 1024 or 2048).</li>
-<li><strong><code>type_vocab_size</code></strong> (default: <code>1</code>): The vocabulary size of the token_type_ids passed in.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
+<li>
+<p><strong><code>type_vocab_size</code></strong> (default: <code>1</code>): The vocabulary size of the token_type_ids passed in.</p>
+</li>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
 </li>
@@ -8284,7 +8298,6 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <span class="w">    </span><span class="nt">initializer_range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.02</span>
 <span class="w">    </span><span class="nt">summary_activation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tanh</span>
 <span class="w">    </span><span class="nt">summary_last_dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">d_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">768</span>
 <span class="w">    </span><span class="nt">n_layer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12</span>
@@ -8315,12 +8328,13 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to use the pretrained weights for the model. If false, the model will train from scratch which is very computationally expensive.</li>
 <li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>xlnet-base-cased</code>): Name or path of the pretrained model.</li>
 <li><strong><code>dropout</code></strong> (default: <code>0.1</code>): The dropout probability for all fully connected layers in the embeddings, encoder, and pooler.</li>
-<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor.</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>sum</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</li>
 <li><strong><code>ff_activation</code></strong> (default: <code>gelu</code>): The non-linear activation function (function or string) in the encoder and pooler. If string, 'gelu', 'relu', 'silu' and 'gelu_new' are supported. Options: <code>gelu</code>, <code>relu</code>, <code>silu</code>, <code>gelu_new</code>.</li>
 <li><strong><code>initializer_range</code></strong> (default: <code>0.02</code>): The standard deviation of the truncated_normal_initializer for initializing all weight matrices.</li>
 <li><strong><code>summary_activation</code></strong> (default: <code>tanh</code>): Argument used when doing sequence summary. Used in the sequence classification and multiple choice models.</li>
-<li><strong><code>summary_last_dropout</code></strong> (default: <code>0.1</code>): Used in the sequence classification and multiple choice models.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
+<li>
+<p><strong><code>summary_last_dropout</code></strong> (default: <code>0.1</code>): Used in the sequence classification and multiple choice models.</p>
+</li>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
 </li>
@@ -8404,7 +8418,7 @@ available at all.</p>
 <li><strong><code>use_rslora</code></strong> (default: <code>false</code>): When set to True, uses Rank-Stabilized LoRA which sets the adapter scaling factor to lora_alpha/math.sqrt(r), since it was proven to work better. Otherwise, it will use the original default value of lora_alpha/r. Paper: https://arxiv.org/abs/2312.03732.</li>
 <li><strong><code>use_dora</code></strong> (default: <code>false</code>): Enable 'Weight-Decomposed Low-Rank Adaptation' (DoRA). This technique decomposes the updates of the weights into two parts, magnitude and direction. Direction is handled by normal LoRA, whereas the magnitude is handled by a separate learnable parameter. This can improve the performance of LoRA, especially at low ranks. Right now, DoRA only supports non-quantized linear layers. DoRA introduces a bigger overhead than pure LoRA, so it is recommended to merge weights for inference. For more information, see https://arxiv.org/abs/2402.09353</li>
 <li><strong><code>alpha</code></strong> (default: <code>null</code>): The alpha parameter for Lora scaling. Defaults to <code>2 * r</code>.</li>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -8427,17 +8441,17 @@ fine-tuned with a much smaller number of training examples, and can even be used
 that have no training data available at all.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">adapter</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adalora</span>
+<span class="w">    </span><span class="nt">r</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
+<span class="w">    </span><span class="nt">dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
+<span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">use_rslora</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">use_dora</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
 <span class="w">    </span><span class="nt">pretrained_adapter_weights</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">postprocessor</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">merge_adapter_into_base_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">        </span><span class="nt">progressbar</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">r</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
-<span class="w">    </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
-<span class="w">    </span><span class="nt">dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
 <span class="w">    </span><span class="nt">bias_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">none</span>
-<span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">use_rslora</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">use_dora</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">loraplus_lr_ratio</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">init_lora_weights</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">eva_config</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
@@ -8456,26 +8470,26 @@ that have no training data available at all.</p>
 <span class="w">    </span><span class="nt">total_step</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>r</code></strong> (default: <code>8</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Lora attention dimension.</li>
+<li><strong><code>dropout</code></strong> (default: <code>0.05</code>): The dropout probability for Lora layers.</li>
+<li><strong><code>target_modules</code></strong> (default: <code>null</code>): List of module names or regex expression of the module names to replace with LoRA. For example, ['q', 'v'] or '.<em>decoder.</em>(SelfAttention|EncDecAttention).*(q|v)$'. Defaults to targeting the query and value matrices of all self-attention and encoder-decoder attention layers.</li>
+<li><strong><code>use_rslora</code></strong> (default: <code>false</code>): When set to True, uses Rank-Stabilized LoRA which sets the adapter scaling factor to lora_alpha/math.sqrt(r), since it was proven to work better. Otherwise, it will use the original default value of lora_alpha/r. Paper: https://arxiv.org/abs/2312.03732.</li>
+<li><strong><code>use_dora</code></strong> (default: <code>false</code>): Enable 'Weight-Decomposed Low-Rank Adaptation' (DoRA). This technique decomposes the updates of the weights into two parts, magnitude and direction. Direction is handled by normal LoRA, whereas the magnitude is handled by a separate learnable parameter. This can improve the performance of LoRA, especially at low ranks. Right now, DoRA only supports non-quantized linear layers. DoRA introduces a bigger overhead than pure LoRA, so it is recommended to merge weights for inference. For more information, see https://arxiv.org/abs/2402.09353</li>
+<li><strong><code>alpha</code></strong> (default: <code>null</code>): The alpha parameter for Lora scaling. Defaults to <code>2 * r</code>.</li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
 model (rather than having to load base and fine-tuned models separately).</li>
 <li><strong><code>postprocessor.progressbar</code></strong> (default: <code>false</code>): Instructs whether or not to show a progress bar indicating the unload and merge process.</li>
-<li><strong><code>r</code></strong> (default: <code>8</code>): </li>
-<li><strong><code>alpha</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>dropout</code></strong> (default: <code>0.05</code>): </li>
-<li><strong><code>bias_type</code></strong> (default: <code>none</code>): </li>
-<li><strong><code>target_modules</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_rslora</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>use_dora</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>loraplus_lr_ratio</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>init_lora_weights</code></strong> (default: <code>default</code>): </li>
+<li><strong><code>bias_type</code></strong> (default: <code>none</code>): Bias type for Lora. Options: <code>none</code>, <code>all</code>, <code>lora_only</code>.</li>
+<li><strong><code>loraplus_lr_ratio</code></strong> (default: <code>null</code>): LoRA+ learning rate ratio (Hayou et al., ICML 2024). When set, the B matrices use lr * loraplus_lr_ratio while A matrices use the base lr. Typical values: 2-16. Provides 1-2%% accuracy gain and up to 2x speedup over standard LoRA. Paper: https://arxiv.org/abs/2402.12354</li>
+<li><strong><code>init_lora_weights</code></strong> (default: <code>default</code>): Initialization strategy for LoRA weight matrices. 'default' uses the standard Kaiming uniform init (A) and zeros (B). 'gaussian' uses Gaussian init for A. 'pissa' (Principal Singular values and Singular vectors Adaptation) initializes using SVD of the pretrained weight, converging faster and often outperforming standard LoRA. Paper: https://arxiv.org/abs/2404.02948. 'eva' (Explained Variance Adaptation) initializes from the SVD of layer input activations — requires <code>eva_config</code> to be set. Paper: https://arxiv.org/abs/2410.07170. 'corda' (Context-Oriented Decomposition Adaptation) combines PiSSA and full fine-tuning signals, converging faster than PiSSA. Paper: https://arxiv.org/abs/2406.05223. 'olora' (Orthonormal LoRA) uses QR decomposition for better conditioning. 'loftq' (LoftQ) jointly quantizes base weights and initializes LoRA — requires <code>loftq_config</code> to be set. Paper: https://arxiv.org/abs/2310.08659. 'orthogonal' uses orthogonal initialization. Options: <code>default</code>, <code>gaussian</code>, <code>eva</code>, <code>olora</code>, <code>pissa</code>, <code>corda</code>, <code>loftq</code>, <code>orthogonal</code>.</li>
 <li><strong><code>eva_config</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>loftq_config</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>rank_pattern</code></strong> (default: <code>null</code>): The allocated rank for each weight matrix by RankAllocator.</li>
-<li><strong><code>alpha_pattern</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>layer_replication</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>alpha_pattern</code></strong> (default: <code>null</code>): Per-layer alpha (scaling) overrides as a mapping of layer name (or regex) to float. Overrides the global <code>alpha</code> for matched layers.</li>
+<li><strong><code>layer_replication</code></strong> (default: <code>null</code>): Layer replication configuration as a list of [start, end] index pairs. Enables depth-wise parameter efficiency by sharing LoRA weights across layer ranges. Example: [[0, 4], [2, 5]] creates two overlapping groups.</li>
 <li><strong><code>target_r</code></strong> (default: <code>8</code>): Target Lora Matrix Dimension. The target average rank of incremental matrix.</li>
 <li><strong><code>init_r</code></strong> (default: <code>12</code>): Initial Lora Matrix Dimension. The initial rank for each incremental matrix.</li>
 <li><strong><code>tinit</code></strong> (default: <code>0</code>): The steps of initial fine-tuning warmup.</li>
@@ -8507,7 +8521,7 @@ is a method that adds three learned vectors <code>l_k``,</code>l_v<code>`, and</
 <li><strong><code>fan_in_fan_out</code></strong> (default: <code>false</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Set this to True if the layer to replace stores weight like (fan_in, fan_out). For example, gpt-2 uses Conv1D which stores weights like (fan_in, fan_out) and hence this should be set to True. </li>
 <li><strong><code>modules_to_save</code></strong> (default: <code>null</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: List of modules apart from (IA)^3 layers to be set as trainable and saved in the final checkpoint.</li>
 <li><strong><code>init_ia3_weights</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to initialize the vectors in the (IA)^3 layers, defaults to True.</li>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -8527,7 +8541,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">projection_prng_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -8550,7 +8564,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -8573,7 +8587,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -8596,7 +8610,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -8620,7 +8634,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -8648,7 +8662,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -8675,7 +8689,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">bias_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">none</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -8701,7 +8715,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">eps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6.0e-05</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -8727,7 +8741,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -8751,7 +8765,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -8773,7 +8787,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -8798,7 +8812,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -8921,19 +8935,19 @@ If a <code>b x h</code> input is provided to a generator decoder using an RNN wi
 during model building.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">decoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">generator</span>
-<span class="w">    </span><span class="nt">cell_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gru</span>
-<span class="w">    </span><span class="nt">num_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
-<span class="w">    </span><span class="nt">reduce_input</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sum</span>
-<span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
 <span class="w">    </span><span class="nt">fc_output_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+<span class="w">    </span><span class="nt">fc_norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">fc_dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">    </span><span class="nt">cell_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gru</span>
+<span class="w">    </span><span class="nt">num_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">    </span><span class="nt">fc_activation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">relu</span>
+<span class="w">    </span><span class="nt">reduce_input</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sum</span>
+<span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">fc_use_bias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">fc_weights_initializer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xavier_uniform</span>
 <span class="w">    </span><span class="nt">fc_bias_initializer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zeros</span>
-<span class="w">    </span><span class="nt">fc_norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">fc_norm_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">fc_activation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">relu</span>
-<span class="w">    </span><span class="nt">fc_dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">    </span><span class="nt">teacher_forcing_decay</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">none</span>
 <span class="w">    </span><span class="nt">teacher_forcing_decay_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.01</span>
 <span class="w">    </span><span class="nt">beam_width</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
@@ -8941,20 +8955,20 @@ during model building.</p>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
+<li><strong><code>num_fc_layers</code></strong> (default: <code>0</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Number of fully-connected layers if <code>fc_layers</code> not specified. Increasing layers adds capacity to the model, enabling it to learn more complex feature interactions.</li>
+<li><strong><code>fc_output_size</code></strong> (default: <code>256</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Output size of fully connected stack.</li>
+<li><strong><code>fc_norm</code></strong> (default: <code>null</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Default normalization applied at the beginnging of fully connected layers. Options: <code>batch</code>, <code>layer</code>, <code>ghost</code>, <code>null</code>.</li>
+<li><strong><code>fc_dropout</code></strong> (default: <code>0.0</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Default dropout rate applied to fully connected layers. Increasing dropout is a common form of regularization to combat overfitting. The dropout is expressed as the probability of an element to be zeroed out (0.0 means no dropout).</li>
 <li><strong><code>cell_type</code></strong> (default: <code>gru</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Type of recurrent cell to use. Options: <code>rnn</code>, <code>lstm</code>, <code>gru</code>.</li>
 <li><strong><code>num_layers</code></strong> (default: <code>1</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: The number of stacked recurrent layers.</li>
+<li><strong><code>fc_activation</code></strong> (default: <code>relu</code>): Default activation function applied to the output of the fully connected layers. Options: <code>elu</code>, <code>leakyRelu</code>, <code>logSigmoid</code>, <code>relu</code>, <code>sigmoid</code>, <code>tanh</code>, <code>softmax</code>, <code>gelu</code>, <code>silu</code>, <code>swish</code>, <code>mish</code>, <code>selu</code>, <code>prelu</code>, <code>relu6</code>, <code>hardswish</code>, <code>hardsigmoid</code>, <code>softplus</code>, <code>celu</code>, <code>swiglu</code>, <code>geglu</code>, <code>reglu</code>, <code>sparsemax</code>, <code>entmax15</code>, <code>null</code>.</li>
 <li><strong><code>reduce_input</code></strong> (default: <code>sum</code>): How to reduce an input that is not a vector, but a matrix or a higher order tensor, on the first dimension (second if you count the batch dimension) Options: <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>last</code>.</li>
-<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>num_fc_layers</code></strong> (default: <code>0</code>): </li>
-<li><strong><code>fc_output_size</code></strong> (default: <code>256</code>): </li>
-<li><strong><code>fc_use_bias</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>fc_weights_initializer</code></strong> (default: <code>xavier_uniform</code>): </li>
-<li><strong><code>fc_bias_initializer</code></strong> (default: <code>zeros</code>): </li>
-<li><strong><code>fc_norm</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>fc_norm_params</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>fc_activation</code></strong> (default: <code>relu</code>): </li>
+<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters of all the fully connected layers. The length of the list determines the number of stacked fully connected layers and the content of each dictionary determines the parameters for a specific layer. The available parameters for each layer are: <code>activation</code>, <code>dropout</code>, <code>norm</code>, <code>norm_params</code>, <code>output_size</code>, <code>use_bias</code>, <code>bias_initializer</code> and <code>weights_initializer</code>. If any of those values is missing from the dictionary, the default one provided as a standalone parameter will be used instead.</li>
+<li><strong><code>fc_use_bias</code></strong> (default: <code>true</code>): Whether the layer uses a bias vector in the fc_stack.</li>
+<li><strong><code>fc_weights_initializer</code></strong> (default: <code>xavier_uniform</code>): The weights initializer to use for the layers in the fc_stack</li>
+<li><strong><code>fc_bias_initializer</code></strong> (default: <code>zeros</code>): The bias initializer to use for the layers in the fc_stack</li>
 <li>
-<p><strong><code>fc_dropout</code></strong> (default: <code>0.0</code>): </p>
+<p><strong><code>fc_norm_params</code></strong> (default: <code>null</code>): Default parameters passed to the <code>norm</code> module.</p>
 </li>
 <li>
 <p><strong><code>teacher_forcing_decay</code></strong> (default: <code>none</code>): Decay schedule for teacher forcing probability during training. none always uses full teacher forcing; linear linearly decays the probability to zero; exponential applies exponential decay. Implements scheduled sampling (Bengio et al., NeurIPS 2015). Options: <code>none</code>, <code>linear</code>, <code>exponential</code>.</p>
@@ -8984,37 +8998,37 @@ sequence, text or time series input feature without reduced outputs or the outpu
 If a <code>b x h</code> input is provided instead, an error will be raised during model building.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">decoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tagger</span>
-<span class="w">    </span><span class="nt">attention_embedding_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
-<span class="w">    </span><span class="nt">use_attention</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">use_bias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">attention_num_heads</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
-<span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
 <span class="w">    </span><span class="nt">fc_output_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+<span class="w">    </span><span class="nt">fc_norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">fc_dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">    </span><span class="nt">fc_activation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">relu</span>
+<span class="w">    </span><span class="nt">attention_embedding_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+<span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">fc_use_bias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">fc_weights_initializer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xavier_uniform</span>
 <span class="w">    </span><span class="nt">fc_bias_initializer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zeros</span>
-<span class="w">    </span><span class="nt">fc_norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">fc_norm_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">fc_activation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">relu</span>
-<span class="w">    </span><span class="nt">fc_dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">    </span><span class="nt">use_attention</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">use_bias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">attention_num_heads</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
+<li><strong><code>num_fc_layers</code></strong> (default: <code>0</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Number of fully-connected layers if <code>fc_layers</code> not specified. Increasing layers adds capacity to the model, enabling it to learn more complex feature interactions.</li>
+<li><strong><code>fc_output_size</code></strong> (default: <code>256</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Output size of fully connected stack.</li>
+<li><strong><code>fc_norm</code></strong> (default: <code>null</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Default normalization applied at the beginnging of fully connected layers. Options: <code>batch</code>, <code>layer</code>, <code>ghost</code>, <code>null</code>.</li>
+<li><strong><code>fc_dropout</code></strong> (default: <code>0.0</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Default dropout rate applied to fully connected layers. Increasing dropout is a common form of regularization to combat overfitting. The dropout is expressed as the probability of an element to be zeroed out (0.0 means no dropout).</li>
+<li><strong><code>fc_activation</code></strong> (default: <code>relu</code>): Default activation function applied to the output of the fully connected layers. Options: <code>elu</code>, <code>leakyRelu</code>, <code>logSigmoid</code>, <code>relu</code>, <code>sigmoid</code>, <code>tanh</code>, <code>softmax</code>, <code>gelu</code>, <code>silu</code>, <code>swish</code>, <code>mish</code>, <code>selu</code>, <code>prelu</code>, <code>relu6</code>, <code>hardswish</code>, <code>hardsigmoid</code>, <code>softplus</code>, <code>celu</code>, <code>swiglu</code>, <code>geglu</code>, <code>reglu</code>, <code>sparsemax</code>, <code>entmax15</code>, <code>null</code>.</li>
 <li><strong><code>attention_embedding_size</code></strong> (default: <code>256</code>): The embedding size of the multi-head self attention layer.</li>
+<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters of all the fully connected layers. The length of the list determines the number of stacked fully connected layers and the content of each dictionary determines the parameters for a specific layer. The available parameters for each layer are: <code>activation</code>, <code>dropout</code>, <code>norm</code>, <code>norm_params</code>, <code>output_size</code>, <code>use_bias</code>, <code>bias_initializer</code> and <code>weights_initializer</code>. If any of those values is missing from the dictionary, the default one provided as a standalone parameter will be used instead.</li>
+<li><strong><code>fc_use_bias</code></strong> (default: <code>true</code>): Whether the layer uses a bias vector in the fc_stack.</li>
+<li><strong><code>fc_weights_initializer</code></strong> (default: <code>xavier_uniform</code>): The weights initializer to use for the layers in the fc_stack</li>
+<li><strong><code>fc_bias_initializer</code></strong> (default: <code>zeros</code>): The bias initializer to use for the layers in the fc_stack</li>
+<li><strong><code>fc_norm_params</code></strong> (default: <code>null</code>): Default parameters passed to the <code>norm</code> module.</li>
 <li><strong><code>use_attention</code></strong> (default: <code>false</code>): Whether to apply a multi-head self attention layer before prediction.</li>
 <li><strong><code>use_bias</code></strong> (default: <code>true</code>): Whether the layer uses a bias vector.</li>
 <li><strong><code>attention_num_heads</code></strong> (default: <code>8</code>): The number of attention heads in the multi-head self attention layer.</li>
-<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>num_fc_layers</code></strong> (default: <code>0</code>): </li>
-<li><strong><code>fc_output_size</code></strong> (default: <code>256</code>): </li>
-<li><strong><code>fc_use_bias</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>fc_weights_initializer</code></strong> (default: <code>xavier_uniform</code>): </li>
-<li><strong><code>fc_bias_initializer</code></strong> (default: <code>zeros</code>): </li>
-<li><strong><code>fc_norm</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>fc_norm_params</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>fc_activation</code></strong> (default: <code>relu</code>): </li>
-<li><strong><code>fc_dropout</code></strong> (default: <code>0.0</code>): </li>
 </ul>
 <h3 id="loss">Loss<a class="headerlink" href="#loss" title="Permanent link">&para;</a></h3>
 <h4 id="sequence-softmax-cross-entropy">Sequence Softmax Cross Entropy<a class="headerlink" href="#sequence-softmax-cross-entropy" title="Permanent link">&para;</a></h4>
@@ -9043,19 +9057,24 @@ If a <code>b x h</code> input is provided instead, an error will be raised durin
 <ul>
 <li><code>sequence_accuracy</code> The rate at which the model predicted the correct sequence.</li>
 <li><code>token_accuracy</code> The number of tokens correctly predicted divided by the total number of tokens in all sequences.</li>
-<li><code>last_accuracy</code> Accuracy considering only the last element of the sequence. Useful to ensure special end-of-sequence
-tokens are generated or tagged.</li>
-<li><code>edit_distance</code> Levenshtein distance: the minimum number of single-token edits (insertions, deletions or substitutions)
-required to change predicted sequence to ground truth.</li>
 <li><code>perplexity</code> Perplexity is the inverse of the predicted probability of the ground truth sequence, normalized by the
 number of tokens. The lower the perplexity, the higher the probability of predicting the true sequence. Values before
 Ludwig 0.18.2 were wrong and cannot be compared.</li>
-<li><code>next_token_perplexity</code> The same for LLMs, where each prediction is compared with the next token. Use this one for
-fine-tuned LLMs.</li>
+<li><code>next_token_perplexity</code> The same as <code>perplexity</code> for LLMs.</li>
 <li><code>loss</code> The value of the loss function.</li>
 </ul>
 <p>You can set any of the above as <code>validation_metric</code> in the <code>training</code> section of the configuration if <code>validation_field</code>
 names a sequence feature.</p>
+<p>For LLMs, <code>ludwig evaluate</code> generates a response for each prompt. <code>sequence_accuracy</code> and <code>token_accuracy</code>
+compare it with the expected response. <code>loss</code>, <code>perplexity</code> and
+<code>next_token_perplexity</code> measure how likely the model finds the expected response instead. During training, all metrics are
+computed from the most likely next token after each token of the expected response, so accuracies are usually higher than in
+<code>ludwig evaluate</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Before Ludwig 0.18.3, these metrics compared tokens at the wrong positions for LLMs: <code>perplexity</code> and the accuracies
+everywhere, <code>loss</code> and <code>next_token_perplexity</code> in <code>ludwig evaluate</code>. Do not compare them with values of later versions.</p>
+</div>
 
 
 

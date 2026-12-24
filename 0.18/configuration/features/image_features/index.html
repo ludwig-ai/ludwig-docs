@@ -6662,7 +6662,7 @@ be resized to the specified target size.</p>
 <li><strong><code>num_processes</code></strong> (default: <code>1</code>): Specifies the number of processes to run for preprocessing images.</li>
 <li><strong><code>num_classes</code></strong> (default: <code>null</code>): Number of channel classes in the images. If specified, this value will be validated against the inferred number of classes. Use 2 to convert grayscale images to binary images.</li>
 <li><strong><code>resize_method</code></strong> (default: <code>interpolate</code>): The method to use for resizing images. Options: <code>crop_or_pad</code>, <code>interpolate</code>.</li>
-<li><strong><code>infer_image_num_channels</code></strong> (default: <code>true</code>): If true, then the number of channels in the dataset is inferred from a sample of the first image in the dataset.</li>
+<li><strong><code>infer_image_num_channels</code></strong> (default: <code>true</code>): If true, the number of channels is inferred from a sample of the images, and images with another number of channels are converted. If false, all images must have as many channels as the first one, unless <code>num_channels</code> is set.</li>
 <li><strong><code>infer_image_dimensions</code></strong> (default: <code>true</code>): If true, then the height and width of images in the dataset will be inferred from a sample of the first image in the dataset. Each image that doesn't conform to these dimensions will be resized according to resize_method. If set to false, then the height and width of images in the dataset will be specified by the user.</li>
 <li><strong><code>infer_image_max_height</code></strong> (default: <code>256</code>): If infer_image_dimensions is set, this is used as the maximum height of the images in the dataset.</li>
 <li><strong><code>infer_image_max_width</code></strong> (default: <code>256</code>): If infer_image_dimensions is set, this is used as the maximum width of the images in the dataset.</li>
@@ -6844,7 +6844,6 @@ optional stack of fully connected layers.</p>
 <span class="w">    </span><span class="nt">fc_weights_initializer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xavier_uniform</span>
 <span class="w">    </span><span class="nt">num_fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_channels</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">conv_use_bias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -6878,10 +6877,11 @@ optional stack of fully connected layers.</p>
 <li><strong><code>fc_bias_initializer</code></strong> (default: <code>zeros</code>): Initializer for the bias vector. Options: <code>constant</code>, <code>dirac</code>, <code>eye</code>, <code>identity</code>, <code>kaiming_normal</code>, <code>kaiming_uniform</code>, <code>normal</code>, <code>ones</code>, <code>orthogonal</code>, <code>sparse</code>, <code>uniform</code>, <code>xavier_normal</code>, <code>xavier_uniform</code>, <code>zeros</code>.</li>
 <li><strong><code>fc_weights_initializer</code></strong> (default: <code>xavier_uniform</code>): Initializer for the weights matrix. Options: <code>constant</code>, <code>dirac</code>, <code>eye</code>, <code>identity</code>, <code>kaiming_normal</code>, <code>kaiming_uniform</code>, <code>normal</code>, <code>ones</code>, <code>orthogonal</code>, <code>sparse</code>, <code>uniform</code>, <code>xavier_normal</code>, <code>xavier_uniform</code>, <code>zeros</code>.</li>
 <li><strong><code>num_fc_layers</code></strong> (default: <code>1</code>): The number of stacked fully connected layers.</li>
-<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): A list of dictionaries containing the parameters of all the fully connected layers. The length of the list determines the number of stacked fully connected layers and the content of each dictionary determines the parameters for a specific layer. The available parameters for each layer are: activation, dropout, norm, norm_params, output_size, use_bias, bias_initializer and weights_initializer. If any of those values is missing from the dictionary, the default one specified as a parameter of the encoder will be used instead. </li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
 <li>
-<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+<p><strong><code>fc_layers</code></strong> (default: <code>null</code>): A list of dictionaries containing the parameters of all the fully connected layers. The length of the list determines the number of stacked fully connected layers and the content of each dictionary determines the parameters for a specific layer. The available parameters for each layer are: activation, dropout, norm, norm_params, output_size, use_bias, bias_initializer and weights_initializer. If any of those values is missing from the dictionary, the default one specified as a parameter of the encoder will be used instead. </p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
 <li>
 <p><strong><code>num_channels</code></strong> (default: <code>null</code>): Number of channels to use in the encoder. </p>
@@ -6898,7 +6898,6 @@ representations (tokens) and combining the representations with fully-connected 
 <span class="w">    </span><span class="nt">dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">    </span><span class="nt">num_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
 <span class="w">    </span><span class="nt">patch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_channels</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">embed_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span>
@@ -6910,10 +6909,11 @@ representations (tokens) and combining the representations with fully-connected 
 <ul>
 <li><strong><code>dropout</code></strong> (default: <code>0.0</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Dropout rate.</li>
 <li><strong><code>num_layers</code></strong> (default: <code>8</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: The depth of the network (the number of Mixer blocks).</li>
-<li><strong><code>patch_size</code></strong> (default: <code>16</code>): The image patch size. Each patch is patch_size² pixels. Must evenly divide the image width and height.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
 <li>
-<p><strong><code>adapter</code></strong> (default: <code>null</code>): </p>
+<p><strong><code>patch_size</code></strong> (default: <code>16</code>): The image patch size. Each patch is patch_size² pixels. Must evenly divide the image width and height.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
 <li>
 <p><strong><code>num_channels</code></strong> (default: <code>null</code>): Number of channels to use in the encoder. </p>
@@ -6953,401 +6953,477 @@ are:</p>
 <h5 id="alexnet">AlexNet<a class="headerlink" href="#alexnet" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">alexnet</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">base</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>base</code>): Pretrained model variant to use. Options: <code>base</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>base</code>): Pretrained model variant to use. Options: <code>base</code>.</p>
+</li>
 </ul>
 <h5 id="convnext">ConvNeXt<a class="headerlink" href="#convnext" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">convnext</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">base</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>base</code>): Pretrained model variant to use. Options: <code>tiny</code>, <code>small</code>, <code>base</code>, <code>large</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>base</code>): Pretrained model variant to use. Options: <code>tiny</code>, <code>small</code>, <code>base</code>, <code>large</code>.</p>
+</li>
 </ul>
 <h5 id="densenet">DenseNet<a class="headerlink" href="#densenet" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">densenet</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">121</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>121</code>): Pretrained model variant to use. Options: <code>121</code>, <code>161</code>, <code>169</code>, <code>201</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>121</code>): Pretrained model variant to use. Options: <code>121</code>, <code>161</code>, <code>169</code>, <code>201</code>.</p>
+</li>
 </ul>
 <h5 id="efficientnet">EfficientNet<a class="headerlink" href="#efficientnet" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">efficientnet</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">b0</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>b0</code>): Pretrained model variant to use. Options: <code>b0</code>, <code>b1</code>, <code>b2</code>, <code>b3</code>, <code>b4</code>, <code>b5</code>, <code>b6</code>, <code>b7</code>, <code>v2_s</code>, <code>v2_m</code>, <code>v2_l</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>b0</code>): Pretrained model variant to use. Options: <code>b0</code>, <code>b1</code>, <code>b2</code>, <code>b3</code>, <code>b4</code>, <code>b5</code>, <code>b6</code>, <code>b7</code>, <code>v2_s</code>, <code>v2_m</code>, <code>v2_l</code>.</p>
+</li>
 </ul>
 <h5 id="googlenet">GoogLeNet<a class="headerlink" href="#googlenet" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">googlenet</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">base</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>base</code>): Pretrained model variant to use. Options: <code>base</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>base</code>): Pretrained model variant to use. Options: <code>base</code>.</p>
+</li>
 </ul>
 <h5 id="inception-v3">Inception V3<a class="headerlink" href="#inception-v3" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">inceptionv3</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">base</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>base</code>): Pretrained model variant to use. Options: <code>base</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>base</code>): Pretrained model variant to use. Options: <code>base</code>.</p>
+</li>
 </ul>
 <h5 id="maxvit">MaxVit<a class="headerlink" href="#maxvit" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">maxvit</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">t</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>t</code>): Pretrained model variant to use. Options: <code>t</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>t</code>): Pretrained model variant to use. Options: <code>t</code>.</p>
+</li>
 </ul>
 <h5 id="mnasnet">MNASNet<a class="headerlink" href="#mnasnet" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mnasnet</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="s">'0_5'</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>0_5</code>): Pretrained model variant to use. Options: <code>0_5</code>, <code>0_75</code>, <code>1_0</code>, <code>1_3</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>0_5</code>): Pretrained model variant to use. Options: <code>0_5</code>, <code>0_75</code>, <code>1_0</code>, <code>1_3</code>.</p>
+</li>
 </ul>
 <h5 id="mobilenet-v2">MobileNet V2<a class="headerlink" href="#mobilenet-v2" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mobilenetv2</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">base</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>base</code>): Pretrained model variant to use. Options: <code>base</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>base</code>): Pretrained model variant to use. Options: <code>base</code>.</p>
+</li>
 </ul>
 <h5 id="mobilenet-v3">MobileNet V3<a class="headerlink" href="#mobilenet-v3" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mobilenetv3</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">small</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>small</code>): Pretrained model variant to use. Options: <code>small</code>, <code>large</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>small</code>): Pretrained model variant to use. Options: <code>small</code>, <code>large</code>.</p>
+</li>
 </ul>
 <h5 id="regnet">RegNet<a class="headerlink" href="#regnet" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">regnet</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">x_1_6gf</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>x_1_6gf</code>): Pretrained model variant to use. Options: <code>x_1_6gf</code>, <code>x_16gf</code>, <code>x_32gf</code>, <code>x_3_2gf</code>, <code>x_400mf</code>, <code>x_800mf</code>, <code>x_8gf</code>, <code>y_128gf</code>, <code>y_16gf</code>, <code>y_1_6gf</code>, <code>y_32gf</code>, <code>y_3_2gf</code>, <code>y_400mf</code>, <code>y_800mf</code>, <code>y_8gf</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>x_1_6gf</code>): Pretrained model variant to use. Options: <code>x_1_6gf</code>, <code>x_16gf</code>, <code>x_32gf</code>, <code>x_3_2gf</code>, <code>x_400mf</code>, <code>x_800mf</code>, <code>x_8gf</code>, <code>y_128gf</code>, <code>y_16gf</code>, <code>y_1_6gf</code>, <code>y_32gf</code>, <code>y_3_2gf</code>, <code>y_400mf</code>, <code>y_800mf</code>, <code>y_8gf</code>.</p>
+</li>
 </ul>
 <h5 id="resnet">ResNet<a class="headerlink" href="#resnet" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">resnet</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>50</code>): Pretrained model variant to use. Options: <code>18</code>, <code>34</code>, <code>50</code>, <code>101</code>, <code>152</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>50</code>): Pretrained model variant to use. Options: <code>18</code>, <code>34</code>, <code>50</code>, <code>101</code>, <code>152</code>.</p>
+</li>
 </ul>
 <h5 id="resnext">ResNeXt<a class="headerlink" href="#resnext" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">resnext</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50_32x4d</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>50_32x4d</code>): Pretrained model variant to use. Options: <code>50_32x4d</code>, <code>101_32x8d</code>, <code>101_64x4d</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>50_32x4d</code>): Pretrained model variant to use. Options: <code>50_32x4d</code>, <code>101_32x8d</code>, <code>101_64x4d</code>.</p>
+</li>
 </ul>
 <h5 id="shufflenet-v2">ShuffleNet V2<a class="headerlink" href="#shufflenet-v2" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shufflenet_v2</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">x0_5</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>x0_5</code>): Pretrained model variant to use. Options: <code>x0_5</code>, <code>x1_0</code>, <code>x1_5</code>, <code>x2_0</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>x0_5</code>): Pretrained model variant to use. Options: <code>x0_5</code>, <code>x1_0</code>, <code>x1_5</code>, <code>x2_0</code>.</p>
+</li>
 </ul>
 <h5 id="squeezenet">SqueezeNet<a class="headerlink" href="#squeezenet" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">squeezenet</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="s">'1_0'</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>1_0</code>): Pretrained model variant to use. Options: <code>1_0</code>, <code>1_1</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>1_0</code>): Pretrained model variant to use. Options: <code>1_0</code>, <code>1_1</code>.</p>
+</li>
 </ul>
 <h5 id="swintransformer">SwinTransformer<a class="headerlink" href="#swintransformer" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">swin_transformer</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">t</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>t</code>): Pretrained model variant to use. Options: <code>t</code>, <code>s</code>, <code>b</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>t</code>): Pretrained model variant to use. Options: <code>t</code>, <code>s</code>, <code>b</code>.</p>
+</li>
 </ul>
 <h5 id="vgg">VGG<a class="headerlink" href="#vgg" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vgg</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">11</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>11</code>): Pretrained model variant to use.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>11</code>): Pretrained model variant to use.</p>
+</li>
 </ul>
 <h5 id="visiontransformer">VisionTransformer<a class="headerlink" href="#visiontransformer" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vit</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">b_16</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>b_16</code>): Pretrained model variant to use. Options: <code>b_16</code>, <code>b_32</code>, <code>l_16</code>, <code>l_32</code>, <code>h_14</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>b_16</code>): Pretrained model variant to use. Options: <code>b_16</code>, <code>b_32</code>, <code>l_16</code>, <code>l_32</code>, <code>h_14</code>.</p>
+</li>
 </ul>
 <h5 id="wide-resnet">Wide ResNet<a class="headerlink" href="#wide-resnet" title="Permanent link">&para;</a></h5>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wide_resnet</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="s">'50_2'</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>50_2</code>): Pretrained model variant to use. Options: <code>50_2</code>, <code>101_2</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>50_2</code>): Pretrained model variant to use. Options: <code>50_2</code>, <code>101_2</code>.</p>
+</li>
 </ul>
 <p><strong>Note</strong>:</p>
 <ul>
@@ -7368,14 +7444,16 @@ The encoder implements the contracting downsampling path of the U-Net stack.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unet</span>
 <span class="w">    </span><span class="nt">conv_norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">batch</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>conv_norm</code></strong> (default: <code>batch</code>): This is the default norm that will be used for each double conv layer.It can be null or batch. Options: <code>batch</code>, <code>null</code>.</li>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
+<li>
+<p><strong><code>conv_norm</code></strong> (default: <code>batch</code>): This is the default norm that will be used for each double conv layer.It can be null or batch. Options: <code>batch</code>, <code>null</code>.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
 </ul>
 <h4 id="clip-encoder">CLIP Encoder<a class="headerlink" href="#clip-encoder" title="Permanent link">&para;</a></h4>
 <p>The CLIP image encoder (Radford et al., "Learning Transferable Visual Models From Natural Language
@@ -7387,7 +7465,6 @@ classification without task-specific fine-tuning.</p>
 <p>Default pretrained model: <code>openai/clip-vit-base-patch32</code></p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">clip</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -7396,12 +7473,15 @@ classification without task-specific fine-tuning.</p>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>openai/clip-vit-base-patch32</code>): HuggingFace model path or name for the CLIP vision model.</li>
+<li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Whether to use pretrained weights from HuggingFace.</li>
+<li><strong><code>trainable</code></strong> (default: <code>true</code>): Whether encoder parameters are trainable.</li>
+<li>
+<p><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): Are the pretrained encoder weights saved in this model's checkpoint? Automatically set to True for trained models to prevent loading pretrained encoder weights from the model hub.</p>
+</li>
+<li>
+<p><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>openai/clip-vit-base-patch32</code>): HuggingFace model path or name for the CLIP vision model.</p>
+</li>
 </ul>
 <h4 id="dinov2-encoder">DINOv2 Encoder<a class="headerlink" href="#dinov2-encoder" title="Permanent link">&para;</a></h4>
 <p>The DINOv2 encoder (Oquab et al., "DINOv2: Learning Robust Visual Features without Supervision",
@@ -7413,7 +7493,6 @@ tasks (segmentation, depth estimation) or when you want to avoid fine-tuning the
 <p>Default pretrained model: <code>facebook/dinov2-base</code></p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dinov2</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -7422,12 +7501,15 @@ tasks (segmentation, depth estimation) or when you want to avoid fine-tuning the
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>facebook/dinov2-base</code>): HuggingFace model path or name for the DINOv2 model.</li>
+<li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Whether to use pretrained weights from HuggingFace.</li>
+<li><strong><code>trainable</code></strong> (default: <code>true</code>): Whether encoder parameters are trainable.</li>
+<li>
+<p><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): Are the pretrained encoder weights saved in this model's checkpoint? Automatically set to True for trained models to prevent loading pretrained encoder weights from the model hub.</p>
+</li>
+<li>
+<p><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>facebook/dinov2-base</code>): HuggingFace model path or name for the DINOv2 model.</p>
+</li>
 </ul>
 <h4 id="siglip-encoder">SigLIP Encoder<a class="headerlink" href="#siglip-encoder" title="Permanent link">&para;</a></h4>
 <p>The SigLIP encoder (Zhai et al., "Sigmoid Loss for Language Image Pre-Training", ICCV 2023) uses
@@ -7437,7 +7519,6 @@ capabilities.</p>
 <p>Default pretrained model: <code>google/siglip-base-patch16-224</code></p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">siglip</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
@@ -7446,12 +7527,15 @@ capabilities.</p>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>google/siglip-base-patch16-224</code>): HuggingFace model path or name for the SigLIP vision model.</li>
+<li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Whether to use pretrained weights from HuggingFace.</li>
+<li><strong><code>trainable</code></strong> (default: <code>true</code>): Whether encoder parameters are trainable.</li>
+<li>
+<p><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): Are the pretrained encoder weights saved in this model's checkpoint? Automatically set to True for trained models to prevent loading pretrained encoder weights from the model hub.</p>
+</li>
+<li>
+<p><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>google/siglip-base-patch16-224</code>): HuggingFace model path or name for the SigLIP vision model.</p>
+</li>
 </ul>
 <h4 id="convnext-v2-encoder">ConvNeXt V2 Encoder<a class="headerlink" href="#convnext-v2-encoder" title="Permanent link">&para;</a></h4>
 <p>The ConvNeXt V2 encoder (Woo et al., "ConvNeXt V2: Co-designing and Scaling ConvNets with Masked
@@ -7461,20 +7545,20 @@ exceeds vision transformers on ImageNet.</p>
 <p>Available via TIMM with model variants from atto (3.7M params) to huge (660M params).</p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">convnextv2</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">model_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">convnextv2_base</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
+<li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li>
+<p><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Download model weights from pretrained model.</p>
+</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>): Whether the encoder parameters are trainable.</p>
+</li>
 <li><strong><code>model_name</code></strong> (default: <code>convnextv2_base</code>): ConvNeXt V2 model variant. Improved ConvNeXt with Global Response Normalization (GRN) and FCMAE pre-training. Variants with '.fcmae_ft_in1k' are fine-tuned on ImageNet-1K. Variants with '.fcmae_ft_in22k_in1k' are pre-trained on ImageNet-22K and fine-tuned on ImageNet-1K. Variants with '_384' use 384x384 input resolution. Options: <code>convnextv2_atto</code>, <code>convnextv2_femto</code>, <code>convnextv2_pico</code>, <code>convnextv2_nano</code>, <code>convnextv2_tiny</code>, <code>convnextv2_base</code>, <code>convnextv2_large</code>, <code>convnextv2_huge</code>, <code>convnextv2_atto.fcmae_ft_in1k</code>, <code>convnextv2_femto.fcmae_ft_in1k</code>, <code>convnextv2_pico.fcmae_ft_in1k</code>, <code>convnextv2_nano.fcmae_ft_in1k</code>, <code>convnextv2_tiny.fcmae_ft_in1k</code>, <code>convnextv2_base.fcmae_ft_in1k</code>, <code>convnextv2_large.fcmae_ft_in1k</code>, <code>convnextv2_huge.fcmae_ft_in1k</code>, <code>convnextv2_base.fcmae_ft_in22k_in1k</code>, <code>convnextv2_large.fcmae_ft_in22k_in1k</code>, <code>convnextv2_huge.fcmae_ft_in22k_in1k</code>, <code>convnextv2_base.fcmae_ft_in22k_in1k_384</code>, <code>convnextv2_large.fcmae_ft_in22k_in1k_384</code>, <code>convnextv2_huge.fcmae_ft_in22k_in1k_384</code>.</li>
 </ul>
 <h4 id="generic-timm-encoder">Generic TIMM Encoder<a class="headerlink" href="#generic-timm-encoder" title="Permanent link">&para;</a></h4>
@@ -7493,20 +7577,20 @@ variants, EfficientFormer V2, DaViT, FastViT, and many more.</p>
 <p>Browse available model names at <a href="https://timm.fast.ai/">timm.fast.ai</a>.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">timm</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">model_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">caformer_s18</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
+<li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li>
+<p><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Download model weights from pretrained model.</p>
+</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>): Whether the encoder parameters are trainable.</p>
+</li>
 <li><strong><code>model_name</code></strong> (default: <code>caformer_s18</code>): Name of the timm model to use. Any model from the timm library is supported. See https://huggingface.co/docs/timm for available models.</li>
 </ul>
 <h4 id="caformer-encoder">CAFormer Encoder<a class="headerlink" href="#caformer-encoder" title="Permanent link">&para;</a></h4>
@@ -7551,20 +7635,20 @@ state-of-the-art accuracy/efficiency trade-offs on ImageNet.</p>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">caformer</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">model_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">caformer_s18</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
+<li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li>
+<p><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Download model weights from pretrained model.</p>
+</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>): Whether the encoder parameters are trainable.</p>
+</li>
 <li><strong><code>model_name</code></strong> (default: <code>caformer_s18</code>): CAFormer model variant. Hybrid Conv+Attention MetaFormer achieving SOTA accuracy. Variants with '.sail_in22k_ft_in1k' are pretrained on ImageNet-21K and finetuned on ImageNet-1K. Variants with '_384' use 384x384 input resolution. Options: <code>caformer_s18</code>, <code>caformer_s36</code>, <code>caformer_m36</code>, <code>caformer_b36</code>, <code>caformer_s18.sail_in22k_ft_in1k</code>, <code>caformer_s18.sail_in22k_ft_in1k_384</code>, <code>caformer_s36.sail_in22k_ft_in1k</code>, <code>caformer_s36.sail_in22k_ft_in1k_384</code>, <code>caformer_m36.sail_in22k_ft_in1k</code>, <code>caformer_m36.sail_in22k_ft_in1k_384</code>, <code>caformer_b36.sail_in22k_ft_in1k</code>, <code>caformer_b36.sail_in22k_ft_in1k_384</code>.</li>
 </ul>
 <h4 id="convformer-encoder">ConvFormer Encoder<a class="headerlink" href="#convformer-encoder" title="Permanent link">&para;</a></h4>
@@ -7609,20 +7693,20 @@ any resolution input).</p>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">convformer</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">model_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">convformer_s18</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
+<li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li>
+<p><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Download model weights from pretrained model.</p>
+</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>): Whether the encoder parameters are trainable.</p>
+</li>
 <li><strong><code>model_name</code></strong> (default: <code>convformer_s18</code>): ConvFormer model variant. Pure CNN MetaFormer that outperforms ConvNeXt. Variants with '.sail_in22k_ft_in1k' are pretrained on ImageNet-21K and finetuned on ImageNet-1K. Options: <code>convformer_s18</code>, <code>convformer_s36</code>, <code>convformer_m36</code>, <code>convformer_b36</code>, <code>convformer_s18.sail_in22k_ft_in1k</code>, <code>convformer_s18.sail_in22k_ft_in1k_384</code>, <code>convformer_s36.sail_in22k_ft_in1k</code>, <code>convformer_s36.sail_in22k_ft_in1k_384</code>, <code>convformer_m36.sail_in22k_ft_in1k</code>, <code>convformer_m36.sail_in22k_ft_in1k_384</code>, <code>convformer_b36.sail_in22k_ft_in1k</code>, <code>convformer_b36.sail_in22k_ft_in1k_384</code>.</li>
 </ul>
 <h4 id="poolformer-encoder">PoolFormer Encoder<a class="headerlink" href="#poolformer-encoder" title="Permanent link">&para;</a></h4>
@@ -7672,20 +7756,20 @@ PoolFormerV2 adds grouped-normalization and extra depth to further close the gap
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">poolformer</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">model_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">poolformerv2_s12</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
+<li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li>
+<p><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Download model weights from pretrained model.</p>
+</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>): Whether the encoder parameters are trainable.</p>
+</li>
 <li><strong><code>model_name</code></strong> (default: <code>poolformerv2_s12</code>): PoolFormer model variant. MetaFormer using simple average pooling as token mixer. V2 variants use StarReLU activation and improved training recipe. Options: <code>poolformerv2_s12</code>, <code>poolformerv2_s24</code>, <code>poolformerv2_s36</code>, <code>poolformerv2_m36</code>, <code>poolformerv2_m48</code>, <code>poolformer_s12</code>, <code>poolformer_s24</code>, <code>poolformer_s36</code>, <code>poolformer_m36</code>, <code>poolformer_m48</code>.</li>
 </ul>
 <h4 id="deprecated-encoders-planned-to-remove-in-v08">Deprecated Encoders (planned to remove in v0.8)<a class="headerlink" href="#deprecated-encoders-planned-to-remove-in-v08" title="Permanent link">&para;</a></h4>
@@ -7696,23 +7780,27 @@ TorchVision <a href="#resnet">ResNet</a> encoder instead.</p>
 <p>The ResNet encoder takes the following optional parameters:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">resnet</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>50</code>): Pretrained model variant to use. Options: <code>18</code>, <code>34</code>, <code>50</code>, <code>101</code>, <code>152</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>50</code>): Pretrained model variant to use. Options: <code>18</code>, <code>34</code>, <code>50</code>, <code>101</code>, <code>152</code>.</p>
+</li>
 </ul>
 <h5 id="legacy-vision-transformer-encoder">Legacy Vision Transformer Encoder<a class="headerlink" href="#legacy-vision-transformer-encoder" title="Permanent link">&para;</a></h5>
 <p>DEPRECATED: This encoder is deprecated and will be removed in a future release. Please use the equivalent
@@ -7724,23 +7812,27 @@ patch, then applies a deep transformer architecture to the sequence of encoded p
 <p>The Vision Transformer Encoder takes the following optional parameters:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vit</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">b_16</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>model_variant</code></strong> (default: <code>b_16</code>): Pretrained model variant to use. Options: <code>b_16</code>, <code>b_32</code>, <code>l_16</code>, <code>l_32</code>, <code>h_14</code>.</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
+</li>
+<li>
+<p><strong><code>model_variant</code></strong> (default: <code>b_16</code>): Pretrained model variant to use. Options: <code>b_16</code>, <code>b_32</code>, <code>l_16</code>, <code>l_32</code>, <code>h_14</code>.</p>
+</li>
 </ul>
 <h3 id="image-augmentation">Image Augmentation<a class="headerlink" href="#image-augmentation" title="Permanent link">&para;</a></h3>
 <p>Image augmentation is a technique used to increase the diversity of a training dataset by applying random
@@ -7906,33 +7998,33 @@ and combiner sections must be set to 0 as U-Net does not have any fully connecte
 <p>U-Net Decoder takes the following optional parameters:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">decoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unet</span>
+<span class="w">    </span><span class="nt">num_fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">    </span><span class="nt">fc_output_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+<span class="w">    </span><span class="nt">fc_norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">fc_dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">    </span><span class="nt">fc_activation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">relu</span>
 <span class="w">    </span><span class="nt">conv_norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">batch</span>
 <span class="w">    </span><span class="nt">num_stages</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
 <span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">num_fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
-<span class="w">    </span><span class="nt">fc_output_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
 <span class="w">    </span><span class="nt">fc_use_bias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">fc_weights_initializer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xavier_uniform</span>
 <span class="w">    </span><span class="nt">fc_bias_initializer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zeros</span>
-<span class="w">    </span><span class="nt">fc_norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">fc_norm_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">fc_activation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">relu</span>
-<span class="w">    </span><span class="nt">fc_dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
+<li><strong><code>num_fc_layers</code></strong> (default: <code>0</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Number of fully-connected layers if <code>fc_layers</code> not specified. Increasing layers adds capacity to the model, enabling it to learn more complex feature interactions.</li>
+<li><strong><code>fc_output_size</code></strong> (default: <code>256</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Output size of fully connected stack.</li>
+<li><strong><code>fc_norm</code></strong> (default: <code>null</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Default normalization applied at the beginnging of fully connected layers. Options: <code>batch</code>, <code>layer</code>, <code>ghost</code>, <code>null</code>.</li>
+<li><strong><code>fc_dropout</code></strong> (default: <code>0.0</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Default dropout rate applied to fully connected layers. Increasing dropout is a common form of regularization to combat overfitting. The dropout is expressed as the probability of an element to be zeroed out (0.0 means no dropout).</li>
+<li><strong><code>fc_activation</code></strong> (default: <code>relu</code>): Default activation function applied to the output of the fully connected layers. Options: <code>elu</code>, <code>leakyRelu</code>, <code>logSigmoid</code>, <code>relu</code>, <code>sigmoid</code>, <code>tanh</code>, <code>softmax</code>, <code>gelu</code>, <code>silu</code>, <code>swish</code>, <code>mish</code>, <code>selu</code>, <code>prelu</code>, <code>relu6</code>, <code>hardswish</code>, <code>hardsigmoid</code>, <code>softplus</code>, <code>celu</code>, <code>swiglu</code>, <code>geglu</code>, <code>reglu</code>, <code>sparsemax</code>, <code>entmax15</code>, <code>null</code>.</li>
 <li><strong><code>conv_norm</code></strong> (default: <code>batch</code>): This is the default norm that will be used for each double conv layer.It can be null or batch. Options: <code>batch</code>, <code>null</code>.</li>
 <li><strong><code>num_stages</code></strong> (default: <code>4</code>): Number of encoder/decoder stage pairs in the UNet. The input image dimensions must be divisible by 2^num_stages. Increasing this value lets the model capture features at more spatial scales.</li>
-<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>num_fc_layers</code></strong> (default: <code>0</code>): </li>
-<li><strong><code>fc_output_size</code></strong> (default: <code>256</code>): </li>
-<li><strong><code>fc_use_bias</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>fc_weights_initializer</code></strong> (default: <code>xavier_uniform</code>): </li>
-<li><strong><code>fc_bias_initializer</code></strong> (default: <code>zeros</code>): </li>
-<li><strong><code>fc_norm</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>fc_norm_params</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>fc_activation</code></strong> (default: <code>relu</code>): </li>
-<li><strong><code>fc_dropout</code></strong> (default: <code>0.0</code>): </li>
+<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters of all the fully connected layers. The length of the list determines the number of stacked fully connected layers and the content of each dictionary determines the parameters for a specific layer. The available parameters for each layer are: <code>activation</code>, <code>dropout</code>, <code>norm</code>, <code>norm_params</code>, <code>output_size</code>, <code>use_bias</code>, <code>bias_initializer</code> and <code>weights_initializer</code>. If any of those values is missing from the dictionary, the default one provided as a standalone parameter will be used instead.</li>
+<li><strong><code>fc_use_bias</code></strong> (default: <code>true</code>): Whether the layer uses a bias vector in the fc_stack.</li>
+<li><strong><code>fc_weights_initializer</code></strong> (default: <code>xavier_uniform</code>): The weights initializer to use for the layers in the fc_stack</li>
+<li><strong><code>fc_bias_initializer</code></strong> (default: <code>zeros</code>): The bias initializer to use for the layers in the fc_stack</li>
+<li><strong><code>fc_norm_params</code></strong> (default: <code>null</code>): Default parameters passed to the <code>norm</code> module.</li>
 </ul>
 <p>The decoder depth is configurable via <code>num_stages</code> (default <code>4</code>). Each stage doubles the
 spatial resolution during upsampling, so the combiner output height and width must be
@@ -7955,33 +8047,33 @@ benchmarks when paired with a pretrained hierarchical encoder such as Swin or Co
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="nt">decoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">segformer</span>
-<span class="w">    </span><span class="nt">hidden_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
-<span class="w">    </span><span class="nt">dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
-<span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
 <span class="w">    </span><span class="nt">fc_output_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+<span class="w">    </span><span class="nt">fc_norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">fc_dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">    </span><span class="nt">fc_activation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">relu</span>
+<span class="w">    </span><span class="nt">hidden_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+<span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">fc_use_bias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">fc_weights_initializer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xavier_uniform</span>
 <span class="w">    </span><span class="nt">fc_bias_initializer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zeros</span>
-<span class="w">    </span><span class="nt">fc_norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">fc_norm_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">fc_activation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">relu</span>
-<span class="w">    </span><span class="nt">fc_dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">    </span><span class="nt">dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
+<li><strong><code>num_fc_layers</code></strong> (default: <code>0</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Number of fully-connected layers if <code>fc_layers</code> not specified. Increasing layers adds capacity to the model, enabling it to learn more complex feature interactions.</li>
+<li><strong><code>fc_output_size</code></strong> (default: <code>256</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Output size of fully connected stack.</li>
+<li><strong><code>fc_norm</code></strong> (default: <code>null</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Default normalization applied at the beginnging of fully connected layers. Options: <code>batch</code>, <code>layer</code>, <code>ghost</code>, <code>null</code>.</li>
+<li><strong><code>fc_dropout</code></strong> (default: <code>0.0</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Default dropout rate applied to fully connected layers. Increasing dropout is a common form of regularization to combat overfitting. The dropout is expressed as the probability of an element to be zeroed out (0.0 means no dropout).</li>
+<li><strong><code>fc_activation</code></strong> (default: <code>relu</code>): Default activation function applied to the output of the fully connected layers. Options: <code>elu</code>, <code>leakyRelu</code>, <code>logSigmoid</code>, <code>relu</code>, <code>sigmoid</code>, <code>tanh</code>, <code>softmax</code>, <code>gelu</code>, <code>silu</code>, <code>swish</code>, <code>mish</code>, <code>selu</code>, <code>prelu</code>, <code>relu6</code>, <code>hardswish</code>, <code>hardsigmoid</code>, <code>softplus</code>, <code>celu</code>, <code>swiglu</code>, <code>geglu</code>, <code>reglu</code>, <code>sparsemax</code>, <code>entmax15</code>, <code>null</code>.</li>
 <li><strong><code>hidden_size</code></strong> (default: <code>256</code>): Width of the hidden MLP projection applied to the feature map before upsampling. Larger values increase capacity but also compute cost.</li>
+<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters of all the fully connected layers. The length of the list determines the number of stacked fully connected layers and the content of each dictionary determines the parameters for a specific layer. The available parameters for each layer are: <code>activation</code>, <code>dropout</code>, <code>norm</code>, <code>norm_params</code>, <code>output_size</code>, <code>use_bias</code>, <code>bias_initializer</code> and <code>weights_initializer</code>. If any of those values is missing from the dictionary, the default one provided as a standalone parameter will be used instead.</li>
+<li><strong><code>fc_use_bias</code></strong> (default: <code>true</code>): Whether the layer uses a bias vector in the fc_stack.</li>
+<li><strong><code>fc_weights_initializer</code></strong> (default: <code>xavier_uniform</code>): The weights initializer to use for the layers in the fc_stack</li>
+<li><strong><code>fc_bias_initializer</code></strong> (default: <code>zeros</code>): The bias initializer to use for the layers in the fc_stack</li>
+<li><strong><code>fc_norm_params</code></strong> (default: <code>null</code>): Default parameters passed to the <code>norm</code> module.</li>
 <li><strong><code>dropout</code></strong> (default: <code>0.1</code>): Dropout probability applied after the hidden MLP projection.</li>
-<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>num_fc_layers</code></strong> (default: <code>0</code>): </li>
-<li><strong><code>fc_output_size</code></strong> (default: <code>256</code>): </li>
-<li><strong><code>fc_use_bias</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>fc_weights_initializer</code></strong> (default: <code>xavier_uniform</code>): </li>
-<li><strong><code>fc_bias_initializer</code></strong> (default: <code>zeros</code>): </li>
-<li><strong><code>fc_norm</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>fc_norm_params</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>fc_activation</code></strong> (default: <code>relu</code>): </li>
-<li><strong><code>fc_dropout</code></strong> (default: <code>0.0</code>): </li>
 </ul>
 <h4 id="fpn-decoder">FPN Decoder<a class="headerlink" href="#fpn-decoder" title="Permanent link">&para;</a></h4>
 <p><code>fpn</code> implements the Feature Pyramid Network decoder from
@@ -7999,33 +8091,33 @@ useful for dense prediction tasks and for segmenting objects at very different s
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="nt">decoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fpn</span>
+<span class="w">    </span><span class="nt">num_fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">    </span><span class="nt">fc_output_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+<span class="w">    </span><span class="nt">fc_norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">fc_dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">    </span><span class="nt">fc_activation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">relu</span>
 <span class="w">    </span><span class="nt">num_channels</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
 <span class="w">    </span><span class="nt">num_levels</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
 <span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">num_fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
-<span class="w">    </span><span class="nt">fc_output_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
 <span class="w">    </span><span class="nt">fc_use_bias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">fc_weights_initializer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xavier_uniform</span>
 <span class="w">    </span><span class="nt">fc_bias_initializer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zeros</span>
-<span class="w">    </span><span class="nt">fc_norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">fc_norm_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">fc_activation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">relu</span>
-<span class="w">    </span><span class="nt">fc_dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
+<li><strong><code>num_fc_layers</code></strong> (default: <code>0</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Number of fully-connected layers if <code>fc_layers</code> not specified. Increasing layers adds capacity to the model, enabling it to learn more complex feature interactions.</li>
+<li><strong><code>fc_output_size</code></strong> (default: <code>256</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Output size of fully connected stack.</li>
+<li><strong><code>fc_norm</code></strong> (default: <code>null</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Default normalization applied at the beginnging of fully connected layers. Options: <code>batch</code>, <code>layer</code>, <code>ghost</code>, <code>null</code>.</li>
+<li><strong><code>fc_dropout</code></strong> (default: <code>0.0</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Default dropout rate applied to fully connected layers. Increasing dropout is a common form of regularization to combat overfitting. The dropout is expressed as the probability of an element to be zeroed out (0.0 means no dropout).</li>
+<li><strong><code>fc_activation</code></strong> (default: <code>relu</code>): Default activation function applied to the output of the fully connected layers. Options: <code>elu</code>, <code>leakyRelu</code>, <code>logSigmoid</code>, <code>relu</code>, <code>sigmoid</code>, <code>tanh</code>, <code>softmax</code>, <code>gelu</code>, <code>silu</code>, <code>swish</code>, <code>mish</code>, <code>selu</code>, <code>prelu</code>, <code>relu6</code>, <code>hardswish</code>, <code>hardsigmoid</code>, <code>softplus</code>, <code>celu</code>, <code>swiglu</code>, <code>geglu</code>, <code>reglu</code>, <code>sparsemax</code>, <code>entmax15</code>, <code>null</code>.</li>
 <li><strong><code>num_channels</code></strong> (default: <code>256</code>): Number of channels in each FPN level after the lateral 1x1 projection. All pyramid levels are projected to this width before the top-down merge.</li>
 <li><strong><code>num_levels</code></strong> (default: <code>4</code>): Number of pyramid levels to build in the top-down pathway. More levels capture coarser context; typical range is 2-5.</li>
-<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>num_fc_layers</code></strong> (default: <code>0</code>): </li>
-<li><strong><code>fc_output_size</code></strong> (default: <code>256</code>): </li>
-<li><strong><code>fc_use_bias</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>fc_weights_initializer</code></strong> (default: <code>xavier_uniform</code>): </li>
-<li><strong><code>fc_bias_initializer</code></strong> (default: <code>zeros</code>): </li>
-<li><strong><code>fc_norm</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>fc_norm_params</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>fc_activation</code></strong> (default: <code>relu</code>): </li>
-<li><strong><code>fc_dropout</code></strong> (default: <code>0.0</code>): </li>
+<li><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters of all the fully connected layers. The length of the list determines the number of stacked fully connected layers and the content of each dictionary determines the parameters for a specific layer. The available parameters for each layer are: <code>activation</code>, <code>dropout</code>, <code>norm</code>, <code>norm_params</code>, <code>output_size</code>, <code>use_bias</code>, <code>bias_initializer</code> and <code>weights_initializer</code>. If any of those values is missing from the dictionary, the default one provided as a standalone parameter will be used instead.</li>
+<li><strong><code>fc_use_bias</code></strong> (default: <code>true</code>): Whether the layer uses a bias vector in the fc_stack.</li>
+<li><strong><code>fc_weights_initializer</code></strong> (default: <code>xavier_uniform</code>): The weights initializer to use for the layers in the fc_stack</li>
+<li><strong><code>fc_bias_initializer</code></strong> (default: <code>zeros</code>): The bias initializer to use for the layers in the fc_stack</li>
+<li><strong><code>fc_norm_params</code></strong> (default: <code>null</code>): Default parameters passed to the <code>norm</code> module.</li>
 </ul>
 <p>Decoder type and decoder parameters can also be defined once and applied to all image output features using the <a href="../../defaults/#type-global-decoder">Type-Global Decoder</a> section.</p>
 <h3 id="loss">Loss<a class="headerlink" href="#loss" title="Permanent link">&para;</a></h3>

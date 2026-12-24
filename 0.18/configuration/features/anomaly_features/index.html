@@ -5242,10 +5242,43 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#labels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Labels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#output-columns" class="md-nav__link">
     <span class="md-ellipsis">
       
         Output columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Threshold
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
       
     </span>
   </a>
@@ -5268,6 +5301,17 @@
     <span class="md-ellipsis">
       
         Loss
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avoiding-collapse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avoiding collapse
       
     </span>
   </a>
@@ -5324,6 +5368,10 @@
   <h1>Anomaly features</h1>
 
 <h2 id="anomaly-features">Anomaly Features<a class="headerlink" href="#anomaly-features" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Ludwig 0.18.3 or later</p>
+<p>In earlier versions, training a model with an <code>anomaly</code> output feature fails.</p>
+</div>
 <p>The <code>anomaly</code> output feature type enables <strong>unsupervised anomaly detection</strong> using the
 <a href="https://proceedings.mlr.press/v80/ruff18a.html">Deep SVDD</a> (Deep Support Vector Data Description) objective.</p>
 <p>Instead of predicting a label, the model learns a compact representation of "normal" data in a latent
@@ -5331,8 +5379,8 @@ hypersphere. At inference time, each sample is scored by its squared distance to
 hypersphere: samples far from the centre are flagged as anomalies.</p>
 <div class="highlight"><pre><span></span><code>anomaly_score = ||z - c||²
 </code></pre></div>
-<p>where <code>z</code> is the encoder/combiner output and <code>c</code> is the hypersphere centre, initialised after the first
-training epoch as the mean of all encoder outputs.</p>
+<p>where <code>z</code> is the output of the decoder's fully connected layers and <code>c</code> is the hypersphere centre: the mean of <code>z</code> over
+the training set before the training, without the rows that are labeled as anomalies.</p>
 <p>This makes Ludwig's anomaly feature a natural fit for multimodal anomaly detection: use any combination
 of tabular, image, text, or audio input features with the ECD combiner, and the anomaly decoder will
 find a joint hypersphere in the fused latent space.</p>
@@ -5349,9 +5397,13 @@ find a joint hypersphere in the fused latent space.</p>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">anomaly_score</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">anomaly</span>
 </code></pre></div>
-<p>Train with only normal (non-anomalous) samples. After training, run <code>ludwig predict</code> to obtain a
-<code>anomaly_score_predictions</code> column with per-sample anomaly scores. Use a threshold on this score (e.g.
-the 95th percentile of training scores) to classify samples as normal or anomalous.</p>
+<p>Train with only normal (non-anomalous) samples. After training, <code>ludwig predict</code> returns the score of each sample and
+whether it is an anomaly.</p>
+<h3 id="labels">Labels<a class="headerlink" href="#labels" title="Permanent link">&para;</a></h3>
+<p>The column of the output feature has the labels <code>0</code> (normal), <code>1</code> (anomaly) and <code>-1</code> (unlabeled). Missing values are
+unlabeled, and so are all rows if the dataset does not have the column. <code>deep_sad</code> learns to keep labeled anomalies away from the
+centre, and the other losses leave them out.
+Evaluation needs them for all metrics but <code>loss</code>, and ignores unlabeled rows.</p>
 <h3 id="output-columns">Output columns<a class="headerlink" href="#output-columns" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -5362,11 +5414,61 @@ the 95th percentile of training scores) to classify samples as normal or anomalo
 </thead>
 <tbody>
 <tr>
-<td><code>NAME_predictions</code></td>
+<td><code>NAME_anomaly_score</code></td>
 <td>Squared distance to the hypersphere centre (higher = more anomalous)</td>
+</tr>
+<tr>
+<td><code>NAME_predictions</code></td>
+<td>Whether the score reaches the threshold</td>
 </tr>
 </tbody>
 </table>
+<h3 id="threshold">Threshold<a class="headerlink" href="#threshold" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>threshold</code></td>
+<td><code>auto</code></td>
+<td>Score from which on a sample is an anomaly. <code>auto</code> chooses it after the training.</td>
+</tr>
+<tr>
+<td><code>threshold_percentile</code></td>
+<td><code>95.0</code></td>
+<td>With <code>auto</code>, the percentile of the scores of the validation set that becomes the threshold. Rows labeled as anomalies are left out. Without a validation set, the training set is used.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>loss</code></td>
+<td>Value of the loss. The default validation metric, because it needs no labels.</td>
+</tr>
+<tr>
+<td><code>anomaly_auroc</code></td>
+<td>Area under the ROC curve: the probability that an anomaly has a higher score than a normal sample</td>
+</tr>
+<tr>
+<td><code>f1_max</code></td>
+<td>Best F1 score that any threshold reaches</td>
+</tr>
+</tbody>
+</table>
+<p>If your validation set has labeled anomalies, set <code>validation_metric: anomaly_auroc</code> in the <code>trainer</code> section.</p>
 <h3 id="decoder-parameters">Decoder parameters<a class="headerlink" href="#decoder-parameters" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -5383,9 +5485,19 @@ the 95th percentile of training scores) to classify samples as normal or anomalo
 <td>Must be <code>anomaly</code></td>
 </tr>
 <tr>
-<td><code>input_size</code></td>
-<td>auto</td>
-<td>Size of the combiner output. Set automatically.</td>
+<td><code>num_fc_layers</code></td>
+<td><code>1</code></td>
+<td>Number of fully connected layers. Without any, a model with only numbers as inputs has nothing to train.</td>
+</tr>
+<tr>
+<td><code>fc_output_size</code></td>
+<td><code>256</code></td>
+<td>Size of these layers</td>
+</tr>
+<tr>
+<td><code>fc_use_bias</code></td>
+<td><code>false</code></td>
+<td>Whether these layers have a bias. With one, the model can map all inputs to the centre.</td>
 </tr>
 </tbody>
 </table>
@@ -5403,7 +5515,7 @@ the centre of the hypersphere. The objective pushes normal-sample representation
 <tbody>
 <tr>
 <td><code>deep_svdd</code></td>
-<td>Standard hard-boundary SVDD (default)</td>
+<td>Deep SVDD (default). <code>nu</code> is the share of training samples allowed outside the hypersphere (default <code>0.1</code>). <code>nu: 0</code> pulls all samples to the centre.</td>
 </tr>
 <tr>
 <td><code>deep_sad</code></td>
@@ -5411,7 +5523,7 @@ the centre of the hypersphere. The objective pushes normal-sample representation
 </tr>
 <tr>
 <td><code>drocc</code></td>
-<td><a href="https://arxiv.org/abs/2002.12718">DROCC</a> — adds a perturbation term to improve robustness on structured data</td>
+<td><a href="https://arxiv.org/abs/2002.12718">DROCC</a> — also requires that slightly perturbed samples are farther from the centre</td>
 </tr>
 </tbody>
 </table>
@@ -5420,9 +5532,22 @@ the centre of the hypersphere. The objective pushes normal-sample representation
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">anomaly</span>
 <span class="w">    </span><span class="nt">loss</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">drocc</span>
-<span class="w">      </span><span class="nt">perturbation_strength</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
-<span class="w">      </span><span class="nt">radius</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="w">      </span><span class="nt">perturbation_strength</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span><span class="w">   </span><span class="c1"># size of the perturbations, relative to the combiner output</span>
+<span class="w">      </span><span class="nt">num_perturbation_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span><span class="w">    </span><span class="c1"># steps to find the perturbation that looks the most normal</span>
 </code></pre></div>
+<h3 id="avoiding-collapse">Avoiding collapse<a class="headerlink" href="#avoiding-collapse" title="Permanent link">&para;</a></h3>
+<p>The loss is lowest if all samples have the same score, which is useless. Models with bias parameters, which most encoders
+and combiners have, can learn that, and <strong>the training loss does not show it</strong>. In our tests with synthetic data, a
+transformer combiner separated all anomalies after 5 epochs, but did worse than guessing in some runs of 60 epochs.</p>
+<ul>
+<li>If all output features are anomaly features and the config has no combiner, Ludwig uses <code>concat</code>, which cannot collapse
+  by itself.</li>
+<li>Ludwig logs a warning before the training if the encoders or the combiner have trainable bias parameters.</li>
+<li>For such models, check <code>anomaly_auroc</code> on a validation set with some labeled anomalies, freeze pretrained encoders
+  (<code>trainable: false</code>), or use <code>deep_sad</code> with a few labeled anomalies.</li>
+<li><code>drocc</code> perturbs the output of the combiner. It protects the layers of the decoder, but not the encoders and the
+  combiner.</li>
+</ul>
 <h3 id="example-anomaly-detection-on-sensor-data">Example: anomaly detection on sensor data<a class="headerlink" href="#example-anomaly-detection-on-sensor-data" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><span class="nt">model_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ecd</span>
 
@@ -5449,7 +5574,7 @@ the centre of the hypersphere. The objective pushes normal-sample representation
 anomalous samples — anomalous samples should have noticeably higher scores.</p>
 <h3 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h3>
 <ul>
-<li>The hypersphere centre is <strong>not</strong> updated after the first epoch. This is the standard Deep SVDD protocol.</li>
+<li>The hypersphere centre does not change during the training. This is the standard Deep SVDD protocol.</li>
 <li>Use the ECD model type. The <code>anomaly</code> output feature is not supported with <code>llm</code>.</li>
 <li>For best results, normalise numeric input features (<code>preprocessing: normalization: zscore</code>).</li>
 </ul>

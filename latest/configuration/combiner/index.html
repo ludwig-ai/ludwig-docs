@@ -5947,6 +5947,7 @@ apply also in this case, but the main difference is that this combiner uses the 
 concat combiner, where <code>b</code> is the batch size, <code>s</code> is the sequence length and <code>h'</code> is the sum of the hidden dimensions of
 all input features, as input for any of the sequence encoders described in the <a href="../features/sequence_features/#input-features">sequence features encoders section</a>.
 Refer to that section for more detailed information about the sequence encoders and their parameters.
+The combiner sets <code>should_embed</code>, <code>embedding_size</code>, <code>max_sequence_length</code> and <code>reduce_output</code> of the encoder itself.
 All considerations on the shape of the outputs for the sequence encoders also apply to sequence combiner.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">combiner</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sequence</span>

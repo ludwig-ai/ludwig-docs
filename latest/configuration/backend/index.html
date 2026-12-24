@@ -5519,7 +5519,7 @@ section to the Ludwig config YAML:</p>
 <p>Parameters:</p>
 <ul>
 <li><code>type</code>: How the job will be distributed, one of <code>local</code>, <code>ray</code>, <code>deepspeed</code>.</li>
-<li><code>cache_dir</code>: Where the preprocessed data will be written on disk, defaults to the location of the input dataset. See <a href="../../user_guide/cloud_storage/#remote-dataset-cache">Cloud Storage</a> for more details</li>
+<li><code>cache_dir</code>: Where the preprocessed data and the file with the splits are written, defaults to the location of the input dataset. A local directory is created if it does not exist. See <a href="../../user_guide/cloud_storage/#remote-dataset-cache">Cloud Storage</a> for more details</li>
 <li><code>cache_credentials</code>: Optional dictionary of credentials (or path to credential JSON file) used to write to the cache. See <a href="../../user_guide/cloud_storage/#using-different-cache-and-dataset-filesystems">Cloud Storage</a> for more details</li>
 <li><code>processor</code>: (Ray only) parameters to configure execution of distributed data processing.</li>
 <li><code>trainer</code>: (Ray only) parameters to configure execution of distributed training.</li>

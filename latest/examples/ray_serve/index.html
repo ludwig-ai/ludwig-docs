@@ -5709,9 +5709,10 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
 <span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
 </code></pre></div>
 <h4 id="autoscaling">Autoscaling<a class="headerlink" href="#autoscaling" title="Permanent link">&para;</a></h4>
-<p>Ray Serve supports autoscaling out of the box. Modify <code>deploy_ludwig_model</code> to pass
-<code>autoscaling_config</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ray.serve.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoscalingConfig</span>
+<p>Ray Serve supports autoscaling out of the box. Each replica runs up to 2 predictions at the same time, so the target has to
+be lower than that:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ray</span><span class="w"> </span><span class="kn">import</span> <span class="n">serve</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ray.serve.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoscalingConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.serve_ray_serve</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_ludwig_deployment_class</span>
 
 <span class="n">DeploymentClass</span> <span class="o">=</span> <span class="n">make_ludwig_deployment_class</span><span class="p">(</span>
@@ -5724,7 +5725,7 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
     <span class="n">autoscaling_config</span><span class="o">=</span><span class="n">AutoscalingConfig</span><span class="p">(</span>
         <span class="n">min_replicas</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
         <span class="n">max_replicas</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
-        <span class="n">target_num_ongoing_requests_per_replica</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+        <span class="n">target_ongoing_requests</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
     <span class="p">)</span>
 <span class="p">)</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s2">"results/experiment_run/model"</span><span class="p">)</span>
 
@@ -5737,14 +5738,10 @@ curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </spa
 <span class="n">ModelV1</span> <span class="o">=</span> <span class="n">make_ludwig_deployment_class</span><span class="p">(</span><span class="n">num_replicas</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">ModelV2</span> <span class="o">=</span> <span class="n">make_ludwig_deployment_class</span><span class="p">(</span><span class="n">num_replicas</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-<span class="n">app_v1</span> <span class="o">=</span> <span class="n">ModelV1</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s2">"results/model_v1"</span><span class="p">)</span>
-<span class="n">app_v2</span> <span class="o">=</span> <span class="n">ModelV2</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s2">"results/model_v2"</span><span class="p">)</span>
-
-<span class="c1"># Route 80% to v1, 20% to v2</span>
-<span class="n">serve</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
-    <span class="p">{</span><span class="s2">"v1"</span><span class="p">:</span> <span class="n">serve</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">route_prefix</span><span class="o">=</span><span class="s2">"/v1"</span><span class="p">)(</span><span class="n">app_v1</span><span class="p">),</span> <span class="s2">"v2"</span><span class="p">:</span> <span class="n">serve</span><span class="o">.</span><span class="n">options</span><span class="p">(</span><span class="n">route_prefix</span><span class="o">=</span><span class="s2">"/v2"</span><span class="p">)(</span><span class="n">app_v2</span><span class="p">)},</span>
-<span class="p">)</span>
+<span class="n">serve</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">ModelV1</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s2">"results/model_v1"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"v1"</span><span class="p">,</span> <span class="n">route_prefix</span><span class="o">=</span><span class="s2">"/v1"</span><span class="p">)</span>
+<span class="n">serve</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">ModelV2</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="s2">"results/model_v2"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"v2"</span><span class="p">,</span> <span class="n">route_prefix</span><span class="o">=</span><span class="s2">"/v2"</span><span class="p">)</span>
 </code></pre></div>
+<p>Both versions run side by side. Split the traffic between <code>/v1</code> and <code>/v2</code> in the client or in a load balancer.</p>
 <hr />
 <h3 id="kserve">KServe<a class="headerlink" href="#kserve" title="Permanent link">&para;</a></h3>
 <p>KServe implements the <a href="https://kserve.github.io/website/modelserving/data_plane/v2_protocol/">Open Inference Protocol v2</a>

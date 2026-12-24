@@ -6452,6 +6452,15 @@ optional arguments:
                         the level of logging to use
   -p PORT, --port PORT  port for server (default: 8000)
   -H HOST, --host HOST  host for server (default: 0.0.0.0)
+  -ao [ALLOWED_ORIGINS ...], --allowed_origins [ALLOWED_ORIGINS ...]
+                        A list of origins that should be permitted to make
+                        cross-origin requests. Use "*" to allow any origin.
+  -t PREDICTION_TIMEOUT, --prediction_timeout PREDICTION_TIMEOUT
+                        Maximum seconds to wait for a prediction before
+                        returning HTTP 504 (default: 30.0)
+  -r MAX_BATCH_ROWS, --max_batch_rows MAX_BATCH_ROWS
+                        Maximum rows of a batch prediction request before
+                        returning HTTP 413 (default: 256)
 </code></pre></div>
 <p>The most important argument is <code>--model_path</code> where you have to specify the path of the model to load.</p>
 <p>Once running, you can make a POST request on the <code>/predict</code> endpoint to run inference on the form data submitted.</p>
@@ -6479,6 +6488,7 @@ machine-local torch environment.</p>
 <p>Additional form fields can be used to provide file resources like images that are referenced within the dataset.</p>
 <p>Batch prediction example:</p>
 <p><code>curl http://0.0.0.0:8000/batch_predict -X POST -F 'dataset={"columns": ["a", "b"], "data": [[1, 2], [3, 4]]}'</code></p>
+<p>Requests and uploads have <a href="../serving/#limits">limits</a>, such as 256 rows per batch.</p>
 <h2 id="visualize">visualize<a class="headerlink" href="#visualize" title="Permanent link">&para;</a></h2>
 <p>This command lets you visualize training and prediction statistics, alongside with comparing different models performances and predictions.
 You can call it with:</p>

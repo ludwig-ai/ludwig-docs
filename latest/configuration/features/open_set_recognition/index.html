@@ -5445,10 +5445,12 @@ network is incapable of saying "I don't know."</p>
 </tr>
 </tbody>
 </table>
+<p>Training with them requires Ludwig 0.18.3 or later.</p>
 <p>Both losses require a <strong>background class</strong> to be present in the training data: a special label
 assigned to the unknown/unwanted inputs that the model should be uncertain about.</p>
 <hr />
 <h3 id="how-they-work">How they work<a class="headerlink" href="#how-they-work" title="Permanent link">&para;</a></h3>
+<p>Both losses are the mean over all samples of a batch.</p>
 <h4 id="entropic-open-set-loss">Entropic Open-Set Loss<a class="headerlink" href="#entropic-open-set-loss" title="Permanent link">&para;</a></h4>
 <p>For <strong>known-class</strong> samples the loss is standard cross-entropy.
 For <strong>background</strong> samples the loss maximises Shannon entropy of the output distribution,
@@ -5590,13 +5592,12 @@ background,0.2,0.9
 <div class="highlight"><pre><span></span><code>Model                  | Max-prob (known) | Max-prob (unknown) | Norm known | Norm unknown
 -----------------------|-----------------|-------------------|------------|-------------
 CE Baseline            |           0.998  |              0.741 |      8.828 |        5.375
-Entropic Open-Set      |           0.974  |              0.273 |      6.254 |        0.637
-Objectosphere          |           0.874  |              0.363 |     13.843 |        2.361
+Entropic Open-Set      |           0.985  |              0.330 |      6.634 |        1.029
+Objectosphere          |           0.903  |              0.436 |     14.083 |        4.525
 </code></pre></div>
 <p>The agnostophobia losses clearly reduce the model's confidence on unknown inputs while
 preserving accuracy on known classes.  Objectosphere additionally creates a large norm
-gap between known (≈ 5.2) and unknown (≈ 0.2) samples, enabling near-perfect unknown
-detection with a simple threshold.</p>
+gap between known (≈ 14) and unknown (≈ 4.5) samples, so a threshold on the norm can detect unknown ones.</p>
 <hr />
 <h3 id="inference-time-unknown-detection">Inference-time unknown detection<a class="headerlink" href="#inference-time-unknown-detection" title="Permanent link">&para;</a></h3>
 <h4 id="using-max-softmax-probability-both-losses">Using max softmax probability (both losses)<a class="headerlink" href="#using-max-softmax-probability-both-losses" title="Permanent link">&para;</a></h4>

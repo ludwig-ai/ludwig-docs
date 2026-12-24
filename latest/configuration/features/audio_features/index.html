@@ -5684,6 +5684,7 @@
 <span class="w">    </span><span class="nt">padding_value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">    </span><span class="nt">num_fft_points</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_filter_bands</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">80</span>
+<span class="w">    </span><span class="nt">sampling_rate_in_hz</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lazy</span>
 <span class="w">    </span><span class="nt">prefetch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">lazy_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
@@ -5706,8 +5707,9 @@
 <p><strong><code>num_filter_bands</code></strong> (default: <code>80</code>): Defines the number of filters used in the filterbank. Only needed if audio_feature_type is 'fbank'</p>
 </li>
 <li>
-<p><strong><code>mode</code></strong> (default: <code>lazy</code>): Preprocessing mode for audio features. 'eager' decodes all files during preprocessing and stores tensors in the Parquet cache. 'lazy' stores file paths and decodes per batch during training, keeping peak memory bounded to batch_size × clip_size. 'lazy_cached' behaves like 'lazy' on the first training epoch but writes decoded tensors to a numpy memmap alongside the Parquet cache; subsequent epochs read from the memmap directly, eliminating decode overhead. Options: <code>eager</code>, <code>lazy</code>, <code>lazy_cached</code>.</p>
+<p><strong><code>sampling_rate_in_hz</code></strong> (default: <code>null</code>): Sampling rate that all audio is converted to. If null, the audio is not converted, so all files should have the same sampling rate. The pretrained encoders always use 16000.</p>
 </li>
+<li><strong><code>mode</code></strong> (default: <code>lazy</code>): Preprocessing mode for audio features. 'eager' decodes all files during preprocessing and stores tensors in the Parquet cache. 'lazy' stores file paths and decodes per batch during training, keeping peak memory bounded to batch_size × clip_size. 'lazy_cached' behaves like 'lazy' on the first training epoch but writes decoded tensors to a numpy memmap alongside the Parquet cache; subsequent epochs read from the memmap directly, eliminating decode overhead. Options: <code>eager</code>, <code>lazy</code>, <code>lazy_cached</code>.</li>
 <li><strong><code>prefetch_size</code></strong> (default: <code>null</code>): Number of batches to prefetch in a background thread while the GPU processes the current batch. None (default) selects automatically: 0 for 'eager' mode, 4 for 'lazy' and 'lazy_cached' (epoch 1). After the first epoch in 'lazy_cached' mode, prefetch is automatically disabled since memmap reads are fast enough. Set to 0 to disable prefetch entirely, or to a positive integer to override the automatic selection.</li>
 <li><strong><code>lazy_cache_dir</code></strong> (default: <code>null</code>): Directory in which to cache audio files when the source data is in-memory (e.g. a HuggingFace dataset). Only used when mode is 'lazy' or 'lazy_cached' and the input entries are not already paths to existing files. When None, defaults to ~/.cache/ludwig/lazy_media/<feature_name>/. Has no effect when the input column already contains local file paths. Note: this controls the file cache for in-memory sources; the decoded memmap for 'lazy_cached' mode is placed next to the Parquet cache instead.</li>
 </ul>
@@ -5843,17 +5845,18 @@ a feature of the same type and with the same encoder parameters.</li>
 <h3 id="encoders">Encoders<a class="headerlink" href="#encoders" title="Permanent link">&para;</a></h3>
 <p>Audio feature encoders include all <a href="../sequence_features/#input-features">Sequence Features</a> encoders as well as the
 pretrained audio encoders described below.</p>
+<p>The pretrained encoders take the waveform. For features with one of them, Ludwig sets <code>type: raw</code>,
+<code>sampling_rate_in_hz: 16000</code>, <code>padding_value: 0</code> and <code>norm: null</code> in the <code>preprocessing</code> section, and converts files with
+other sampling rates. They need Ludwig 0.18.3 or later.</p>
 <p>Encoder type and encoder parameters can also be defined once and applied to all audio input features using the <a href="../../defaults/#type-global-encoder">Type-Global Encoder</a> section.</p>
 <h4 id="wav2vec2-encoder">Wav2Vec2 Encoder<a class="headerlink" href="#wav2vec2-encoder" title="Permanent link">&para;</a></h4>
 <p>The Wav2Vec2 encoder (Baevski et al., "wav2vec 2.0: A Framework for Self-Supervised Learning of Speech
 Representations", NeurIPS 2020) processes raw audio waveforms using self-supervised contrastive learning
 over masked latent representations. It produces contextualized speech features suitable for speech
 recognition, audio classification, and speaker identification.</p>
-<p>Wav2Vec2 expects raw waveform input at 16kHz sample rate.</p>
 <p>Default pretrained model: <code>facebook/wav2vec2-base</code></p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wav2vec2</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -5863,23 +5866,30 @@ recognition, audio classification, and speaker identification.</p>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>reduce_output</code></strong> (default: <code>mean</code>): </li>
-<li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>facebook/wav2vec2-base</code>): Name or path of the pretrained model. Can be a HuggingFace model hub identifier (e.g. 'facebook/wav2vec2-base', 'facebook/wav2vec2-large-xlsr-53') or a local path to a saved model directory.</li>
+<li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): Whether to load weights from the saved checkpoint.</p>
+</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>): Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>reduce_output</code></strong> (default: <code>mean</code>): How to reduce the output tensor along the time/sequence dimension. 'mean' averages over all time steps, 'last' takes the last time step, 'cls_pooled' takes the first time step (CLS token position), None returns the full sequence. Options: <code>mean</code>, <code>last</code>, <code>cls_pooled</code>, <code>null</code>.</p>
+</li>
+<li>
+<p><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>facebook/wav2vec2-base</code>): Name or path of the pretrained model. Can be a HuggingFace model hub identifier (e.g. 'facebook/wav2vec2-base', 'facebook/wav2vec2-large-xlsr-53') or a local path to a saved model directory.</p>
+</li>
 </ul>
 <h4 id="whisper-encoder">Whisper Encoder<a class="headerlink" href="#whisper-encoder" title="Permanent link">&para;</a></h4>
 <p>The Whisper encoder (Radford et al., "Robust Speech Recognition via Large-Scale Weak Supervision",
 ICML 2023) is the encoder portion of OpenAI's Whisper model, trained on 680,000 hours of multilingual
 audio data. It excels at noisy and multilingual speech tasks.</p>
-<p>Whisper expects log-mel spectrogram input (80 mel bins).</p>
+<p>The encoder computes the log-mel spectrogram from the waveform. It works on 30 seconds of audio: shorter audio is padded, and
+the rest of longer audio is ignored.</p>
 <p>Default pretrained model: <code>openai/whisper-base</code></p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">whisper</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -5889,24 +5899,29 @@ audio data. It excels at noisy and multilingual speech tasks.</p>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>reduce_output</code></strong> (default: <code>mean</code>): </li>
-<li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>openai/whisper-base</code>): Name or path of the pretrained model. Can be a HuggingFace model hub identifier (e.g. 'openai/whisper-base', 'openai/whisper-small', 'openai/whisper-medium', 'openai/whisper-large-v3') or a local path to a saved model directory.</li>
+<li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): Whether to load weights from the saved checkpoint.</p>
+</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>): Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>reduce_output</code></strong> (default: <code>mean</code>): How to reduce the output tensor along the time/sequence dimension. 'mean' averages over all time steps, 'last' takes the last time step, 'cls_pooled' takes the first time step (CLS token position), None returns the full sequence. Options: <code>mean</code>, <code>last</code>, <code>cls_pooled</code>, <code>null</code>.</p>
+</li>
+<li>
+<p><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>openai/whisper-base</code>): Name or path of the pretrained model. Can be a HuggingFace model hub identifier (e.g. 'openai/whisper-base', 'openai/whisper-small', 'openai/whisper-medium', 'openai/whisper-large-v3') or a local path to a saved model directory.</p>
+</li>
 </ul>
 <h4 id="hubert-encoder">HuBERT Encoder<a class="headerlink" href="#hubert-encoder" title="Permanent link">&para;</a></h4>
 <p>The HuBERT encoder (Hsu et al., "HuBERT: Self-Supervised Speech Representation Learning by Masked
 Prediction of Hidden Units", IEEE/ACM TASLP 2021) uses self-supervised masked prediction to learn
 speech representations. It is particularly effective for speaker verification, emotion recognition,
 and audio classification tasks.</p>
-<p>HuBERT expects raw waveform input at 16kHz sample rate.</p>
 <p>Default pretrained model: <code>facebook/hubert-base-ls960</code></p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">hubert</span>
-<span class="w">    </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -5916,13 +5931,20 @@ and audio classification tasks.</p>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
-<li><strong><code>skip</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adapter</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>trainable</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>reduce_output</code></strong> (default: <code>mean</code>): </li>
-<li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>facebook/hubert-base-ls960</code>): Name or path of the pretrained model. Can be a HuggingFace model hub identifier (e.g. 'facebook/hubert-base-ls960', 'facebook/hubert-large-ls960-ft') or a local path to a saved model directory.</li>
+<li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Download model weights from pre-trained model.</li>
+<li>
+<p><strong><code>saved_weights_in_checkpoint</code></strong> (default: <code>false</code>): Whether to load weights from the saved checkpoint.</p>
+</li>
+<li>
+<p><strong><code>trainable</code></strong> (default: <code>true</code>): Is the encoder trainable.</p>
+</li>
+<li>
+<p><strong><code>reduce_output</code></strong> (default: <code>mean</code>): How to reduce the output tensor along the time/sequence dimension. 'mean' averages over all time steps, 'last' takes the last time step, 'cls_pooled' takes the first time step (CLS token position), None returns the full sequence. Options: <code>mean</code>, <code>last</code>, <code>cls_pooled</code>, <code>null</code>.</p>
+</li>
+<li>
+<p><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>facebook/hubert-base-ls960</code>): Name or path of the pretrained model. Can be a HuggingFace model hub identifier (e.g. 'facebook/hubert-base-ls960', 'facebook/hubert-large-ls960-ft') or a local path to a saved model directory.</p>
+</li>
 </ul>
 <h2 id="output-features">Output Features<a class="headerlink" href="#output-features" title="Permanent link">&para;</a></h2>
 <p>There are no audio decoders at the moment.</p>

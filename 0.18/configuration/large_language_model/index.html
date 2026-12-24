@@ -7024,7 +7024,13 @@ zero-shot classification tasks where parsing failures are unacceptable.</p>
 <span class="w">          </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">contains</span>
 <span class="w">          </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="s">"negative"</span>
 </code></pre></div>
-<p>Constrained decoding requires a HuggingFace tokenizer (the default for <code>llm</code> models).</p>
+<p>Constrained decoding requires a HuggingFace tokenizer (the default for <code>llm</code> models). Before Ludwig 0.18.3, the output could
+contain several labels or parts of them.</p>
+<ul>
+<li>The labels have to fit in <code>max_new_tokens</code>. The prediction is <code>fallback_label</code> if the output is cut off before it.</li>
+<li>The probabilities of the categories come from the first generated token, so labels that start with the same token get the
+  same probability.</li>
+</ul>
 <h2 id="prompt">Prompt<a class="headerlink" href="#prompt" title="Permanent link">&para;</a></h2>
 <p>One of the unique properties of large language models as compared to more conventional deep learning models is their ability to incorporate context inserted into the “prompt” to generate more specific and accurate responses.</p>
 <p>The <code>prompt</code> parameter can be used to:</p>
@@ -7126,7 +7132,7 @@ available at all.</p>
 <li><strong><code>use_rslora</code></strong> (default: <code>false</code>): When set to True, uses Rank-Stabilized LoRA which sets the adapter scaling factor to lora_alpha/math.sqrt(r), since it was proven to work better. Otherwise, it will use the original default value of lora_alpha/r. Paper: https://arxiv.org/abs/2312.03732.</li>
 <li><strong><code>use_dora</code></strong> (default: <code>false</code>): Enable 'Weight-Decomposed Low-Rank Adaptation' (DoRA). This technique decomposes the updates of the weights into two parts, magnitude and direction. Direction is handled by normal LoRA, whereas the magnitude is handled by a separate learnable parameter. This can improve the performance of LoRA, especially at low ranks. Right now, DoRA only supports non-quantized linear layers. DoRA introduces a bigger overhead than pure LoRA, so it is recommended to merge weights for inference. For more information, see https://arxiv.org/abs/2402.09353</li>
 <li><strong><code>alpha</code></strong> (default: <code>null</code>): The alpha parameter for Lora scaling. Defaults to <code>2 * r</code>.</li>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -7149,17 +7155,17 @@ fine-tuned with a much smaller number of training examples, and can even be used
 that have no training data available at all.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">adapter</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adalora</span>
+<span class="w">    </span><span class="nt">r</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
+<span class="w">    </span><span class="nt">dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
+<span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">use_rslora</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">use_dora</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
 <span class="w">    </span><span class="nt">pretrained_adapter_weights</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">postprocessor</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">merge_adapter_into_base_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">        </span><span class="nt">progressbar</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">r</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
-<span class="w">    </span><span class="nt">alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
-<span class="w">    </span><span class="nt">dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
 <span class="w">    </span><span class="nt">bias_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">none</span>
-<span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">use_rslora</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">use_dora</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">loraplus_lr_ratio</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">init_lora_weights</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">eva_config</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
@@ -7178,26 +7184,26 @@ that have no training data available at all.</p>
 <span class="w">    </span><span class="nt">total_step</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>r</code></strong> (default: <code>8</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Lora attention dimension.</li>
+<li><strong><code>dropout</code></strong> (default: <code>0.05</code>): The dropout probability for Lora layers.</li>
+<li><strong><code>target_modules</code></strong> (default: <code>null</code>): List of module names or regex expression of the module names to replace with LoRA. For example, ['q', 'v'] or '.<em>decoder.</em>(SelfAttention|EncDecAttention).*(q|v)$'. Defaults to targeting the query and value matrices of all self-attention and encoder-decoder attention layers.</li>
+<li><strong><code>use_rslora</code></strong> (default: <code>false</code>): When set to True, uses Rank-Stabilized LoRA which sets the adapter scaling factor to lora_alpha/math.sqrt(r), since it was proven to work better. Otherwise, it will use the original default value of lora_alpha/r. Paper: https://arxiv.org/abs/2312.03732.</li>
+<li><strong><code>use_dora</code></strong> (default: <code>false</code>): Enable 'Weight-Decomposed Low-Rank Adaptation' (DoRA). This technique decomposes the updates of the weights into two parts, magnitude and direction. Direction is handled by normal LoRA, whereas the magnitude is handled by a separate learnable parameter. This can improve the performance of LoRA, especially at low ranks. Right now, DoRA only supports non-quantized linear layers. DoRA introduces a bigger overhead than pure LoRA, so it is recommended to merge weights for inference. For more information, see https://arxiv.org/abs/2402.09353</li>
+<li><strong><code>alpha</code></strong> (default: <code>null</code>): The alpha parameter for Lora scaling. Defaults to <code>2 * r</code>.</li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
 model (rather than having to load base and fine-tuned models separately).</li>
 <li><strong><code>postprocessor.progressbar</code></strong> (default: <code>false</code>): Instructs whether or not to show a progress bar indicating the unload and merge process.</li>
-<li><strong><code>r</code></strong> (default: <code>8</code>): </li>
-<li><strong><code>alpha</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>dropout</code></strong> (default: <code>0.05</code>): </li>
-<li><strong><code>bias_type</code></strong> (default: <code>none</code>): </li>
-<li><strong><code>target_modules</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_rslora</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>use_dora</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>loraplus_lr_ratio</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>init_lora_weights</code></strong> (default: <code>default</code>): </li>
+<li><strong><code>bias_type</code></strong> (default: <code>none</code>): Bias type for Lora. Options: <code>none</code>, <code>all</code>, <code>lora_only</code>.</li>
+<li><strong><code>loraplus_lr_ratio</code></strong> (default: <code>null</code>): LoRA+ learning rate ratio (Hayou et al., ICML 2024). When set, the B matrices use lr * loraplus_lr_ratio while A matrices use the base lr. Typical values: 2-16. Provides 1-2%% accuracy gain and up to 2x speedup over standard LoRA. Paper: https://arxiv.org/abs/2402.12354</li>
+<li><strong><code>init_lora_weights</code></strong> (default: <code>default</code>): Initialization strategy for LoRA weight matrices. 'default' uses the standard Kaiming uniform init (A) and zeros (B). 'gaussian' uses Gaussian init for A. 'pissa' (Principal Singular values and Singular vectors Adaptation) initializes using SVD of the pretrained weight, converging faster and often outperforming standard LoRA. Paper: https://arxiv.org/abs/2404.02948. 'eva' (Explained Variance Adaptation) initializes from the SVD of layer input activations — requires <code>eva_config</code> to be set. Paper: https://arxiv.org/abs/2410.07170. 'corda' (Context-Oriented Decomposition Adaptation) combines PiSSA and full fine-tuning signals, converging faster than PiSSA. Paper: https://arxiv.org/abs/2406.05223. 'olora' (Orthonormal LoRA) uses QR decomposition for better conditioning. 'loftq' (LoftQ) jointly quantizes base weights and initializes LoRA — requires <code>loftq_config</code> to be set. Paper: https://arxiv.org/abs/2310.08659. 'orthogonal' uses orthogonal initialization. Options: <code>default</code>, <code>gaussian</code>, <code>eva</code>, <code>olora</code>, <code>pissa</code>, <code>corda</code>, <code>loftq</code>, <code>orthogonal</code>.</li>
 <li><strong><code>eva_config</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>loftq_config</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>rank_pattern</code></strong> (default: <code>null</code>): The allocated rank for each weight matrix by RankAllocator.</li>
-<li><strong><code>alpha_pattern</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>layer_replication</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>alpha_pattern</code></strong> (default: <code>null</code>): Per-layer alpha (scaling) overrides as a mapping of layer name (or regex) to float. Overrides the global <code>alpha</code> for matched layers.</li>
+<li><strong><code>layer_replication</code></strong> (default: <code>null</code>): Layer replication configuration as a list of [start, end] index pairs. Enables depth-wise parameter efficiency by sharing LoRA weights across layer ranges. Example: [[0, 4], [2, 5]] creates two overlapping groups.</li>
 <li><strong><code>target_r</code></strong> (default: <code>8</code>): Target Lora Matrix Dimension. The target average rank of incremental matrix.</li>
 <li><strong><code>init_r</code></strong> (default: <code>12</code>): Initial Lora Matrix Dimension. The initial rank for each incremental matrix.</li>
 <li><strong><code>tinit</code></strong> (default: <code>0</code>): The steps of initial fine-tuning warmup.</li>
@@ -7229,7 +7235,7 @@ is a method that adds three learned vectors <code>l_k``,</code>l_v<code>`, and</
 <li><strong><code>fan_in_fan_out</code></strong> (default: <code>false</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Set this to True if the layer to replace stores weight like (fan_in, fan_out). For example, gpt-2 uses Conv1D which stores weights like (fan_in, fan_out) and hence this should be set to True. </li>
 <li><strong><code>modules_to_save</code></strong> (default: <code>null</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: List of modules apart from (IA)^3 layers to be set as trainable and saved in the final checkpoint.</li>
 <li><strong><code>init_ia3_weights</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to initialize the vectors in the (IA)^3 layers, defaults to True.</li>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -7249,7 +7255,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">projection_prng_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -7272,7 +7278,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -7295,7 +7301,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -7318,7 +7324,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -7342,7 +7348,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -7370,7 +7376,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -7397,7 +7403,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">bias_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">none</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -7423,7 +7429,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">eps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6.0e-05</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -7449,7 +7455,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -7473,7 +7479,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -7495,7 +7501,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -7520,7 +7526,7 @@ model (rather than having to load base and fine-tuned models separately).</li>
 <span class="w">    </span><span class="nt">target_modules</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <ul>
-<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): </li>
+<li><strong><code>pretrained_adapter_weights</code></strong> (default: <code>null</code>): Path to pretrained weights.</li>
 <li><strong><code>postprocessor</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>postprocessor.merge_adapter_into_base_model</code></strong> (default: <code>false</code>): Instructs whether or not the fine-tuned LoRA weights are to be merged into the base LLM model so
 that the complete fine-tuned model is available to be used and/or persisted, and then reused upon loading as a single
@@ -8012,6 +8018,8 @@ to control the generation process are:</p>
 <li><strong><code>bos_token_id</code></strong> (default: <code>null</code>): The id of the beginning of sentence token. If not set, the bos token id of the tokenizer is used.</li>
 <li><strong><code>eos_token_id</code></strong> (default: <code>null</code>): The id of the end of sentence token. If not set, the eos token id of the tokenizer is used.</li>
 </ul>
+<p>Parameters that do not apply are left out: <code>temperature</code>, <code>top_k</code>, <code>top_p</code> and the like without <code>do_sample</code>, and
+<code>early_stopping</code>, <code>length_penalty</code> and the like without beam search. A <code>temperature</code> of 0 means greedy decoding.</p>
 <h3 id="generation-strategies">Generation Strategies<a class="headerlink" href="#generation-strategies" title="Permanent link">&para;</a></h3>
 <p>Text generation can be performed in a variety of ways for inference. Broadly, there are 5 strategies:</p>
 <ul>
@@ -8064,6 +8072,9 @@ to control the generation process are:</p>
 <span class="w">  </span><span class="nt">num_beams</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span><span class="w"> </span><span class="c1"># Must be &gt; 1</span>
 <span class="w">  </span><span class="nt">num_beam_groups</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span><span class="w"> </span><span class="c1"># Must be &gt; 1</span>
 </code></pre></div>
+<p>Contrastive search and diverse beam search are no longer part of the <code>transformers</code> library. It downloads their code from the
+<a href="https://huggingface.co/transformers-community">transformers-community</a> repositories and runs it on your machine, so you have
+to allow it with <code>trust_remote_code: true</code> at the top level of the config (since Ludwig 0.18.3).</p>
 <p>To read more about how these decoding strategies work in a visual manner, check out <a href="https://huggingface.co/blog/how-to-generate">this</a> excellent blogpost by HuggingFace.</p>
 <h2 id="post-fine-tuning">Post Fine-Tuning<a class="headerlink" href="#post-fine-tuning" title="Permanent link">&para;</a></h2>
 <h3 id="uploading-fine-tuned-llm-weights-to-huggingface-hub">Uploading Fine-Tuned LLM weights to HuggingFace Hub<a class="headerlink" href="#uploading-fine-tuned-llm-weights-to-huggingface-hub" title="Permanent link">&para;</a></h3>

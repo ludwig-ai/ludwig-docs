@@ -3201,6 +3201,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#start-and-end-tokens-of-the-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start and end tokens of the response
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pack-short-sequences-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack short sequences together
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#use-mixed-precision" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6495,6 +6517,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#start-and-end-tokens-of-the-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start and end tokens of the response
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pack-short-sequences-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pack short sequences together
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#use-mixed-precision" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6736,10 +6780,32 @@ By default, the ECD trainer is used.</p>
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nt">trainer</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">finetune</span>
+<span class="w">    </span><span class="nt">early_stop</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
 <span class="w">    </span><span class="nt">learning_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.001</span>
+<span class="w">    </span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<span class="w">    </span><span class="nt">regularization_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">l2</span>
+<span class="w">    </span><span class="nt">use_mixed_precision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">compile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">checkpoints_per_epoch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">    </span><span class="nt">eval_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">effective_batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auto</span>
+<span class="w">    </span><span class="nt">gradient_accumulation_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auto</span>
+<span class="w">    </span><span class="nt">regularization_lambda</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+<span class="w">    </span><span class="nt">enable_gradient_checkpointing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">validation_field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">validation_metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">early_stop</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">    </span><span class="nt">train_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">steps_per_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">    </span><span class="nt">max_batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1099511627776</span>
+<span class="w">    </span><span class="nt">evaluate_training_set</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">should_shuffle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">increase_batch_size_on_plateau</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="w">    </span><span class="nt">increase_batch_size_on_plateau_patience</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="w">    </span><span class="nt">increase_batch_size_on_plateau_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
+<span class="w">    </span><span class="nt">increase_batch_size_eval_metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loss</span>
+<span class="w">    </span><span class="nt">increase_batch_size_eval_split</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">training</span>
+<span class="w">    </span><span class="nt">learning_rate_scaling</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linear</span>
+<span class="w">    </span><span class="nt">bucketing_field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">skip_all_evaluation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">enable_profiling</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">profiler</span><span class="p">:</span>
@@ -6773,17 +6839,8 @@ By default, the ECD trainer is used.</p>
 <span class="w">        </span><span class="nt">wsd_warmup_fraction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
 <span class="w">        </span><span class="nt">wsd_stable_fraction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span>
 <span class="w">        </span><span class="nt">wsd_decay_fraction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
-<span class="w">    </span><span class="nt">epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
-<span class="w">    </span><span class="nt">checkpoints_per_epoch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
-<span class="w">    </span><span class="nt">train_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">eval_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">steps_per_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
-<span class="w">    </span><span class="nt">effective_batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auto</span>
 <span class="w">    </span><span class="nt">batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
-<span class="w">    </span><span class="nt">max_batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1099511627776</span>
-<span class="w">    </span><span class="nt">gradient_accumulation_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auto</span>
 <span class="w">    </span><span class="nt">eval_batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
-<span class="w">    </span><span class="nt">evaluate_training_set</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">optimizer</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adam</span>
 <span class="w">        </span><span class="nt">betas</span><span class="p">:</span>
@@ -6792,23 +6849,10 @@ By default, the ECD trainer is used.</p>
 <span class="w">        </span><span class="nt">eps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-08</span>
 <span class="w">        </span><span class="nt">weight_decay</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">        </span><span class="nt">amsgrad</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">regularization_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">l2</span>
-<span class="w">    </span><span class="nt">regularization_lambda</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
-<span class="w">    </span><span class="nt">should_shuffle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">increase_batch_size_on_plateau</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
-<span class="w">    </span><span class="nt">increase_batch_size_on_plateau_patience</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
-<span class="w">    </span><span class="nt">increase_batch_size_on_plateau_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.0</span>
-<span class="w">    </span><span class="nt">increase_batch_size_eval_metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loss</span>
-<span class="w">    </span><span class="nt">increase_batch_size_eval_split</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">training</span>
 <span class="w">    </span><span class="nt">gradient_clipping</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">clipglobalnorm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
 <span class="w">        </span><span class="nt">clipnorm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">        </span><span class="nt">clipvalue</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">learning_rate_scaling</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linear</span>
-<span class="w">    </span><span class="nt">bucketing_field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
-<span class="w">    </span><span class="nt">use_mixed_precision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">compile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">    </span><span class="nt">enable_gradient_checkpointing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">layers_to_freeze_regex</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">loss_balancing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">none</span>
 <span class="w">    </span><span class="nt">loss_balancing_alpha</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.5</span>
@@ -6862,8 +6906,8 @@ By default, the ECD trainer is used.</p>
 <li><strong><code>increase_batch_size_eval_split</code></strong> (default: <code>training</code>): Which dataset split to listen on for increasing the batch size.</li>
 <li><strong><code>learning_rate_scaling</code></strong> (default: <code>linear</code>): Scale by which to increase the learning rate as the number of distributed workers increases. Traditionally the learning rate is scaled linearly with the number of workers to reflect the proportion by which the effective batch size is increased. For very large batch sizes, a softer square-root scale can sometimes lead to better model performance. If the learning rate is hand-tuned for a given number of workers, setting this value to constant can be used to disable scale-up. Options: <code>constant</code>, <code>sqrt</code>, <code>linear</code>.</li>
 <li><strong><code>bucketing_field</code></strong> (default: <code>null</code>): Feature to use for bucketing datapoints</li>
-<li><strong><code>skip_all_evaluation</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>enable_profiling</code></strong> (default: <code>false</code>): </li>
+<li><strong><code>skip_all_evaluation</code></strong> (default: <code>false</code>): Whether to skip evaluation entirely. If you are training a model with a well-known configuration on a well-known dataset and are confident about the expected results, you might skip all evaluation. Moreover, evaluating a model, especially on large validation or test sets, can be time-consuming.</li>
+<li><strong><code>enable_profiling</code></strong> (default: <code>false</code>): Whether to enable profiling of the training process using torch.profiler.profile.</li>
 <li><strong><code>profiler</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>profiler.wait</code></strong> (default: <code>1</code>): The number of steps to wait profiling.</li>
 <li><strong><code>profiler.warmup</code></strong> (default: <code>1</code>): The number of steps for profiler warmup after waiting finishes.</li>
@@ -6918,12 +6962,34 @@ By default, the ECD trainer is used.</p>
 <div class="tabbed-block">
 <ul>
 <li><strong><code>type</code></strong> (default: <code>finetune</code>):  Options: <code>finetune</code>.</li>
+<li><strong><code>early_stop</code></strong> (default: <code>5</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Number of consecutive rounds of evaluation without any improvement on the <code>validation_metric</code> that triggers training to stop. Can be set to -1, which disables early stopping entirely.</li>
 <li><strong><code>learning_rate</code></strong> (default: <code>null</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Controls how much to change the model in response to the estimated error each time the model weights are updated. If 'auto', the optimal learning rate is estimated by choosing the learning rate that produces the smallest non-diverging gradient update.</li>
-<li><strong><code>validation_field</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>validation_metric</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>early_stop</code></strong> (default: <code>5</code>): </li>
-<li><strong><code>skip_all_evaluation</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>enable_profiling</code></strong> (default: <code>false</code>): </li>
+<li><strong><code>epochs</code></strong> (default: <code>100</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Number of epochs the algorithm is intended to be run over. Overridden if <code>train_steps</code> is set</li>
+<li><strong><code>regularization_type</code></strong> (default: <code>l2</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Type of regularization. Options: <code>l1</code>, <code>l2</code>, <code>l1_l2</code>, <code>null</code>.</li>
+<li><strong><code>use_mixed_precision</code></strong> (default: <code>false</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Enable automatic mixed-precision (AMP) during training.</li>
+<li><strong><code>compile</code></strong> (default: <code>false</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to compile the model before training.</li>
+<li><strong><code>checkpoints_per_epoch</code></strong> (default: <code>0</code>): Number of checkpoints per epoch. For example, 2 -&gt; checkpoints are written every half of an epoch. Note that it is invalid to specify both non-zero <code>steps_per_checkpoint</code> and non-zero <code>checkpoints_per_epoch</code>.</li>
+<li><strong><code>eval_steps</code></strong> (default: <code>null</code>): The number of steps to use for evaluation. If None, the entire evaluation set will be used.</li>
+<li><strong><code>effective_batch_size</code></strong> (default: <code>auto</code>): The effective batch size is the total number of samples used to compute a single gradient update to the model weights. This differs from <code>batch_size</code> by taking <code>gradient_accumulation_steps</code> and number of training worker processes into account. In practice, <code>effective_batch_size = batch_size * gradient_accumulation_steps * num_workers</code>. If 'auto', the effective batch size is derivied implicitly from <code>batch_size</code>, but if set explicitly, then one of <code>batch_size</code> or <code>gradient_accumulation_steps</code> must be set to something other than 'auto', and consequently will be set following the formula given above.</li>
+<li><strong><code>gradient_accumulation_steps</code></strong> (default: <code>auto</code>): Number of steps to accumulate gradients over before performing a weight update.</li>
+<li><strong><code>regularization_lambda</code></strong> (default: <code>0.0</code>): Strength of the regularization.</li>
+<li><strong><code>enable_gradient_checkpointing</code></strong> (default: <code>false</code>): Whether to enable gradient checkpointing, which trades compute for memory.This is useful for training very deep models with limited memory.</li>
+<li><strong><code>validation_field</code></strong> (default: <code>null</code>): The field for which the <code>validation_metric</code> is used for validation-related mechanics like early stopping, parameter change plateaus, as well as what hyperparameter optimization uses to determine the best trial. If unset (default), the first output feature is used. If explicitly specified, neither <code>validation_field</code> nor <code>validation_metric</code> are overwritten.</li>
+<li><strong><code>validation_metric</code></strong> (default: <code>null</code>): Metric from <code>validation_field</code> that is used. If validation_field is not explicitly specified, this is overwritten to be the first output feature type's <code>default_validation_metric</code>, consistent with validation_field. If the validation_metric is specified, then we will use the first output feature that produces this metric as the <code>validation_field</code>.</li>
+<li><strong><code>train_steps</code></strong> (default: <code>null</code>): Maximum number of training steps the algorithm is intended to be run over. Unset by default. If set, will override <code>epochs</code> and if left unset then <code>epochs</code> is used to determine training length.</li>
+<li><strong><code>steps_per_checkpoint</code></strong> (default: <code>0</code>): How often the model is checkpointed. Also dictates maximum evaluation frequency. If 0 the model is checkpointed after every epoch.</li>
+<li><strong><code>max_batch_size</code></strong> (default: <code>1099511627776</code>): Auto batch size tuning and increasing batch size on plateau will be capped at this value. The default value is 2^40.</li>
+<li><strong><code>evaluate_training_set</code></strong> (default: <code>false</code>): Whether to evaluate on the entire training set during evaluation. By default, training metrics will be computed at the end of each training step, and accumulated up to the evaluation phase. In practice, computing training set metrics during training is up to 30% faster than running a separate evaluation pass over the training set, but results in more noisy training metrics, particularly during the earlier epochs. It's recommended to only set this to True if you need very exact training set metrics, and are willing to pay a significant performance penalty for them.</li>
+<li><strong><code>should_shuffle</code></strong> (default: <code>true</code>): Whether to shuffle batches during training when true.</li>
+<li><strong><code>increase_batch_size_on_plateau</code></strong> (default: <code>0</code>): The number of times to increase the batch size on a plateau.</li>
+<li><strong><code>increase_batch_size_on_plateau_patience</code></strong> (default: <code>5</code>): How many epochs to wait for before increasing the batch size.</li>
+<li><strong><code>increase_batch_size_on_plateau_rate</code></strong> (default: <code>2.0</code>): Rate at which the batch size increases.</li>
+<li><strong><code>increase_batch_size_eval_metric</code></strong> (default: <code>loss</code>): Which metric to listen on for increasing the batch size.</li>
+<li><strong><code>increase_batch_size_eval_split</code></strong> (default: <code>training</code>): Which dataset split to listen on for increasing the batch size.</li>
+<li><strong><code>learning_rate_scaling</code></strong> (default: <code>linear</code>): Scale by which to increase the learning rate as the number of distributed workers increases. Traditionally the learning rate is scaled linearly with the number of workers to reflect the proportion by which the effective batch size is increased. For very large batch sizes, a softer square-root scale can sometimes lead to better model performance. If the learning rate is hand-tuned for a given number of workers, setting this value to constant can be used to disable scale-up. Options: <code>constant</code>, <code>sqrt</code>, <code>linear</code>.</li>
+<li><strong><code>bucketing_field</code></strong> (default: <code>null</code>): Feature to use for bucketing datapoints</li>
+<li><strong><code>skip_all_evaluation</code></strong> (default: <code>false</code>): Whether to skip evaluation entirely. If you are training a model with a well-known configuration on a well-known dataset and are confident about the expected results, you might skip all evaluation. Moreover, evaluating a model, especially on large validation or test sets, can be time-consuming.</li>
+<li><strong><code>enable_profiling</code></strong> (default: <code>false</code>): Whether to enable profiling of the training process using torch.profiler.profile.</li>
 <li><strong><code>profiler</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>profiler.wait</code></strong> (default: <code>1</code>): The number of steps to wait profiling.</li>
 <li><strong><code>profiler.warmup</code></strong> (default: <code>1</code>): The number of steps for profiler warmup after waiting finishes.</li>
@@ -6955,48 +7021,26 @@ By default, the ECD trainer is used.</p>
 <li><strong><code>learning_rate_scheduler.wsd_warmup_fraction</code></strong> (default: <code>0.1</code>): Fraction of total training steps spent in the linear warmup phase of the WSD scheduler. Used only when decay='wsd'.</li>
 <li><strong><code>learning_rate_scheduler.wsd_stable_fraction</code></strong> (default: <code>0.8</code>): Fraction of total training steps spent in the constant LR phase of the WSD scheduler. Used only when decay='wsd'.</li>
 <li><strong><code>learning_rate_scheduler.wsd_decay_fraction</code></strong> (default: <code>0.1</code>): Fraction of total training steps spent in the decay phase of the WSD scheduler. wsd_warmup_fraction + wsd_stable_fraction + wsd_decay_fraction should sum to 1. Used only when decay='wsd'.</li>
-<li><strong><code>epochs</code></strong> (default: <code>100</code>): </li>
-<li><strong><code>checkpoints_per_epoch</code></strong> (default: <code>0</code>): </li>
-<li><strong><code>train_steps</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>eval_steps</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>steps_per_checkpoint</code></strong> (default: <code>0</code>): </li>
-<li><strong><code>effective_batch_size</code></strong> (default: <code>auto</code>): </li>
 <li><strong><code>batch_size</code></strong> (default: <code>1</code>): The number of training examples utilized in one training step of the model. If <code>auto</code>, the batch size that maximized training throughput (samples / sec) will be used.</li>
-<li><strong><code>max_batch_size</code></strong> (default: <code>1099511627776</code>): </li>
-<li><strong><code>gradient_accumulation_steps</code></strong> (default: <code>auto</code>): </li>
 <li><strong><code>eval_batch_size</code></strong> (default: <code>2</code>): Size of batch to pass to the model for evaluation. If it is <code>0</code> or <code>None</code>, the same value of <code>batch_size</code> is used. This is useful to speedup evaluation with a much bigger batch size than training, if enough memory is available. If <code>auto</code>, the biggest batch size (power of 2) that can fit in memory will be used.</li>
-<li><strong><code>evaluate_training_set</code></strong> (default: <code>false</code>): </li>
 <li><strong><code>optimizer</code></strong> (default: <code>null</code>):  See <a href="#optimizer-parameters">Optimizer parameters</a> for details.</li>
-<li><strong><code>regularization_type</code></strong> (default: <code>l2</code>): </li>
-<li><strong><code>regularization_lambda</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>should_shuffle</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>increase_batch_size_on_plateau</code></strong> (default: <code>0</code>): </li>
-<li><strong><code>increase_batch_size_on_plateau_patience</code></strong> (default: <code>5</code>): </li>
-<li><strong><code>increase_batch_size_on_plateau_rate</code></strong> (default: <code>2.0</code>): </li>
-<li><strong><code>increase_batch_size_eval_metric</code></strong> (default: <code>loss</code>): </li>
-<li><strong><code>increase_batch_size_eval_split</code></strong> (default: <code>training</code>): </li>
 <li><strong><code>gradient_clipping</code></strong> (default: <code>null</code>): </li>
 <li><strong><code>gradient_clipping.clipglobalnorm</code></strong> (default: <code>0.5</code>): Maximum allowed norm of the gradients</li>
 <li><strong><code>gradient_clipping.clipnorm</code></strong> (default: <code>null</code>): Maximum allowed norm of the gradients</li>
 <li><strong><code>gradient_clipping.clipvalue</code></strong> (default: <code>null</code>): Maximum allowed value of the gradients</li>
-<li><strong><code>learning_rate_scaling</code></strong> (default: <code>linear</code>): </li>
-<li><strong><code>bucketing_field</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>use_mixed_precision</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>compile</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>enable_gradient_checkpointing</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>layers_to_freeze_regex</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>loss_balancing</code></strong> (default: <code>none</code>): </li>
-<li><strong><code>loss_balancing_alpha</code></strong> (default: <code>1.5</code>): </li>
-<li><strong><code>loss_balancing_lr</code></strong> (default: <code>0.01</code>): </li>
-<li><strong><code>loss_balancing_preference_vector</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>loss_balancing_tchebycheff_weight</code></strong> (default: <code>0.5</code>): </li>
-<li><strong><code>contrastive_pretrain_epochs</code></strong> (default: <code>0</code>): </li>
-<li><strong><code>contrastive_pretrain_temperature</code></strong> (default: <code>0.07</code>): </li>
-<li><strong><code>contrastive_pretrain_projection_dim</code></strong> (default: <code>128</code>): </li>
-<li><strong><code>contrastive_pretrain_learnable_temperature</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>modality_dropout</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>model_soup</code></strong> (default: <code>null</code>): </li>
-<li><strong><code>model_soup_top_k</code></strong> (default: <code>5</code>): </li>
+<li><strong><code>layers_to_freeze_regex</code></strong> (default: <code>null</code>): Freeze specific layers based on provided regex. Freezing specific layers can improve a  pretrained model's performance in a number of ways. At a basic level, freezing early layers can  prevent overfitting by retaining more general features (beneficial for small datasets). Also can  reduce computational resource use and lower overall training time due to less gradient calculations. </li>
+<li><strong><code>loss_balancing</code></strong> (default: <code>none</code>): Multi-task loss balancing strategy for models with multiple output features. 'none': static weighted sum (default). 'log_transform': log(1+loss) compression (DB-MTL). 'uncertainty': learnable homoscedastic uncertainty weighting (Kendall et al., CVPR 2018). 'famo': fast adaptive multitask optimization (Liu et al., NeurIPS 2023). 'gradnorm': gradient normalization (Chen et al., ICML 2018). 'nash_mtl': Nash bargaining solution for multi-task weighting (Navon et al., ICML 2022). 'pareto_mtl': Pareto-optimal multi-task learning with preference vectors (Lin et al., NeurIPS 2019). Options: <code>none</code>, <code>log_transform</code>, <code>uncertainty</code>, <code>famo</code>, <code>gradnorm</code>, <code>nash_mtl</code>, <code>pareto_mtl</code>.</li>
+<li><strong><code>loss_balancing_alpha</code></strong> (default: <code>1.5</code>): Asymmetry parameter for gradnorm and smoothing for famo loss balancing.</li>
+<li><strong><code>loss_balancing_lr</code></strong> (default: <code>0.01</code>): Learning rate for famo loss balancing weight updates.</li>
+<li><strong><code>loss_balancing_preference_vector</code></strong> (default: <code>null</code>): Preference vector used by <code>loss_balancing: pareto_mtl</code>. One entry per output feature (in the order they appear in <code>output_features</code>), non-negative, normalised internally to sum to 1. Training is steered toward the Pareto-optimal point where the task losses are inversely proportional to this vector. When null, a uniform preference is used.</li>
+<li><strong><code>loss_balancing_tchebycheff_weight</code></strong> (default: <code>0.5</code>): Mixing weight for <code>pareto_mtl</code> between the linear-scalarised term (weight = 1 - tchebycheff_weight) and the Tchebycheff max term (weight = tchebycheff_weight). Pure Tchebycheff (1.0) enforces exact preference adherence but is rough to train; pure linear (0.0) trains smoothly but diverges from the exact preference. Default 0.5 matches Mahapatra &amp; Rajan's 'mixed-exact' scalarisation (ICML 2020).</li>
+<li><strong><code>contrastive_pretrain_epochs</code></strong> (default: <code>0</code>): Number of epochs of contrastive pre-alignment between per-feature encoders to run before the main training loop. 0 disables pre-alignment (default). A brief warmup (1-3 epochs) is usually enough to pull encoder output spaces into alignment so the downstream combiner sees already-comparable representations. Inspired by CLIP-style alignment (Radford et al., ICML 2021) adapted to Ludwig's multi-encoder ECD architecture.</li>
+<li><strong><code>contrastive_pretrain_temperature</code></strong> (default: <code>0.07</code>): Initial InfoNCE temperature for contrastive pre-alignment. Lower values sharpen the softmax. 0.07 matches CLIP's initial value.</li>
+<li><strong><code>contrastive_pretrain_projection_dim</code></strong> (default: <code>128</code>): Width of the shared projection space used during contrastive pre-alignment. The per-feature projection heads are discarded after pre-alignment — only the updated encoder weights carry forward into the main training loop.</li>
+<li><strong><code>contrastive_pretrain_learnable_temperature</code></strong> (default: <code>true</code>): When True (default), the InfoNCE log-temperature is a trainable parameter following the CLIP convention. Set to False to fix the temperature at contrastive_pretrain_temperature throughout pre-alignment.</li>
+<li><strong><code>modality_dropout</code></strong> (default: <code>0.0</code>): Probability of dropping each input feature's encoder output during training. Dropped features are replaced with learnable missing-modality embeddings. Set to 0.0 to disable (default). Improves robustness to missing inputs at inference.</li>
+<li><strong><code>model_soup</code></strong> (default: <code>null</code>): Model soup strategy for averaging top-K checkpoint weights after training. 'uniform': average all top-K checkpoints. 'greedy': greedily add checkpoints that improve validation metric. None to disable (default). Options: <code>uniform</code>, <code>greedy</code>, <code>null</code>.</li>
+<li><strong><code>model_soup_top_k</code></strong> (default: <code>5</code>): Number of top checkpoints to keep for model soup.</li>
 <li><strong><code>base_learning_rate</code></strong> (default: <code>0.0</code>): Base learning rate used for training in the LLM trainer.</li>
 <li><strong><code>packing</code></strong> (default: <code>false</code>): Enable sequence packing for LLM training. Packs multiple short sequences into a single batch entry with block-diagonal attention masks to prevent cross-sequence attention. Typically provides 2-4x training throughput improvement by eliminating wasted computation on pad tokens.</li>
 <li><strong><code>packing_max_sequences_per_pack</code></strong> (default: <code>8</code>): Maximum number of sequences to pack into a single batch entry.</li>
@@ -7037,10 +7081,10 @@ Other optimizer specific parameters, shown with their Ludwig default settings, f
 <span class="w">    </span><span class="nt">percentile_clipping</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
 </code></pre></div>
 <ul>
-<li><strong><code>momentum</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>dampening</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>nesterov</code></strong> (default: <code>false</code>): </li>
+<li><strong><code>momentum</code></strong> (default: <code>0.0</code>): Momentum factor.</li>
+<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): Weight decay ($L2$ penalty).</li>
+<li><strong><code>dampening</code></strong> (default: <code>0.0</code>): Dampening for momentum.</li>
+<li><strong><code>nesterov</code></strong> (default: <code>false</code>): Enables Nesterov momentum.</li>
 <li><strong><code>block_wise</code></strong> (default: <code>false</code>): Whether to use block wise update.</li>
 <li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): Percentile clipping.</li>
 </ul>
@@ -7091,10 +7135,10 @@ Other optimizer specific parameters, shown with their Ludwig default settings, f
 <span class="w">    </span><span class="nt">percentile_clipping</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
 </code></pre></div>
 <ul>
-<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): </li>
-<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): </li>
-<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>amsgrad</code></strong> (default: <code>false</code>): </li>
+<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): Coefficients used for computing running averages of gradient and its square.</li>
+<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): Term added to the denominator to improve numerical stability.</li>
+<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): Weight decay (L2 penalty).</li>
+<li><strong><code>amsgrad</code></strong> (default: <code>false</code>): Whether to use the AMSGrad variant of this algorithm from the paper 'On the Convergence of Adam and Beyond'.</li>
 <li><strong><code>block_wise</code></strong> (default: <code>true</code>): Whether to use block wise update.</li>
 <li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): Percentile clipping.</li>
 </ul>
@@ -7111,12 +7155,12 @@ Other optimizer specific parameters, shown with their Ludwig default settings, f
 <span class="w">    </span><span class="nt">percentile_clipping</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
 </code></pre></div>
 <ul>
-<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): </li>
-<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): </li>
-<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>amsgrad</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>block_wise</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): </li>
+<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): Coefficients used for computing running averages of gradient and its square.</li>
+<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): Term added to the denominator to improve numerical stability.</li>
+<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): Weight decay (L2 penalty).</li>
+<li><strong><code>amsgrad</code></strong> (default: <code>false</code>): Whether to use the AMSGrad variant of this algorithm from the paper 'On the Convergence of Adam and Beyond'.</li>
+<li><strong><code>block_wise</code></strong> (default: <code>true</code>): Whether to use block wise update.</li>
+<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): Percentile clipping.</li>
 </ul>
 <h4 id="paged_adam_8bit">paged_adam_8bit<a class="headerlink" href="#paged_adam_8bit" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="nt">optimizer</span><span class="p">:</span>
@@ -7131,12 +7175,12 @@ Other optimizer specific parameters, shown with their Ludwig default settings, f
 <span class="w">    </span><span class="nt">percentile_clipping</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
 </code></pre></div>
 <ul>
-<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): </li>
-<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): </li>
-<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>amsgrad</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>block_wise</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): </li>
+<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): Coefficients used for computing running averages of gradient and its square.</li>
+<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): Term added to the denominator to improve numerical stability.</li>
+<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): Weight decay (L2 penalty).</li>
+<li><strong><code>amsgrad</code></strong> (default: <code>false</code>): Whether to use the AMSGrad variant of this algorithm from the paper 'On the Convergence of Adam and Beyond'.</li>
+<li><strong><code>block_wise</code></strong> (default: <code>true</code>): Whether to use block wise update.</li>
+<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): Percentile clipping.</li>
 </ul>
 <h4 id="adamw">adamw<a class="headerlink" href="#adamw" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="nt">optimizer</span><span class="p">:</span>
@@ -7167,10 +7211,10 @@ Other optimizer specific parameters, shown with their Ludwig default settings, f
 <span class="w">    </span><span class="nt">percentile_clipping</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
 </code></pre></div>
 <ul>
-<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): </li>
-<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): </li>
-<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>amsgrad</code></strong> (default: <code>false</code>): </li>
+<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): Coefficients used for computing running averages of gradient and its square.</li>
+<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): Term added to the denominator to improve numerical stability.</li>
+<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): Weight decay ($L2$ penalty).</li>
+<li><strong><code>amsgrad</code></strong> (default: <code>false</code>): Whether to use the AMSGrad variant of this algorithm from the paper 'On the Convergence of Adam and Beyond'. </li>
 <li><strong><code>block_wise</code></strong> (default: <code>true</code>): Whether to use block wise update.</li>
 <li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): Percentile clipping.</li>
 </ul>
@@ -7187,12 +7231,12 @@ Other optimizer specific parameters, shown with their Ludwig default settings, f
 <span class="w">    </span><span class="nt">percentile_clipping</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
 </code></pre></div>
 <ul>
-<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): </li>
-<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): </li>
-<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>amsgrad</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>block_wise</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): </li>
+<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): Coefficients used for computing running averages of gradient and its square.</li>
+<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): Term added to the denominator to improve numerical stability.</li>
+<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): Weight decay ($L2$ penalty).</li>
+<li><strong><code>amsgrad</code></strong> (default: <code>false</code>): Whether to use the AMSGrad variant of this algorithm from the paper 'On the Convergence of Adam and Beyond'. </li>
+<li><strong><code>block_wise</code></strong> (default: <code>true</code>): Whether to use block wise update.</li>
+<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): Percentile clipping.</li>
 </ul>
 <h4 id="paged_adamw_8bit">paged_adamw_8bit<a class="headerlink" href="#paged_adamw_8bit" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="nt">optimizer</span><span class="p">:</span>
@@ -7207,12 +7251,12 @@ Other optimizer specific parameters, shown with their Ludwig default settings, f
 <span class="w">    </span><span class="nt">percentile_clipping</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
 </code></pre></div>
 <ul>
-<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): </li>
-<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): </li>
-<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>amsgrad</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>block_wise</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): </li>
+<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): Coefficients used for computing running averages of gradient and its square.</li>
+<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): Term added to the denominator to improve numerical stability.</li>
+<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): Weight decay ($L2$ penalty).</li>
+<li><strong><code>amsgrad</code></strong> (default: <code>false</code>): Whether to use the AMSGrad variant of this algorithm from the paper 'On the Convergence of Adam and Beyond'. </li>
+<li><strong><code>block_wise</code></strong> (default: <code>true</code>): Whether to use block wise update.</li>
+<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): Percentile clipping.</li>
 </ul>
 <h4 id="adadelta">adadelta<a class="headerlink" href="#adadelta" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="nt">optimizer</span><span class="p">:</span>
@@ -7252,9 +7296,9 @@ Other optimizer specific parameters, shown with their Ludwig default settings, f
 </code></pre></div>
 <ul>
 <li><strong><code>initial_accumulator_value</code></strong> (default: <code>0</code>): </li>
-<li><strong><code>lr_decay</code></strong> (default: <code>0</code>): </li>
-<li><strong><code>weight_decay</code></strong> (default: <code>0</code>): </li>
-<li><strong><code>eps</code></strong> (default: <code>1e-10</code>): </li>
+<li><strong><code>lr_decay</code></strong> (default: <code>0</code>): Learning rate decay.</li>
+<li><strong><code>weight_decay</code></strong> (default: <code>0</code>): Weight decay ($L2$ penalty).</li>
+<li><strong><code>eps</code></strong> (default: <code>1e-10</code>): Term added to the denominator to improve numerical stability.</li>
 <li><strong><code>block_wise</code></strong> (default: <code>true</code>): Whether to use block wise update.</li>
 <li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): Percentile clipping.</li>
 </ul>
@@ -7316,11 +7360,11 @@ Other optimizer specific parameters, shown with their Ludwig default settings, f
 <span class="w">    </span><span class="nt">percentile_clipping</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
 </code></pre></div>
 <ul>
-<li><strong><code>momentum</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>alpha</code></strong> (default: <code>0.99</code>): </li>
-<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): </li>
-<li><strong><code>centered</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): </li>
+<li><strong><code>momentum</code></strong> (default: <code>0.0</code>): Momentum factor.</li>
+<li><strong><code>alpha</code></strong> (default: <code>0.99</code>): Smoothing constant.</li>
+<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): Term added to the denominator to improve numerical stability.</li>
+<li><strong><code>centered</code></strong> (default: <code>false</code>): If True, computes the centered RMSProp, and the gradient is normalized by an estimation of its variance.</li>
+<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): Weight decay ($L2$ penalty).</li>
 <li><strong><code>block_wise</code></strong> (default: <code>true</code>): Whether to use block wise update.</li>
 <li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): Percentile clipping.</li>
 </ul>
@@ -7353,27 +7397,27 @@ Other optimizer specific parameters, shown with their Ludwig default settings, f
 <h4 id="lamb_8bit">lamb_8bit<a class="headerlink" href="#lamb_8bit" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="nt">optimizer</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">lamb_8bit</span>
-<span class="w">    </span><span class="nt">bias_correction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">betas</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.9</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.999</span>
 <span class="w">    </span><span class="nt">eps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-08</span>
 <span class="w">    </span><span class="nt">weight_decay</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">    </span><span class="nt">amsgrad</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">bias_correction</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adam_w_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">percentile_clipping</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
 <span class="w">    </span><span class="nt">block_wise</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">max_unorm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
 </code></pre></div>
 <ul>
+<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): Coefficients used for computing running averages of gradient and its square.</li>
+<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): Term added to the denominator to improve numerical stability.</li>
+<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): Weight decay (L2 penalty).</li>
+<li><strong><code>amsgrad</code></strong> (default: <code>false</code>): Whether to use the AMSGrad variant of this algorithm from the paper 'On the Convergence of Adam and Beyond'.</li>
 <li><strong><code>bias_correction</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): </li>
-<li><strong><code>eps</code></strong> (default: <code>1e-08</code>): </li>
-<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>amsgrad</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>adam_w_mode</code></strong> (default: <code>true</code>): </li>
-<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): </li>
-<li><strong><code>block_wise</code></strong> (default: <code>false</code>): </li>
+<li><strong><code>adam_w_mode</code></strong> (default: <code>true</code>): Whether to use the AdamW mode of this algorithm from the paper 'Decoupled Weight Decay Regularization'.</li>
+<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): Percentile clipping.</li>
+<li><strong><code>block_wise</code></strong> (default: <code>false</code>): Whether to use block wise update.</li>
 <li><strong><code>max_unorm</code></strong> (default: <code>1.0</code>): </li>
 </ul>
 <h4 id="lars">lars<a class="headerlink" href="#lars" title="Permanent link">&para;</a></h4>
@@ -7405,11 +7449,11 @@ Other optimizer specific parameters, shown with their Ludwig default settings, f
 <span class="w">    </span><span class="nt">max_unorm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
 </code></pre></div>
 <ul>
-<li><strong><code>momentum</code></strong> (default: <code>0.9</code>): </li>
-<li><strong><code>dampening</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>nesterov</code></strong> (default: <code>false</code>): </li>
-<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): </li>
+<li><strong><code>momentum</code></strong> (default: <code>0.9</code>): Momentum factor.</li>
+<li><strong><code>dampening</code></strong> (default: <code>0.0</code>): Dampening for momentum.</li>
+<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): Weight decay (L2 penalty).</li>
+<li><strong><code>nesterov</code></strong> (default: <code>false</code>): Enables Nesterov momentum.</li>
+<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): Percentile clipping.</li>
 <li><strong><code>max_unorm</code></strong> (default: <code>1.0</code>): </li>
 </ul>
 <h4 id="lion">lion<a class="headerlink" href="#lion" title="Permanent link">&para;</a></h4>
@@ -7439,10 +7483,10 @@ Other optimizer specific parameters, shown with their Ludwig default settings, f
 <span class="w">    </span><span class="nt">block_wise</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 <ul>
-<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): </li>
-<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): </li>
-<li><strong><code>block_wise</code></strong> (default: <code>true</code>): </li>
+<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): Coefficients used for computing running averages of gradient and its square.</li>
+<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): Weight decay (L2 penalty).</li>
+<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): Percentile clipping.</li>
+<li><strong><code>block_wise</code></strong> (default: <code>true</code>): Whether to use block wise update.</li>
 </ul>
 <h4 id="paged_lion">paged_lion<a class="headerlink" href="#paged_lion" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="nt">optimizer</span><span class="p">:</span>
@@ -7455,10 +7499,10 @@ Other optimizer specific parameters, shown with their Ludwig default settings, f
 <span class="w">    </span><span class="nt">block_wise</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 <ul>
-<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): </li>
-<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): </li>
-<li><strong><code>block_wise</code></strong> (default: <code>true</code>): </li>
+<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): Coefficients used for computing running averages of gradient and its square.</li>
+<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): Weight decay (L2 penalty).</li>
+<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): Percentile clipping.</li>
+<li><strong><code>block_wise</code></strong> (default: <code>true</code>): Whether to use block wise update.</li>
 </ul>
 <h4 id="paged_lion_8bit">paged_lion_8bit<a class="headerlink" href="#paged_lion_8bit" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="nt">optimizer</span><span class="p">:</span>
@@ -7471,10 +7515,10 @@ Other optimizer specific parameters, shown with their Ludwig default settings, f
 <span class="w">    </span><span class="nt">block_wise</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 <ul>
-<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): </li>
-<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): </li>
-<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): </li>
-<li><strong><code>block_wise</code></strong> (default: <code>true</code>): </li>
+<li><strong><code>betas</code></strong> (default: <code>[0.9, 0.999]</code>): Coefficients used for computing running averages of gradient and its square.</li>
+<li><strong><code>weight_decay</code></strong> (default: <code>0.0</code>): Weight decay (L2 penalty).</li>
+<li><strong><code>percentile_clipping</code></strong> (default: <code>100</code>): Percentile clipping.</li>
+<li><strong><code>block_wise</code></strong> (default: <code>true</code>): Whether to use block wise update.</li>
 </ul>
 <h4 id="radam">radam<a class="headerlink" href="#radam" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="nt">optimizer</span><span class="p">:</span>
@@ -7712,6 +7756,9 @@ output feature accuracy like so:</p>
 <span class="w">    </span><span class="nt">validation_field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">recommended</span>
 <span class="w">    </span><span class="nt">validation_metric</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">accuracy</span>
 </code></pre></div>
+<p>A metric that is not a number (NaN) is never the best one. This happens if it cannot be computed on the validation set,
+for example <code>roc_auc</code> if all examples have the same class. If it never has a value, the last model is kept and early
+stopping does not apply.</p>
 <h3 id="disabling-early-stopping">Disabling early stopping<a class="headerlink" href="#disabling-early-stopping" title="Permanent link">&para;</a></h3>
 <p><code>trainer.early_stop</code> can be set to <code>-1</code>, which disables early stopping entirely.</p>
 <h2 id="checkpoint-evaluation-frequency">Checkpoint-evaluation frequency<a class="headerlink" href="#checkpoint-evaluation-frequency" title="Permanent link">&para;</a></h2>
@@ -7761,8 +7808,30 @@ indicate model performance.</p>
 <p>Users training on GPUs can often increase training throughput by increasing
 the <code>batch_size</code> so that more examples are computed every training step. Set
 <code>batch_size</code> to <code>auto</code> to use the largest batch size that can fit in memory.</p>
+<h3 id="start-and-end-tokens-of-the-response">Start and end tokens of the response<a class="headerlink" href="#start-and-end-tokens-of-the-response" title="Permanent link">&para;</a></h3>
+<p>During fine-tuning, the model sees the prompt, the response and one end token. Tokenizers such as those of Llama add a start
+token to every text. Since Ludwig 0.18.3, only the prompt has it. Earlier versions also put one between the prompt and the
+response, so models learned to generate it first.</p>
+<p>Predictions of models trained with an earlier version do not change. Their <code>loss</code> and <code>perplexity</code> do, and Ludwig warns
+about it when they are loaded. Train such a model again for the best result.</p>
+<h3 id="pack-short-sequences-together">Pack short sequences together<a class="headerlink" href="#pack-short-sequences-together" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:1"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">LLM</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block"></div>
+</div>
+</div>
+<div class="highlight"><pre><span></span><code><span class="nt">trainer</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">finetune</span>
+<span class="w">    </span><span class="nt">packing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">packing_max_sequences_per_pack</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
+</code></pre></div>
+<p>By default, every example of a batch is padded to the length of the longest one. With <code>packing</code>, short examples share a row
+instead, which saves the computation on padding when the lengths differ a lot. The model does not see the other examples
+of its row, so training gives the same result.</p>
+<p>Packing requires Ludwig 0.18.3 (earlier versions ignore the option) and the <code>finetune</code> trainer. Models that cannot keep the
+examples of a row apart, such as those with recurrent layers, are refused with an error before the first training step.</p>
 <h3 id="use-mixed-precision">Use mixed precision<a class="headerlink" href="#use-mixed-precision" title="Permanent link">&para;</a></h3>
-<div class="tabbed-set tabbed-alternate" data-tabs="7:1"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">ECD / LLM</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:1"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">ECD / LLM</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block"></div>
 </div>
@@ -7777,7 +7846,7 @@ a pretrained model like a HuggingFace transformer. See blog <a href="https://pyt
 <p>When training models with multiple output features, the default behavior is to sum each feature's loss
 with a static weight. The <code>loss_balancing</code> parameter enables adaptive strategies that automatically
 balance task losses during training.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="8:1"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">ECD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:1"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">ECD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nt">trainer</span><span class="p">:</span>
@@ -7797,7 +7866,7 @@ balance task losses during training.</p>
 <h3 id="modality-dropout">Modality Dropout<a class="headerlink" href="#modality-dropout" title="Permanent link">&para;</a></h3>
 <p>During training, randomly replaces input feature encoder outputs with learnable "missing modality" embeddings.
 This improves robustness when some inputs may be missing at inference time.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="9:1"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">ECD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:1"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">ECD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nt">trainer</span><span class="p">:</span>
@@ -7809,7 +7878,7 @@ This improves robustness when some inputs may be missing at inference time.</p>
 <h3 id="model-soup">Model Soup<a class="headerlink" href="#model-soup" title="Permanent link">&para;</a></h3>
 <p>Averages the weights of the top-K checkpoints saved during training for better generalization at
 zero inference cost (Wortsman et al., ICML 2022).</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="10:1"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">ECD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:1"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">ECD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nt">trainer</span><span class="p">:</span>

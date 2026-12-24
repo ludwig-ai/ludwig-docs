@@ -1881,10 +1881,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#features" class="md-nav__link">
+  <a href="#json-server" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Features
+        JSON server
       
     </span>
   </a>
@@ -1892,10 +1892,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#python-api" class="md-nav__link">
+  <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Python API
+        Limits
       
     </span>
   </a>
@@ -5597,10 +5597,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#features" class="md-nav__link">
+  <a href="#json-server" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Features
+        JSON server
       
     </span>
   </a>
@@ -5608,10 +5608,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#python-api" class="md-nav__link">
+  <a href="#limits" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Python API
+        Limits
       
     </span>
   </a>
@@ -5834,7 +5834,8 @@
   <h1>Serving</h1>
 
 <h2 id="serving-ludwig-models">Serving Ludwig Models<a class="headerlink" href="#serving-ludwig-models" title="Permanent link">&para;</a></h2>
-<p>Ludwig provides two serving options: a general-purpose REST API for ECD models and an OpenAI-compatible server for LLMs.</p>
+<p>Ludwig provides two REST servers for ECD models, one that reads forms with file uploads and one that reads JSON, and an
+OpenAI-compatible server for LLMs. Models can also be deployed with <a href="#ray-serve">Ray Serve</a> and <a href="#kserve">KServe</a>.</p>
 <h3 id="rest-api-server">REST API Server<a class="headerlink" href="#rest-api-server" title="Permanent link">&para;</a></h3>
 <h4 id="starting-the-server">Starting the server<a class="headerlink" href="#starting-the-server" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>serve<span class="w"> </span>--model_path<span class="o">=</span>/path/to/model
@@ -5855,11 +5856,6 @@
 <td>Health check</td>
 </tr>
 <tr>
-<td><code>/info</code></td>
-<td>GET</td>
-<td>Model metadata (input/output features, model type)</td>
-</tr>
-<tr>
 <td><code>/predict</code></td>
 <td>POST</td>
 <td>Single-record prediction</td>
@@ -5877,10 +5873,11 @@
 </tbody>
 </table>
 <h4 id="single-prediction">Single prediction<a class="headerlink" href="#single-prediction" title="Permanent link">&para;</a></h4>
-<p>Send a JSON body with feature values:</p>
+<p>Send a form with a field for each input feature. Image and audio features need the file itself, with <code>@</code>:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://0.0.0.0:8000/predict<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"text_feature": "words to predict", "number_feature": 42}'</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s2">"text_feature=words to predict"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s2">"number_feature=42"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s2">"image_feature=@photo.jpg"</span>
 </code></pre></div>
 <p>Response:
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
@@ -5891,32 +5888,129 @@
 <span class="p">}</span>
 </code></pre></div></p>
 <h4 id="batch-prediction">Batch prediction<a class="headerlink" href="#batch-prediction" title="Permanent link">&para;</a></h4>
-<p>Send a JSON array:</p>
+<p>Send the rows as JSON in the field <code>dataset</code>. Image and audio columns hold the names of files that are uploaded in the
+same request:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://0.0.0.0:8000/batch_predict<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">'[{"text": "first example"}, {"text": "second example"}]'</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s1">'dataset={"columns": ["text_feature", "image_feature"], "data": [["first", "a.jpg"], ["second", "b.jpg"]]}'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s2">"file=@a.jpg"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s2">"file=@b.jpg"</span>
 </code></pre></div>
-<h4 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h4>
-<ul>
-<li><strong>Auto-generated Pydantic schemas</strong> from model config for request/response validation</li>
-<li><strong>Prometheus metrics</strong> at <code>/metrics</code> with request count and latency histograms</li>
-<li><strong>Structured logging</strong> of every request (method, path, status, duration, client)</li>
-<li><strong>Configurable timeout</strong> for long predictions (returns HTTP 504 on timeout)</li>
-<li><strong>Model hot-swap</strong> via dependency injection</li>
-</ul>
-<h4 id="python-api">Python API<a class="headerlink" href="#python-api" title="Permanent link">&para;</a></h4>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.serve_v2</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_app</span>
+<h4 id="json-server">JSON server<a class="headerlink" href="#json-server" title="Permanent link">&para;</a></h4>
+<p><code>ludwig.serve_v2</code> has an application that reads JSON bodies. It does not support image and audio inputs. In addition to the
+endpoints above, it describes the features of the model at <code>/info</code>, and it logs every request with its method, path,
+status, duration and client.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">uvicorn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.serve_v2</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_app</span>
 
 <span class="n">app</span> <span class="o">=</span> <span class="n">create_app</span><span class="p">(</span>
     <span class="n">model_path</span><span class="o">=</span><span class="s2">"path/to/model"</span><span class="p">,</span>
     <span class="n">allowed_origins</span><span class="o">=</span><span class="p">[</span><span class="s2">"*"</span><span class="p">],</span>
     <span class="n">prediction_timeout</span><span class="o">=</span><span class="mf">300.0</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="c1"># Use with uvicorn, gunicorn, or any ASGI server</span>
+<span class="n">uvicorn</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="s2">"0.0.0.0"</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">8000</span><span class="p">)</span>
 </code></pre></div>
-<p>The same timeout is exposed as the <code>--prediction_timeout</code> flag on <code>ludwig serve</code>. Requests
-that exceed the timeout return HTTP 504 and are emitted through the structured-logging
-middleware so they can be aggregated by downstream log collectors.</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://0.0.0.0:8000/predict<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"text_feature": "words to predict", "number_feature": 42}'</span>
+
+curl<span class="w"> </span>http://0.0.0.0:8000/batch_predict<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'[{"text_feature": "first", "number_feature": 1}, {"text_feature": "second", "number_feature": 2}]'</span>
+</code></pre></div>
+<h4 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h4>
+<p>Since Ludwig 0.18.3, all servers refuse work that would use up the resources of the machine:</p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size of a request</td>
+<td>64 MiB</td>
+<td>413</td>
+</tr>
+<tr>
+<td>Rows of a batch</td>
+<td>256, or <code>--max_batch_rows</code> of <code>ludwig serve</code></td>
+<td>413, or 400 with KServe</td>
+</tr>
+<tr>
+<td>Columns of a batch besides the inputs of the model</td>
+<td>1000</td>
+<td>413</td>
+</tr>
+<tr>
+<td>Time to receive a request</td>
+<td>30 seconds</td>
+<td>408</td>
+</tr>
+<tr>
+<td>Incomplete requests over 1 MiB, together</td>
+<td>256 MiB</td>
+<td>503</td>
+</tr>
+<tr>
+<td>Predictions at the same time, per process or replica</td>
+<td>2</td>
+<td>503</td>
+</tr>
+<tr>
+<td>Duration of a prediction</td>
+<td>30 seconds, or <code>--prediction_timeout</code> of <code>ludwig serve</code></td>
+<td>504</td>
+</tr>
+</tbody>
+</table>
+<p>A prediction that timed out cannot be interrupted, so it counts as running until it ends. Ray Serve queues up to 100
+requests before it answers with 503. Split larger datasets into several requests, or use <code>ludwig predict</code>. Calls through a
+Ray Serve handle (<code>handle.predict.remote(...)</code>) are not limited in size or duration.</p>
+<p>Uploads to <code>ludwig serve</code> have further limits. Images and audio count once for each row that uses them:</p>
+<table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size of a file</td>
+<td>16 MiB</td>
+</tr>
+<tr>
+<td>Pixels of an image, and of all images of a request</td>
+<td>16 million, 32 million</td>
+</tr>
+<tr>
+<td>Length of an audio file, and of all audio of a request</td>
+<td>10 minutes, 1 hour</td>
+</tr>
+<tr>
+<td>Samples of all audio of a request, over all channels</td>
+<td>64 million</td>
+</tr>
+<tr>
+<td>Image formats</td>
+<td>JPEG, also with embedded previews, and PNG, GIF and WebP with a single frame</td>
+</tr>
+<tr>
+<td>Audio formats</td>
+<td>WAV, MP3, FLAC, Ogg, AIFF, AAC, M4A, WebM, AU, CAF, WMA, Wave64, AC-3, TTA, VOC, WavPack, AMR and MPEG-TS</td>
+</tr>
+<tr>
+<td>Sampling rate</td>
+<td>4 to 384 kHz</td>
+</tr>
+</tbody>
+</table>
+<p>If a feature has <code>sampling_rate_in_hz</code>, files with an unusual sampling rate, such as 47,999 Hz, can be refused, because
+the conversion takes too much work. A model that uses the same column as image or audio and as another type cannot be
+served.</p>
+<p>The servers do not authenticate clients. Put a gateway that does in front of a server that others can reach.</p>
 <h3 id="llm-serving-with-vllm">LLM Serving with vLLM<a class="headerlink" href="#llm-serving-with-vllm" title="Permanent link">&para;</a></h3>
 <p>For LLM models, Ludwig provides an OpenAI-compatible serving backend powered by vLLM with PagedAttention and continuous batching.</p>
 <h4 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h4>
@@ -5993,6 +6087,9 @@ curl<span class="w"> </span>http://localhost:8000/v1/models
 </tr>
 </tbody>
 </table>
+<p>Requests can have up to 64 MiB and 256 prompts. Generations take turns: up to 32 requests are accepted at the same time,
+and others get status 503. A generation that takes longer than <code>generation_timeout</code>, by default 600 seconds, gets status
+504.</p>
 <h4 id="using-with-openai-python-client">Using with OpenAI Python client<a class="headerlink" href="#using-with-openai-python-client" title="Permanent link">&para;</a></h4>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">openai</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAI</span>
 
@@ -6063,6 +6160,8 @@ the Open Inference Protocol v2. Use this for cloud/Kubernetes production deploym
 <span class="s1">    ]</span>
 <span class="s1">  }'</span>
 </code></pre></div>
+<p>The endpoint <code>/v1/models/sentiment:predict</code> accepts <code>{"instances": [{"text": "I love this!"}]}</code>. Image and audio inputs are
+not supported.</p>
 <p>For full deployment examples (autoscaling, A/B testing, Kubernetes manifests) see the
 <a href="../../examples/ray_serve/">Ray Serve and KServe example</a>.</p>
 <hr />
@@ -6080,7 +6179,7 @@ the Open Inference Protocol v2. Use this for cloud/Kubernetes production deploym
 <tr>
 <td><code>ludwig serve</code> (FastAPI)</td>
 <td>Single process</td>
-<td>REST JSON</td>
+<td>REST forms with uploads</td>
 <td>Development, simple APIs</td>
 </tr>
 <tr>
@@ -6096,7 +6195,7 @@ the Open Inference Protocol v2. Use this for cloud/Kubernetes production deploym
 <td>Enterprise Kubernetes</td>
 </tr>
 <tr>
-<td><code>ludwig serve</code> (vLLM)</td>
+<td><code>ludwig.serve_vllm</code></td>
 <td>GPU-optimized</td>
 <td>OpenAI-compatible</td>
 <td>LLM serving</td>

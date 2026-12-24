@@ -136,8 +136,7 @@ graph LR
 { data-search-exclude }
 
 Category features can be used when a multi-class classification needs to be performed.
-There is only one decoder available for category features: a (potentially empty) stack of fully connected layers,
-followed by a projection into a vector of size of the number of available classes, followed by a softmax.
+The [decoders](#decoders) are a (potentially empty) stack of fully connected layers, followed by a projection into a vector of size of the number of available classes, followed by a softmax.
 
 Example category output feature using default parameters:
 
@@ -173,8 +172,8 @@ output probabilities closer to true likelihoods.
 but a matrix or a higher order tensor, on the first dimension (second if you count the batch dimension). Available
 values are: `sum`, `mean` or `avg`, `max`, `concat` (concatenates along the first dimension), `last` (returns the last
 vector of the first dimension).
-- **`loss`** (default `{type: softmax_cross_entropy}`): is a dictionary containing a loss `type`. `softmax_cross_entropy` is
-the only supported loss type for category output features. See [Loss](#loss) for details.
+- **`loss`** (default `{type: softmax_cross_entropy}`): is a dictionary containing a loss `type`. The default is
+`softmax_cross_entropy`. Use `corn` for classes with an order. See [Loss](#loss) for all types.
 - **`top_k`** (default `3`): determines the parameter `k`, the number of categories to consider when computing the `top_k`
 measure. It computes accuracy but considering as a match if the true category appears in the first `k` predicted
 categories ranked by decoder's confidence.
@@ -232,7 +231,16 @@ decoder:
 ```
 
 Temperature scaling is run automatically at the end of training using the validation split.
-The learned temperature is serialized with the model and applied at inference.
+The learned temperature is serialized with the model and applied at inference. It is the same as `calibration: true` of
+the output feature.
+
+!!! note "Ludwig 0.18.4 or later"
+
+    Earlier versions ignored `calibration` in the decoder, and did not save the temperature of models that were trained on
+    a GPU.
+
+`mc_dropout_samples` estimates the uncertainty of each prediction. See
+[Uncertainty](../../user_guide/uncertainty.md#mc-dropout).
 
 ### Monte Carlo dropout uncertainty
 
@@ -295,8 +303,8 @@ parseable as JSON arrays of floats whose length equals the number of classes.
 output_features:
   - name: label_distribution
     type: category_distribution
-    vocab: [class_a, class_b, class_c]
     preprocessing:
+      vocab: [class_a, class_b, class_c]
       missing_value_strategy: drop_row
     decoder:
       type: classifier
@@ -308,7 +316,7 @@ output_features:
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `vocab` | list[str] | Ordered list of class names.  **Required** — `category_distribution` has no way to infer the vocabulary from the soft-label vectors. |
+| `preprocessing.vocab` | list[str] | Ordered list of class names.  **Required** — `category_distribution` has no way to infer the vocabulary from the soft-label vectors. |
 
 ### Preprocessing
 

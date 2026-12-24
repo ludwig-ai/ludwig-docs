@@ -285,20 +285,18 @@ Available `audio_feature` types:
 | ------- | ----------- | ----------- |
 | `stacked_cnn` | 1-D CNNs over time frames | Fast baseline, works well with mel-spectrogram |
 | `rnn` | Bidirectional LSTM | Good for variable-length sequences |
-| `transformer` | Self-attention over frames | Best accuracy when data is sufficient |
+| `wav2vec2`, `hubert`, `whisper` | Pretrained on speech | Best accuracy, also with little data. Need a GPU for fine-tuning |
 | `parallel_cnn` | Multiple CNN filter sizes in parallel | Captures multi-scale temporal patterns |
 
-For small datasets like EMO-DB, `stacked_cnn` is a practical choice. For larger datasets, consider the `transformer` encoder:
+For small datasets like EMO-DB, `stacked_cnn` is a practical choice. For better accuracy, use a pretrained encoder:
 
 ```yaml
 input_features:
   - name: audio
     type: audio
     encoder:
-      type: transformer
-      num_heads: 4
-      num_layers: 2
-      hidden_size: 256
+      type: wav2vec2
+      trainable: true
 ```
 
 ### Using Additional Speaker Features

@@ -348,10 +348,10 @@ reduce_input: null
 dependencies: []
 reduce_dependencies: sum
 loss:
-    type: softmax_cross_entropy
+    type: sequence_softmax_cross_entropy
     confidence_penalty: 0
     robust_lambda: 0
-    class_weights: 1
+    class_weights: null
     class_similarities_temperature: 0
 decoder:
     type: generator
@@ -368,9 +368,8 @@ tensor, on the first dimension (second if you count the batch dimension). Availa
 but a matrix or a higher order tensor, on the first dimension (second if you count the batch dimension). Available
 values are: `sum`, `mean` or `avg`, `max`, `concat` (concatenates along the sequence dimension), `last` (returns the
 last vector of the sequence dimension).
-- **`loss`** (default `{type: softmax_cross_entropy, class_similarities_temperature: 0, class_weights: 1,
-confidence_penalty: 0, robust_lambda: 0}`): is a dictionary containing a loss `type`. The only available
-loss `type` for sequences is `softmax_cross_entropy`. See [Loss](#loss) for details.
+- **`loss`** (default `{type: sequence_softmax_cross_entropy}`): is a dictionary containing a loss `type`. Others are
+`next_token_softmax_cross_entropy`, `sparsemax` and `entmax15`. See [Loss](#loss) for details.
 - **`decoder`** (default: `{"type": "generator"}`): Decoder for the desired task. Options: `generator`, `transformer_generator`, `tagger`. See [Decoder](#decoders) for details.
 
 Decoder type and decoder parameters can also be defined once and applied to all sequence output features using the [Type-Global Decoder](../defaults.md#type-global-decoder) section. Loss and loss related parameters can also be defined once in the same way.

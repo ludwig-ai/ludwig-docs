@@ -27,7 +27,7 @@ calibrated_logit = logit / T
 - **T < 1**: sharpens the distribution
 - **T = 1**: no change
 
-Temperature scaling **never changes argmax predictions** — accuracy is identical to the uncalibrated model. It only adjusts the probability values.
+Temperature scaling **never changes argmax predictions** — accuracy is identical to the uncalibrated model. (Binary predictions with a `threshold` other than 0.5 can change.) It only adjusts the probability values.
 
 ### When to use it
 
@@ -40,7 +40,11 @@ Use temperature scaling when:
 
 ### Configuration
 
-Temperature scaling is enabled by setting `calibration: temperature_scaling` in the decoder configuration. It is currently supported by the `classifier` and `mlp_classifier` decoders (category and binary output features).
+Temperature scaling is enabled by setting `calibration: temperature_scaling` in the decoder configuration. Category output features support it with the `classifier` and `mlp_classifier` decoders, and binary output features with `mlp_classifier`. For other decoders, set `calibration: true` in the output feature.
+
+!!! note "Ludwig 0.18.4 or later"
+
+    Earlier versions ignored `calibration` and `mc_dropout_samples` in the decoder, and did not save the calibration of models that were trained on a GPU.
 
 ```yaml
 output_features:
@@ -115,8 +119,8 @@ calibrated = LudwigModel(config=calibrated_config)
 calibrated.train(dataset=df)
 
 # Accuracy is the same; ECE should be lower
-_, baseline_preds, _ = baseline.predict(dataset=df)
-_, calibrated_preds, _ = calibrated.predict(dataset=df)
+baseline_preds, _ = baseline.predict(dataset=df)
+calibrated_preds, _ = calibrated.predict(dataset=df)
 ```
 
 ---
@@ -125,7 +129,7 @@ _, calibrated_preds, _ = calibrated.predict(dataset=df)
 
 ### What it is
 
-MC Dropout (Gal & Ghahramani, ICML 2016) reinterprets standard dropout as approximate Bayesian inference. At inference time, instead of disabling dropout (the standard behaviour), it performs **T stochastic forward passes** with dropout enabled. The final prediction is the mean over these passes, and the **variance** is reported as an uncertainty estimate:
+MC Dropout (Gal & Ghahramani, ICML 2016) reinterprets standard dropout as approximate Bayesian inference. At inference time, instead of disabling dropout (the standard behaviour), it performs **T stochastic forward passes** with dropout enabled. Ludwig repeats the combiner and the output feature, and runs the encoders once. The final prediction is the mean over these passes, and the **variance** is reported as an uncertainty estimate:
 
 ```
 p̄  = (1/T) Σ sigmoid(f_θ^(t)(x))     # mean prediction
@@ -142,11 +146,11 @@ Use MC Dropout when:
 - You want to flag low-confidence predictions for human review
 - You are doing active learning (prioritise labelling high-uncertainty samples)
 - You are building safety-critical systems where "I don't know" is a valid output
-- You are prepared to accept ~T× slower inference (T = mc_dropout_samples)
+- You are prepared to run the combiner and the decoder T times (T = mc_dropout_samples), also in evaluations during training
 
 ### Configuration
 
-MC Dropout is enabled by setting `mc_dropout_samples` to a value greater than 0 on a `classifier` or `mlp_classifier` decoder. You must also ensure `dropout > 0` in the decoder (and typically in the combiner) for stochastic variation to occur.
+MC Dropout is enabled by setting `mc_dropout_samples` to a value greater than 0 on a `classifier` or `mlp_classifier` decoder. There has to be dropout in the decoder (`dropout` of `mlp_classifier`, or `fc_dropout`) or in the combiner for stochastic variation to occur. Dropout of the encoders does not count.
 
 ```yaml
 output_features:
@@ -168,9 +172,11 @@ When `mc_dropout_samples > 0`, Ludwig adds an `uncertainty` column to prediction
 
 | Column | Description |
 |---|---|
-| `{feature}_predictions` | Argmax of mean probability across MC passes |
-| `{feature}_probability_True` | Mean predicted probability across passes |
-| `{feature}_uncertainty` | Variance of probability across passes |
+| `{feature}_predictions` | Prediction for the mean probabilities |
+| `{feature}_probabilities_{class}` | Mean probability of the class across passes, such as `label_probabilities_True` |
+| `{feature}_uncertainty` | Variance across passes of the probability of `True` (binary) or of the predicted class (category) |
+
+The random numbers are the same each time, so predictions of the same dataset with the same batch size are reproducible.
 
 ### Practical tips
 
@@ -206,11 +212,11 @@ config = {
 model = LudwigModel(config=config)
 model.train(dataset=train_df)
 
-_, predictions, _ = model.predict(dataset=test_df)
+predictions, _ = model.predict(dataset=test_df)
 
 # Predictions include an uncertainty column
 uncertainty = predictions["label_uncertainty"].values
-mean_prob = predictions["label_probability_True"].values
+mean_prob = predictions["label_probabilities_True"].values
 
 # Flag high-uncertainty samples for review
 threshold = np.percentile(uncertainty, 80)
@@ -226,7 +232,7 @@ print(f"Flagged {len(flagged)} samples for human review")
 |---|---|---|
 | **Goal** | Better-calibrated probabilities | Per-sample uncertainty estimates |
 | **Changes accuracy?** | No | Minimally (mean over T passes) |
-| **Inference overhead** | None | ~T× slower |
+| **Inference overhead** | None | Combiner and decoder run T times |
 | **Requires validation set?** | Yes | No |
 | **Requires dropout > 0?** | No | Yes |
 | **Config key** | `decoder.calibration: temperature_scaling` | `decoder.mc_dropout_samples: N` |
@@ -245,7 +251,7 @@ decoder:
   mc_dropout_samples: 20            # + per-sample uncertainty estimate
 ```
 
-This gives you well-calibrated probabilities (useful for scoring and thresholds) **and** per-sample uncertainty estimates (useful for routing decisions), at the cost of ~20× slower inference.
+This gives you well-calibrated probabilities (useful for scoring and thresholds) **and** per-sample uncertainty estimates (useful for routing decisions), at the cost of running the combiner and the decoder 20 times.
 
 ---
 

@@ -98,7 +98,7 @@ reduce_input: sum
 dependencies: []
 reduce_dependencies: sum
 loss:
-    type: sigmoid_cross_entropy
+    type: mean_squared_error
 decoder:
     type: projector
 ```

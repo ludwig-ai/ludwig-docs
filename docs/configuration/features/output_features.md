@@ -101,7 +101,7 @@ For example, given a `category` feature `A` and `number` feature `B`, in order t
             loss:
                 weight: 1.5
         -
-            name: A
+            name: B
             type: number
             loss:
                 weight: 0.8
@@ -113,7 +113,7 @@ For example, given a `category` feature `A` and `number` feature `B`, in order t
     {
         "output_features": [
             {"name": "A", "type": "category", "loss": {"weight": 1.5}},
-            {"name": "A", "type": "number", "loss": {"weight": 0.8}},
+            {"name": "B", "type": "number", "loss": {"weight": 0.8}},
         ]
     }
     ```

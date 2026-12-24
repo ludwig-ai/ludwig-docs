@@ -138,5 +138,5 @@ print(f"Model OK: {summary['trainable_parameters']:,} trainable params")
 ## See also
 
 - [LudwigModel Python API](api/LudwigModel.md) — `.train()`, `.predict()`, `.evaluate()`
-- [Model Export](model_export.md) — export to ONNX, TorchScript, HuggingFace Hub
+- [Model Export](model_export.md) — export to SafeTensors, `torch.export` and ONNX
 - [Visualizations](visualizations.md) — training curves, confusion matrices, feature rankings

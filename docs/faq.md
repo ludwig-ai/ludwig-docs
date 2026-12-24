@@ -34,7 +34,7 @@ How to cite:
 
 # Can I use Ludwig models in production?
 
-Yes! Ludwig models can be exported to MLflow and Torchscript.
+Yes! Ludwig models can be exported to MLflow, SafeTensors, `torch.export` bundles and ONNX.
 `ludwig serve` provides basic POST/GET serving endpoints, powered by FastAPI.
 
 If you are interested in a more sophisticated, hosted cloud infrastructure

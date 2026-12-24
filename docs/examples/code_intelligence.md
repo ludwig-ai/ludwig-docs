@@ -291,26 +291,37 @@ Or use threshold tuning on the validation set to find the probability cutoff tha
 
 ### Code Summarization (Code → Docstring)
 
-For generating docstrings from Python functions, switch the output feature to `text` with a generator decoder:
+For generating docstrings from Python functions, fine-tune an LLM for code:
 
 ```yaml
+model_type: llm
+base_model: Qwen/Qwen2.5-Coder-1.5B
 input_features:
   - name: func
     type: text
-    encoder:
-      type: auto_transformer
-      pretrained_model_name_or_path: Salesforce/codet5-base
-      trainable: true
+    preprocessing:
+      max_sequence_length: 512
 output_features:
   - name: docstring
     type: text
-    decoder:
-      type: generator
-      max_new_tokens: 64
+    preprocessing:
+      max_sequence_length: 64
+prompt:
+  template: |
+    Write a docstring for this function:
+
+    {func}
+
+adapter:
+  type: lora
+generation:
+  max_new_tokens: 64
 trainer:
-  epochs: 5
+  type: finetune
+  epochs: 3
+  batch_size: 4
+  gradient_accumulation_steps: 8
   learning_rate: 2.0e-5
-  batch_size: 16
 ```
 
 ### Hyperparameters to Tune
@@ -338,23 +349,32 @@ ludwig datasets download code_contests
 ```
 
 ```yaml
+model_type: llm
+base_model: Qwen/Qwen2.5-Coder-1.5B
 input_features:
   - name: description
     type: text
-    encoder:
-      type: auto_transformer
-      pretrained_model_name_or_path: Salesforce/codet5-base
-      trainable: true
+    preprocessing:
       max_sequence_length: 512
 output_features:
   - name: solution
     type: text
-    decoder:
-      type: generator
-      max_new_tokens: 512
+    preprocessing:
+      max_sequence_length: 512
+prompt:
+  template: |
+    Write a program that solves this problem:
+
+    {description}
+
+adapter:
+  type: lora
+generation:
+  max_new_tokens: 512
 trainer:
+  type: finetune
   epochs: 3
-  batch_size: 4
+  batch_size: 1
   gradient_accumulation_steps: 8
   learning_rate: 3.0e-5
 ```

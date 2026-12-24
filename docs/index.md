@@ -38,12 +38,22 @@ Key features:
 - ⚡ **Optimized for scale and efficiency:** automatic batch size selection, distributed training ([DDP](https://pytorch.org/tutorials/beginner/ddp_series_theory.html), [DeepSpeed](https://github.com/microsoft/DeepSpeed)), parameter efficient fine-tuning ([PEFT](https://github.com/huggingface/peft)), 4-bit quantization (QLoRA), torchao QAT, multi-adapter PEFT, GRPO reward-based alignment, and larger-than-memory datasets.
 - 📐 **Expert level control:** retain full control of your models down to the activation functions. Support for hyperparameter optimization, explainability, and rich metric visualizations.
 - 🧱 **Modular and extensible:** experiment with different model architectures, tasks, features, and modalities with just a few parameter changes in the config. Think building blocks for deep learning.
-- 🚢 **Engineered for production:** prebuilt [Docker](https://hub.docker.com/u/ludwigai) containers, native support for running with [Ray](https://www.ray.io/) on [Kubernetes](https://github.com/ray-project/kuberay), export models to [Torchscript](https://pytorch.org/docs/stable/jit.html) and [Triton](https://developer.nvidia.com/triton-inference-server), upload to [HuggingFace](https://huggingface.co/models) with one command.
+- 🚢 **Engineered for production:** prebuilt [Docker](https://hub.docker.com/u/ludwigai) containers, native support for running with [Ray](https://www.ray.io/) on [Kubernetes](https://github.com/ray-project/kuberay), export models to [SafeTensors, `torch.export` and ONNX](./user_guide/model_export.md), upload to [HuggingFace](https://huggingface.co/models) with one command.
 
 Ludwig is hosted by the
 [Linux Foundation AI & Data](https://lfaidata.foundation/).
 
-**Tech stack:** Python 3.12 | PyTorch 2.6 | Pydantic 2 | Transformers 5 | Ray 2.54
+**Tech stack:** Python 3.12+ | PyTorch 2.11+ | Pydantic 2 | Transformers 5 | Ray 2.10+
+
+!!! tip "New in Ludwig 0.18"
+
+    - **Align LLMs** with your own reward function (GRPO), or with preferences (DPO, KTO, ORPO).
+    - **Estimate the uncertainty** of predictions, and calibrate their probabilities.
+    - **Detect anomalies** with or without labels.
+    - **Avoid leaks** between training and test data with group splits.
+    - **Search hyperparameters** with Optuna, without a Ray cluster.
+
+    See [What's new in 0.18](./getting_started/whats_new.md) for examples, and for what to check when you upgrade.
 
 ![img](https://raw.githubusercontent.com/ludwig-ai/ludwig-docs/main/docs/images/ludwig_legos_unanimated.gif)
 
@@ -271,10 +281,10 @@ if you have any questions.
   ludwig serve --model_path=/path/to/model
   ```
 
-  Ludwig supports exporting models to efficient Torchscript bundles.
+  Ludwig exports models to SafeTensors, `torch.export` bundles and ONNX.
 
   ```shell
-  ludwig export_torchscript -–model_path=/path/to/model
+  ludwig export_model --model_path /path/to/model --output_path exported --format onnx
   ```
 
 # 🗂️ Task Gallery

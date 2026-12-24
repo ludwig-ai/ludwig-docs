@@ -5927,14 +5927,14 @@ this to the output embedding space. Based on <a href="https://arxiv.org/abs/2203
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">64</span>
 <span class="w">    </span><span class="nt">output_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
-<span class="w">    </span><span class="nt">ple_bin_edges</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">bin_edges</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
 <li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
 <li><strong><code>num_bins</code></strong> (default: <code>64</code>): Number of quantile bins for piecewise linear encoding.</li>
 <li><strong><code>output_size</code></strong> (default: <code>256</code>): Size of the output embedding.</li>
-<li><strong><code>ple_bin_edges</code></strong> (default: <code>null</code>): [Internal] Quantile bin edges computed from training data. Set automatically.</li>
+<li><strong><code>bin_edges</code></strong> (default: <code>null</code>): [Internal] Quantile bin edges computed from training data. Set automatically.</li>
 </ul>
 <h4 id="periodic-encoder">Periodic Encoder<a class="headerlink" href="#periodic-encoder" title="Permanent link">&para;</a></h4>
 <p>Uses learned sinusoidal features: <code>sin(2*pi*f*x + phi)</code> where <code>f</code> and <code>phi</code> are learnable per-frequency parameters.
@@ -5955,7 +5955,8 @@ Based on <a href="https://arxiv.org/abs/2203.05556">Gorishniy et al., NeurIPS 20
 <li><strong><code>sigma</code></strong> (default: <code>1.0</code>): Standard deviation for initializing frequency parameters.</li>
 </ul>
 <h4 id="bins-encoder">Bins Encoder<a class="headerlink" href="#bins-encoder" title="Permanent link">&para;</a></h4>
-<p>The <code>bins</code> encoder discretizes numerical values into fixed bins and maps each bin to a learned embedding.
+<p>The <code>bins</code> encoder discretizes numerical values into bins that contain about the same number of training examples each,
+and maps each bin to a learned embedding.
 This is a simple approach to numerical feature encoding that converts continuous values into categorical-like
 representations. It works well as a fast baseline for tabular data.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
@@ -5963,14 +5964,14 @@ representations. It works well as a fast baseline for tabular data.</p>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">num_bins</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">32</span>
 <span class="w">    </span><span class="nt">output_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
-<span class="w">    </span><span class="nt">bins_bin_edges</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">bin_edges</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
 <li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
 <li><strong><code>num_bins</code></strong> (default: <code>32</code>): Number of bins to discretize numeric values into.</li>
 <li><strong><code>output_size</code></strong> (default: <code>256</code>): Size of the output embedding per bin.</li>
-<li><strong><code>bins_bin_edges</code></strong> (default: <code>null</code>): [Internal] Bin edges computed from training data. Set automatically.</li>
+<li><strong><code>bin_edges</code></strong> (default: <code>null</code>): [Internal] Quantile bin edges computed from training data. Set automatically.</li>
 </ul>
 <h2 id="output-features">Output Features<a class="headerlink" href="#output-features" title="Permanent link">&para;</a></h2>
 <p>Number features can be used when a regression needs to be performed.

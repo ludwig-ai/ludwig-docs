@@ -1919,6 +1919,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#metrics-as-json-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics as JSON lines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#add-more-integrations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5418,6 +5429,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#metrics-as-json-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics as JSON lines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#add-more-integrations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5475,6 +5497,15 @@ server.</p>
 <p><code>--aim</code> - complete experimentation trackings with configuration, metadata, hyperparameters, losses and terminal logs.
 In order to see and end to end Aim-Ludwig training and tracking example please refer to our <a href="https://github.com/aimhubio/aim-ludwig-demo">demo</a>.
 For more details about <a href="https://aimstack.io/">Aim</a> refer to the <a href="https://aimstack.readthedocs.io/en/latest/">documentation</a>.</p>
+<h3 id="metrics-as-json-lines">Metrics as JSON lines<a class="headerlink" href="#metrics-as-json-lines" title="Permanent link">&para;</a></h3>
+<p><code>StudioCallback</code> writes the metrics and phases of a training to <code>metrics.jsonl</code> while it runs, so that other programs can
+follow it. It is only available in Python:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">LudwigModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.callbacks.studio</span><span class="w"> </span><span class="kn">import</span> <span class="n">StudioCallback</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">LudwigModel</span><span class="p">(</span><span class="s2">"config.yaml"</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="s2">"data.csv"</span><span class="p">,</span> <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span><span class="n">StudioCallback</span><span class="p">(</span><span class="n">run_id</span><span class="o">=</span><span class="s2">"my_run"</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s2">"my_run"</span><span class="p">)])</span>
+</code></pre></div>
 <h3 id="add-more-integrations">Add more integrations<a class="headerlink" href="#add-more-integrations" title="Permanent link">&para;</a></h3>
 <p>For more information about integration contributions, please see the <a href="../../developer_guide/">Developer Guide</a>.</p>
 

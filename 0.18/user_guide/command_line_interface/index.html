@@ -1108,6 +1108,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#inspect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        inspect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#preprocess" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1130,10 +1141,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#upload_to_hf_hub" class="md-nav__link">
+  <a href="#upload" class="md-nav__link">
     <span class="md-ellipsis">
       
-        upload_to_hf_hub
+        upload
       
     </span>
   </a>
@@ -5731,6 +5742,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#inspect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        inspect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#preprocess" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5753,10 +5775,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#upload_to_hf_hub" class="md-nav__link">
+  <a href="#upload" class="md-nav__link">
     <span class="md-ellipsis">
       
-        upload_to_hf_hub
+        upload
       
     </span>
   </a>
@@ -5918,6 +5940,10 @@
 <td>Exports Ludwig models to MLflow</td>
 </tr>
 <tr>
+<td><a href="#inspect"><code>inspect</code></a></td>
+<td>Shows the architecture and weights of a trained model</td>
+</tr>
+<tr>
 <td><a href="#preprocess"><code>preprocess</code></a></td>
 <td>Preprocess data and saves it into cached format</td>
 </tr>
@@ -5926,7 +5952,7 @@
 <td>Creates synthetic data for testing purposes</td>
 </tr>
 <tr>
-<td><a href="#upload_to_hf_hub"><code>upload_to_hf_hub</code></a></td>
+<td><a href="#upload"><code>upload</code></a></td>
 <td>Push trained model artifacts to HuggingFace Hub</td>
 </tr>
 <tr>
@@ -5955,7 +5981,8 @@
 </tr>
 </tbody>
 </table>
-<p>These are described in detail below.</p>
+<p>These are described in detail below. The commands that train, predict or evaluate also accept <code>--mlflow</code>, <code>--wandb</code>, <code>--comet</code>
+and <code>--aim</code>, which activate the <a href="../integrations/">integrations</a>.</p>
 <h2 id="train">train<a class="headerlink" href="#train" title="Permanent link">&para;</a></h2>
 <p>Train a model from your data.</p>
 <div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>train<span class="w"> </span><span class="o">[</span>options<span class="o">]</span>
@@ -6060,10 +6087,10 @@ This allows for a few possible input data scenarios:</p>
 <ul>
 <li>one single UTF-8 encoded dataset file is provided (<code>-dataset</code>). In this case if the dataset contains a <code>split</code> column with values <code>0</code> for training, <code>1</code> for validation and <code>2</code> for test, this split will be used. If you want to ignore the split column and perform a random split, use a <code>force_split</code> argument in the configuration. In the case when there is no split column, a random <code>70-20-10</code> split will be performed. You can set the percentages and specify if you want stratified sampling in the configuration preprocessing section.</li>
 <li>you can provide separate UTF-8 encoded training, validation and test sets (<code>--training_set</code>, <code>--validation_set</code>, <code>--test_set</code>).</li>
-<li>the HDF5 and JSON file indications specified in the case of a single dataset file apply also in the multiple files case, with the only difference that you need to specify only one JSON file (<code>--train_set_metadata_json</code>).</li>
+<li>the HDF5 and JSON file indications specified in the case of a single dataset file apply also in the multiple files case, with the only difference that you need to specify only one JSON file (<code>--training_set_metadata</code>).</li>
 </ul>
 <p>The validation set is optional, but if absent the training will continue until the end of the training epochs, while when there's a validation set the default behavior is to perform early stopping after the validation measure does not improve for a certain amount of epochs. The test set is optional too.</p>
-<p>Other optional arguments are <code>--output_directory</code>, <code>--experiment_name</code> and <code>--model name</code>.
+<p>Other optional arguments are <code>--output_directory</code>, <code>--experiment_name</code> and <code>--model_name</code>.
 By default the output directory is <code>./results</code>.
 That directory will contain a directory named <code>[experiment_name]_[model_name]_0</code>
 if model name and experiment name are specified.
@@ -6085,7 +6112,9 @@ measure was achieved and one that is the weights at the end of the latest epoch.
 The reason for keeping the second set is to be able to resume training in case
 the training process gets interrupted somehow.</p>
 <p>To resume training using the latest weights and the whole history of progress so far you have to specify the <code>--model_resume_path</code> argument.
-You can avoid saving the latest weights and the overall progress so far by using the argument <code>--skip_save_progress</code>, but you will not be able to resume it afterwards.</p>
+You can avoid saving the latest weights and the overall progress so far by using the argument <code>--skip_save_progress</code>, but you will not be able to resume it afterwards.
+The resumed training keeps the vocabularies and statistics of the model, also if the dataset has changed.</p>
+<p>On Linux and macOS, <code>kill -USR1 &lt;pid&gt;</code> pauses a running training after the current batch, and <code>kill -USR2 &lt;pid&gt;</code> continues it.</p>
 <p>Another available option is to load a previously trained model as an initialization for a new training process.
 In this case Ludwig will start a new training process, without knowing any progress of the previous model, no training statistics, nor the number of epochs the model has been trained on so far.</p>
 <p>It's not resuming training, just initializing training with a previously trained model with the same configuration, and it is accomplished through the <code>--model_load_path</code> argument.</p>
@@ -6141,7 +6170,8 @@ optional arguments:
   -b BACKEND, --backend BACKEND
                         specifies backend to use for parallel / distributed execution,
                         defaults to local execution
-  -dbg, --debug         enables debugging mode
+  -gc GENERATION_CONFIG, --generation_config GENERATION_CONFIG
+                        generation config (LLMs only)
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 </code></pre></div>
@@ -6152,13 +6182,13 @@ If the new data contains a split column, you can specify which split to use to c
 If you trained a model previously and got the results in, for instance,
 <code>./results/experiment_run_0</code>, you have to specify
 <code>./results/experiment_run_0/model</code> for using it to predict.</p>
-<p>You can specify an output directory with the argument <code>--output-directory</code>, by
+<p>You can specify an output directory with the argument <code>--output_directory</code>, by
 default it will be <code>./result_0</code>, with increasing numbers if a directory with the same name is present.</p>
 <p>The directory will contain a prediction CSV file and a probability CSV file for
 each output feature, together with raw NPY files containing raw tensors.
 You can specify not to save the raw NPY output files with the argument <code>skip_save_unprocessed_output</code>.</p>
 <p>A specific batch size for speeding up the prediction can be specified using the argument <code>--batch_size</code>.</p>
-<p>Finally the <code>--logging_level</code>, <code>--debug</code>, <code>--gpus</code>, <code>--gpu_memory_limit</code> and <code>--disable_parallel_threads</code> related arguments behave exactly like described in the train command section.</p>
+<p>Finally the <code>--logging_level</code>, <code>--gpus</code>, <code>--gpu_memory_limit</code> and <code>--disable_parallel_threads</code> related arguments behave exactly like described in the train command section.</p>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>predict<span class="w"> </span>--dataset<span class="w"> </span>reuters-allcats.csv<span class="w"> </span>--model_path<span class="w"> </span>results/experiment_run_0/model/
 </code></pre></div>
@@ -6208,7 +6238,6 @@ optional arguments:
   -b BACKEND, --backend BACKEND
                         specifies backend to use for parallel / distributed execution,
                         defaults to local execution
-  -dbg, --debug         enables debugging mode
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 </code></pre></div>
@@ -6327,7 +6356,6 @@ optional arguments:
   -b BACKEND, --backend BACKEND
                         specifies backend to use for parallel / distributed execution,
                         defaults to local execution
-  -dbg, --debug         enables debugging mode
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 </code></pre></div>
@@ -6422,7 +6450,11 @@ optional<span class="w"> </span>arguments:
 <span class="w">  </span>-b<span class="w"> </span>BACKEND,<span class="w"> </span>--backend<span class="w"> </span>BACKEND
 <span class="w">                        </span>specifies<span class="w"> </span>backend<span class="w"> </span>to<span class="w"> </span>use<span class="w"> </span><span class="k">for</span><span class="w"> </span>parallel<span class="w"> </span>/<span class="w"> </span>distributed<span class="w"> </span>execution,
 <span class="w">                        </span>defaults<span class="w"> </span>to<span class="w"> </span><span class="nb">local</span><span class="w"> </span>execution
-<span class="w">  </span>-dbg,<span class="w"> </span>--debug<span class="w">         </span>enables<span class="w"> </span>debugging<span class="w"> </span>mode
+<span class="w">  </span>-hlv<span class="w"> </span><span class="o">{</span><span class="m">0</span>,1,2,3<span class="o">}</span>,<span class="w"> </span>--hyperopt_log_verbosity<span class="w"> </span><span class="o">{</span><span class="m">0</span>,1,2,3<span class="o">}</span>
+<span class="w">                        </span>Controls<span class="w"> </span>verbosity<span class="w"> </span>of<span class="w"> </span>ray<span class="w"> </span>tune<span class="w"> </span>log<span class="w"> </span>messages.<span class="w"> </span>Valid
+<span class="w">                        </span>values:<span class="w"> </span><span class="nv">0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>silent,<span class="w"> </span><span class="nv">1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>only<span class="w"> </span>status<span class="w"> </span>updates,<span class="w"> </span><span class="nv">2</span><span class="w"> </span><span class="o">=</span>
+<span class="w">                        </span>status<span class="w"> </span>and<span class="w"> </span>brief<span class="w"> </span>trial<span class="w"> </span>results,<span class="w"> </span><span class="nv">3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>status<span class="w"> </span>and
+<span class="w">                        </span>detailed<span class="w"> </span>trial<span class="w"> </span>results.
 <span class="w">  </span>-l<span class="w"> </span><span class="o">{</span>critical,error,warning,info,debug,notset<span class="o">}</span>,<span class="w"> </span>--logging_level<span class="w"> </span><span class="o">{</span>critical,error,warning,info,debug,notset<span class="o">}</span>
 <span class="w">                        </span>the<span class="w"> </span>level<span class="w"> </span>of<span class="w"> </span>logging<span class="w"> </span>to<span class="w"> </span>use
 </code></pre></div>
@@ -6549,6 +6581,9 @@ optional arguments:
                         metrics to display in threshold_vs_metric
   -pl POSITIVE_LABEL, --positive_label POSITIVE_LABEL
                         label of the positive class for the roc curve
+  -sf SPLIT_FILE, --split_file SPLIT_FILE
+                        file containing split values used in conjunction with
+                        ground truth file.
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 </code></pre></div>
@@ -6588,6 +6623,10 @@ optional arguments:
   -h, --help            show this help message and exit
   -o OUTPUT, --output OUTPUT
                         output rendered YAML config path
+  -c CONFIG, --config CONFIG
+                        Path to the YAML file containing the model configuration
+  -cs CONFIG_STR, --config_str CONFIG_STR
+                        JSON or YAML serialized string of the model configuration
 </code></pre></div>
 <h2 id="collect_summary">collect_summary<a class="headerlink" href="#collect_summary" title="Permanent link">&para;</a></h2>
 <p>This command loads a pretrained model and prints names of weights and layers activations to use with <code>collect_weights</code> or <code>collect_activations</code>.</p>
@@ -6606,6 +6645,9 @@ optional arguments:
   -h, --help            show this help message and exit
   -m MODEL_PATH, --model_path MODEL_PATH
                         model to load
+  -pm PRETRAINED_MODEL, --pretrained_model PRETRAINED_MODEL
+                        pretrained model to summarize (torchvision and
+                        huggingface)
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 </code></pre></div>
@@ -6632,7 +6674,6 @@ optional arguments:
                         tensors to collect
   -od OUTPUT_DIRECTORY, --output_directory OUTPUT_DIRECTORY
                         directory that contains the results
-  -dbg, --debug         enables debugging mode
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 </code></pre></div>
@@ -6685,14 +6726,13 @@ optional arguments:
   -b BACKEND, --backend BACKEND
                         specifies backend to use for parallel / distributed execution,
                         defaults to local execution
-  -dbg, --debug         enables debugging mode
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 </code></pre></div>
 <p>The data related and runtime related arguments (GPUs, batch size, etc.) are the
 same as the ones used in <a href="#predict">predict</a>, you can refer to that section for
 an explanation.</p>
-<p>The collect-specific arguments, <code>--model_path</code>, <code>--tensors</code> and
+<p>The collect-specific arguments, <code>--model_path</code>, <code>--layers</code> and
 <code>--output_directory</code>, are the same used in <a href="#collect_weights">collect_weights</a>,
 you can refer to that section for an explanation.</p>
 <h2 id="export_model">export_model<a class="headerlink" href="#export_model" title="Permanent link">&para;</a></h2>
@@ -6727,6 +6767,20 @@ optional arguments:
 <p>For the second, you will need to provide a registered model name used by the model registry:</p>
 <div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>export_mlflow<span class="w"> </span>--model_path<span class="w"> </span>/saved/ludwig/model<span class="w"> </span>--output_path<span class="w"> </span>relative/model/path<span class="w"> </span>--registered_model_name<span class="w"> </span>my_ludwig_model
 </code></pre></div>
+<h2 id="inspect">inspect<a class="headerlink" href="#inspect" title="Permanent link">&para;</a></h2>
+<p>Shows the architecture and the number of parameters of a trained model. The same is available in Python with the
+<a href="../model_inspector/">ModelInspector</a>.</p>
+<div class="highlight"><pre><span></span><code>usage: ludwig inspect [options]
+
+options:
+  -h, --help            show this help message and exit
+  -m MODEL_PATH, --model_path MODEL_PATH
+                        Path to the trained model directory
+  --weights             Show detailed weight tensor info
+  --importance          Show approximate feature importance from encoder
+                        weights
+  --json                Output as JSON instead of formatted text
+</code></pre></div>
 <h2 id="preprocess">preprocess<a class="headerlink" href="#preprocess" title="Permanent link">&para;</a></h2>
 <p>Preprocess data and saves it into HDF5 and JSON format.
 The preprocessed files can be then used for performing training, prediction and evaluation.
@@ -6759,13 +6813,12 @@ optional arguments:
                         extension
   --data_format {auto,csv,excel,feather,fwf,hdf5,htmltables,json,jsonl,parquet,pickle,sas,spss,stata,tsv}
                         format of the input data
-  -pc PREPROCESSING_CONFIG, --preprocessing_config PREPROCESSING_CONFIG
+  -pcs PREPROCESSING_CONFIG_STR, --preprocessing_config_str PREPROCESSING_CONFIG_STR
                         preprocessing config. Uses the same format of config,
                         but ignores encoder specific parameters, decoder
                         specific parameters, combiner and training parameters
-  -pcf PREPROCESSING_CONFIG_FILE, --preprocessing_config_file PREPROCESSING_CONFIG_FILE
-                        YAML file describing the preprocessing. Ignores
-                        --preprocessing_config.Uses the same format of config,
+  -pc PREPROCESSING_CONFIG, --preprocessing_config PREPROCESSING_CONFIG
+                        YAML file describing the preprocessing. Uses the same format of config,
                         but ignores encoder specific parameters, decoder
                         specific parameters, combiner and training parameters
   -rs RANDOM_SEED, --random_seed RANDOM_SEED
@@ -6773,7 +6826,9 @@ optional arguments:
                         is a call to a random number generator: data
                         splitting, parameter initialization and training set
                         shuffling
-  -dbg, --debug         enables debugging mode
+  -b {local,dask,ray}, --backend {local,dask,ray}
+                        specifies backend to use for parallel / distributed
+                        execution, defaults to local execution
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 </code></pre></div>
@@ -6884,8 +6939,8 @@ optional arguments:
 <ul>
 <li><code>vector_size</code> (int, default: <code>10</code>): size of the vectors to generate.</li>
 </ul>
-<h2 id="upload_to_hf_hub">upload_to_hf_hub<a class="headerlink" href="#upload_to_hf_hub" title="Permanent link">&para;</a></h2>
-<p>Pushes a trained model to HuggingFace Hub. Models that are not LLMs need Ludwig 0.18.2 or later.</p>
+<h2 id="upload">upload<a class="headerlink" href="#upload" title="Permanent link">&para;</a></h2>
+<p>Pushes a trained model to HuggingFace Hub. All model types can be uploaded.</p>
 <div class="highlight"><pre><span></span><code>ludwig upload [options]
 </code></pre></div>
 <p>or with:</p>
@@ -6913,6 +6968,10 @@ optional arguments:
                         The summary / title / first line of the generated commit.
   -d COMMIT_DESCRIPTION, --commit_description COMMIT_DESCRIPTION
                         The description of the generated commit
+  -df DATASET_FILE, --dataset_file DATASET_FILE
+                        The location of the dataset file
+  -dn DATASET_NAME, --dataset_name DATASET_NAME
+                        (Optional) The name of the dataset in the Provider
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         The level of logging to use
 </code></pre></div>
@@ -7041,7 +7100,7 @@ ludwig<span class="w"> </span>datasets<span class="w"> </span>download<span clas
 ludwig<span class="w"> </span>datasets<span class="w"> </span>describe<span class="w"> </span>adult_census_income
 </code></pre></div>
 <h2 id="generate_config">generate_config<a class="headerlink" href="#generate_config" title="Permanent link">&para;</a></h2>
-<p>Generate a Ludwig YAML configuration from a plain-English description of the ML task using an LLM (Claude or GPT-4).</p>
+<p>Generate a Ludwig YAML configuration from a plain-English description of the ML task using an LLM (Claude or GPT).</p>
 <div class="highlight"><pre><span></span><code>ludwig generate_config [options] "description"
 </code></pre></div>
 <p>These are the available arguments:</p>
@@ -7054,7 +7113,7 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  --model MODEL         LLM model to use (default: claude-sonnet-4-20250514)
+  --model MODEL         LLM model to use (default: claude-sonnet-5-5; OpenAI fallback: gpt-6.2-sol)
   --api_key API_KEY     API key for the LLM provider (reads from ANTHROPIC_API_KEY or OPENAI_API_KEY by default)
   -o OUTPUT, --output OUTPUT
                         Output file path. Prints to stdout if not specified.

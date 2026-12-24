@@ -5885,8 +5885,8 @@ allows users to obtain trained models by providing just a dataset, the target co
 REST API for your trained Ludwig model.</p>
 <div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>serve<span class="w"> </span>--model_path<span class="o">=</span>/path/to/model
 </code></pre></div>
-<p>Ludwig supports exporting models to efficient Torschscript bundles.</p>
-<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>export_torchscript<span class="w"> </span>-–model_path<span class="o">=</span>/path/to/model
+<p>Ludwig exports models to SafeTensors, <code>torch.export</code> bundles and ONNX.</p>
+<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>export_model<span class="w"> </span>--model_path<span class="w"> </span>/path/to/model<span class="w"> </span>--output_path<span class="w"> </span>exported<span class="w"> </span>--format<span class="w"> </span>onnx
 </code></pre></div>
 
 

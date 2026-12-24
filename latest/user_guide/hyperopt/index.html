@@ -5389,8 +5389,8 @@
 
   <h1>Hyperparameter Optimization</h1>
 
-<p>Ludwig supports hyperparameter optimization using <a href="https://docs.ray.io/en/latest/tune/index.html">Ray Tune</a>,
-<a href="https://optuna.org/">Optuna</a>, or a local executor.</p>
+<p>Ludwig supports hyperparameter optimization using <a href="https://docs.ray.io/en/latest/tune/index.html">Ray Tune</a>, or
+<a href="../../configuration/hyperparameter_optimization/#native-optuna-executor">Optuna</a>, which does not need a Ray cluster.</p>
 <p>The hyperparameter optimization strategy is specified as part of the Ludwig configuration and run using
 the <code>ludwig hyperopt</code> command. Every parameter within the config can be tuned using hyperopt.</p>
 <h2 id="hyperopt-configuration">Hyperopt Configuration<a class="headerlink" href="#hyperopt-configuration" title="Permanent link">&para;</a></h2>

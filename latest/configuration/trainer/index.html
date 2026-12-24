@@ -3256,6 +3256,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#contrastive-pre-alignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrastive Pre-alignment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#model-soup" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6572,6 +6583,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#contrastive-pre-alignment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contrastive Pre-alignment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#model-soup" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6950,7 +6972,7 @@ By default, the ECD trainer is used.</p>
 <li><strong><code>loss_balancing_lr</code></strong> (default: <code>0.01</code>): Learning rate for famo loss balancing weight updates.</li>
 <li><strong><code>loss_balancing_preference_vector</code></strong> (default: <code>null</code>): Preference vector used by <code>loss_balancing: pareto_mtl</code>. One entry per output feature (in the order they appear in <code>output_features</code>), non-negative, normalised internally to sum to 1. Training is steered toward the Pareto-optimal point where the task losses are inversely proportional to this vector. When null, a uniform preference is used.</li>
 <li><strong><code>loss_balancing_tchebycheff_weight</code></strong> (default: <code>0.5</code>): Mixing weight for <code>pareto_mtl</code> between the linear-scalarised term (weight = 1 - tchebycheff_weight) and the Tchebycheff max term (weight = tchebycheff_weight). Pure Tchebycheff (1.0) enforces exact preference adherence but is rough to train; pure linear (0.0) trains smoothly but diverges from the exact preference. Default 0.5 matches Mahapatra &amp; Rajan's 'mixed-exact' scalarisation (ICML 2020).</li>
-<li><strong><code>contrastive_pretrain_epochs</code></strong> (default: <code>0</code>): Number of epochs of contrastive pre-alignment between per-feature encoders to run before the main training loop. 0 disables pre-alignment (default). A brief warmup (1-3 epochs) is usually enough to pull encoder output spaces into alignment so the downstream combiner sees already-comparable representations. Inspired by CLIP-style alignment (Radford et al., ICML 2021) adapted to Ludwig's multi-encoder ECD architecture.</li>
+<li><strong><code>contrastive_pretrain_epochs</code></strong> (default: <code>0</code>): Number of epochs of contrastive pre-alignment between per-feature encoders to run before the main training loop. 0 disables pre-alignment (default). A brief warmup (1-3 epochs) is usually enough to pull encoder output spaces into alignment so the downstream combiner sees already-comparable representations. It uses the Adam optimizer with <code>learning_rate</code>, and needs at least two input features. Inspired by CLIP-style alignment (Radford et al., ICML 2021) adapted to Ludwig's multi-encoder ECD architecture.</li>
 <li><strong><code>contrastive_pretrain_temperature</code></strong> (default: <code>0.07</code>): Initial InfoNCE temperature for contrastive pre-alignment. Lower values sharpen the softmax. 0.07 matches CLIP's initial value.</li>
 <li><strong><code>contrastive_pretrain_projection_dim</code></strong> (default: <code>128</code>): Width of the shared projection space used during contrastive pre-alignment. The per-feature projection heads are discarded after pre-alignment — only the updated encoder weights carry forward into the main training loop.</li>
 <li><strong><code>contrastive_pretrain_learnable_temperature</code></strong> (default: <code>true</code>): When True (default), the InfoNCE log-temperature is a trainable parameter following the CLIP convention. Set to False to fix the temperature at contrastive_pretrain_temperature throughout pre-alignment.</li>
@@ -7034,7 +7056,7 @@ By default, the ECD trainer is used.</p>
 <li><strong><code>loss_balancing_lr</code></strong> (default: <code>0.01</code>): Learning rate for famo loss balancing weight updates.</li>
 <li><strong><code>loss_balancing_preference_vector</code></strong> (default: <code>null</code>): Preference vector used by <code>loss_balancing: pareto_mtl</code>. One entry per output feature (in the order they appear in <code>output_features</code>), non-negative, normalised internally to sum to 1. Training is steered toward the Pareto-optimal point where the task losses are inversely proportional to this vector. When null, a uniform preference is used.</li>
 <li><strong><code>loss_balancing_tchebycheff_weight</code></strong> (default: <code>0.5</code>): Mixing weight for <code>pareto_mtl</code> between the linear-scalarised term (weight = 1 - tchebycheff_weight) and the Tchebycheff max term (weight = tchebycheff_weight). Pure Tchebycheff (1.0) enforces exact preference adherence but is rough to train; pure linear (0.0) trains smoothly but diverges from the exact preference. Default 0.5 matches Mahapatra &amp; Rajan's 'mixed-exact' scalarisation (ICML 2020).</li>
-<li><strong><code>contrastive_pretrain_epochs</code></strong> (default: <code>0</code>): Number of epochs of contrastive pre-alignment between per-feature encoders to run before the main training loop. 0 disables pre-alignment (default). A brief warmup (1-3 epochs) is usually enough to pull encoder output spaces into alignment so the downstream combiner sees already-comparable representations. Inspired by CLIP-style alignment (Radford et al., ICML 2021) adapted to Ludwig's multi-encoder ECD architecture.</li>
+<li><strong><code>contrastive_pretrain_epochs</code></strong> (default: <code>0</code>): Number of epochs of contrastive pre-alignment between per-feature encoders to run before the main training loop. 0 disables pre-alignment (default). A brief warmup (1-3 epochs) is usually enough to pull encoder output spaces into alignment so the downstream combiner sees already-comparable representations. It uses the Adam optimizer with <code>learning_rate</code>, and needs at least two input features. Inspired by CLIP-style alignment (Radford et al., ICML 2021) adapted to Ludwig's multi-encoder ECD architecture.</li>
 <li><strong><code>contrastive_pretrain_temperature</code></strong> (default: <code>0.07</code>): Initial InfoNCE temperature for contrastive pre-alignment. Lower values sharpen the softmax. 0.07 matches CLIP's initial value.</li>
 <li><strong><code>contrastive_pretrain_projection_dim</code></strong> (default: <code>128</code>): Width of the shared projection space used during contrastive pre-alignment. The per-feature projection heads are discarded after pre-alignment — only the updated encoder weights carry forward into the main training loop.</li>
 <li><strong><code>contrastive_pretrain_learnable_temperature</code></strong> (default: <code>true</code>): When True (default), the InfoNCE log-temperature is a trainable parameter following the CLIP convention. Set to False to fix the temperature at contrastive_pretrain_temperature throughout pre-alignment.</li>
@@ -7875,10 +7897,23 @@ This improves robustness when some inputs may be missing at inference time.</p>
 </div>
 </div>
 </div>
+<h3 id="contrastive-pre-alignment">Contrastive Pre-alignment<a class="headerlink" href="#contrastive-pre-alignment" title="Permanent link">&para;</a></h3>
+<p>Before the main training, trains the encoders to give the input features of the same example similar embeddings, with the
+contrastive loss of CLIP. This can help models that combine different kinds of inputs, such as images and text.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:1"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">ECD</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nt">trainer</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">contrastive_pretrain_epochs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span><span class="w">  </span><span class="c1"># 0 to disable</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>It needs at least two input features with trainable encoders, and does not support the FSDP and DeepSpeed strategies.</p>
 <h3 id="model-soup">Model Soup<a class="headerlink" href="#model-soup" title="Permanent link">&para;</a></h3>
 <p>Averages the weights of the top-K checkpoints saved during training for better generalization at
 zero inference cost (Wortsman et al., ICML 2022).</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="11:1"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">ECD</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="12:1"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">ECD</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code><span class="nt">trainer</span><span class="p">:</span>
@@ -7888,6 +7923,8 @@ zero inference cost (Wortsman et al., ICML 2022).</p>
 </div>
 </div>
 </div>
+<p><code>uniform</code> averages all of them. <code>greedy</code> starts with the best one, and only adds those that improve the validation metric,
+so it evaluates the validation set up to <code>model_soup_top_k</code> times more. Both need a validation set.</p>
 <h3 id="quality-presets">Quality Presets<a class="headerlink" href="#quality-presets" title="Permanent link">&para;</a></h3>
 <p>Quality presets auto-configure the combiner, trainer, and other settings for different quality/speed tradeoffs.
 User-specified config values always take precedence over preset defaults.</p>

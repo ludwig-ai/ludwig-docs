@@ -5354,7 +5354,7 @@ Supported formats are:</p>
 <li>Tab Separated Values (<code>tsv</code>)</li>
 </ul>
 <p>Ludwig uses Pandas and Dask under the hood to read the UTF-8 encoded dataset files, which allows support for CSV, Excel, Feather, fwf, HDF5, HTML (containing a <code>&lt;table&gt;</code>), JSON, JSONL, Parquet, pickle (pickled Pandas DataFrame), SAS, SPSS, Stata and TSV formats.
-Ludwig tries to automatically identify the format by the extension.</p>
+Ludwig tries to automatically identify the format by the extension. Pickle files are the exception, because loading them can run any code that they contain. If you trust the file, set the format with <code>data_format="pickle"</code>, or <code>--data_format pickle</code> in the command line.</p>
 <p>In case a *SV file is provided, Ludwig tries to identify the separator (generally <code>,</code>) from the data.
 The default escape character is <code>\</code>.
 For example, if <code>,</code> is the column separator and one of your data columns has a <code>,</code> in it, Pandas would fail to load the data properly.

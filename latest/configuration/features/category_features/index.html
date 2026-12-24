@@ -6077,8 +6077,7 @@ data where the full vocabulary is not known in advance.</p>
   D
   end</code></pre></p>
 <p>Category features can be used when a multi-class classification needs to be performed.
-There is only one decoder available for category features: a (potentially empty) stack of fully connected layers,
-followed by a projection into a vector of size of the number of available classes, followed by a softmax.</p>
+The <a href="#decoders">decoders</a> are a (potentially empty) stack of fully connected layers, followed by a projection into a vector of size of the number of available classes, followed by a softmax.</p>
 <p>Example category output feature using default parameters:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">category_column_name</span>
 <span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">category</span>
@@ -6110,8 +6109,8 @@ output probabilities closer to true likelihoods.</li>
 but a matrix or a higher order tensor, on the first dimension (second if you count the batch dimension). Available
 values are: <code>sum</code>, <code>mean</code> or <code>avg</code>, <code>max</code>, <code>concat</code> (concatenates along the first dimension), <code>last</code> (returns the last
 vector of the first dimension).</li>
-<li><strong><code>loss</code></strong> (default <code>{type: softmax_cross_entropy}</code>): is a dictionary containing a loss <code>type</code>. <code>softmax_cross_entropy</code> is
-the only supported loss type for category output features. See <a href="#loss">Loss</a> for details.</li>
+<li><strong><code>loss</code></strong> (default <code>{type: softmax_cross_entropy}</code>): is a dictionary containing a loss <code>type</code>. The default is
+<code>softmax_cross_entropy</code>. Use <code>corn</code> for classes with an order. See <a href="#loss">Loss</a> for all types.</li>
 <li><strong><code>top_k</code></strong> (default <code>3</code>): determines the parameter <code>k</code>, the number of categories to consider when computing the <code>top_k</code>
 measure. It computes accuracy but considering as a match if the true category appears in the first <code>k</code> predicted
 categories ranked by decoder's confidence.</li>
@@ -6158,7 +6157,7 @@ categories ranked by decoder's confidence.</li>
 <li>
 <p><strong><code>calibration</code></strong> (default: <code>null</code>): Post-training calibration method to apply to the decoder logits. 'temperature_scaling' learns a single scalar T that divides logits (calibrated_logits = logits / T) using NLL minimisation on the validation set. It never changes argmax predictions but improves probability reliability. See: Guo et al., 'On Calibration of Modern Neural Networks', ICML 2017. Set to null (default) to disable calibration. Options: <code>temperature_scaling</code>, <code>null</code>.</p>
 </li>
-<li><strong><code>mc_dropout_samples</code></strong> (default: <code>0</code>): Number of Monte Carlo forward passes to run at inference time with dropout enabled. When &gt; 0, the decoder is run mc_dropout_samples times and the mean of the resulting probability distributions is used as the prediction; the variance across runs is reported as an 'uncertainty' tensor alongside 'predictions' and 'probabilities'. Setting this to 0 (default) disables MC Dropout. See: Gal &amp; Ghahramani, 'Dropout as a Bayesian Approximation', ICML 2016.</li>
+<li><strong><code>mc_dropout_samples</code></strong> (default: <code>0</code>): Number of Monte Carlo passes with dropout to run for predictions. When &gt; 0, the combiner and the output feature run this many times with dropout enabled, and the encoders once. The mean of the probabilities is used for the predictions, and an additional column <code>&lt;feature name&gt;_uncertainty</code> contains the variance of the probability of <code>True</code> (binary) or of the predicted class (category). It needs <code>dropout</code> or <code>fc_dropout</code> in the decoder, or <code>dropout</code> in the combiner. 0 (default) disables it. See: Gal &amp; Ghahramani, 'Dropout as a Bayesian Approximation', ICML 2016.</li>
 </ul>
 <h4 id="mlp-classifier">MLP Classifier<a class="headerlink" href="#mlp-classifier" title="Permanent link">&para;</a></h4>
 <p><code>mlp_classifier</code> adds an explicit stack of hidden layers between the combiner output and the
@@ -6216,7 +6215,7 @@ combiner over tabular features) and the classification head needs more non-linea
 <li><strong><code>output_size</code></strong> (default: <code>256</code>): Size of each hidden fully-connected layer. Only used when num_fc_layers &gt; 0.</li>
 <li><strong><code>use_bias</code></strong> (default: <code>true</code>): Whether each fully-connected layer (and the final projection) uses a bias vector.</li>
 <li><strong><code>calibration</code></strong> (default: <code>null</code>): Post-training calibration method to apply to the decoder logits. 'temperature_scaling' learns a single scalar T that divides logits (calibrated_logits = logits / T) using NLL minimisation on the validation set. It never changes argmax predictions but improves probability reliability. See: Guo et al., 'On Calibration of Modern Neural Networks', ICML 2017. Set to null (default) to disable calibration. Options: <code>temperature_scaling</code>, <code>null</code>.</li>
-<li><strong><code>mc_dropout_samples</code></strong> (default: <code>0</code>): Number of Monte Carlo forward passes to run at inference time with dropout enabled. When &gt; 0, the decoder is run mc_dropout_samples times and the mean of the resulting probability distributions is used as the prediction; the variance across runs is reported as an 'uncertainty' tensor alongside 'predictions' and 'probabilities'. Setting this to 0 (default) disables MC Dropout. See: Gal &amp; Ghahramani, 'Dropout as a Bayesian Approximation', ICML 2016.</li>
+<li><strong><code>mc_dropout_samples</code></strong> (default: <code>0</code>): Number of Monte Carlo passes with dropout to run for predictions. When &gt; 0, the combiner and the output feature run this many times with dropout enabled, and the encoders once. The mean of the probabilities is used for the predictions, and an additional column <code>&lt;feature name&gt;_uncertainty</code> contains the variance of the probability of <code>True</code> (binary) or of the predicted class (category). It needs <code>dropout</code> or <code>fc_dropout</code> in the decoder, or <code>dropout</code> in the combiner. 0 (default) disables it. See: Gal &amp; Ghahramani, 'Dropout as a Bayesian Approximation', ICML 2016.</li>
 </ul>
 <h4 id="probability-calibration-temperature-scaling">Probability calibration (temperature scaling)<a class="headerlink" href="#probability-calibration-temperature-scaling" title="Permanent link">&para;</a></h4>
 <p>Both <code>classifier</code> and <code>mlp_classifier</code> expose a <code>calibration</code> parameter. Set it to
@@ -6229,7 +6228,10 @@ distribution so that predicted confidences track empirical accuracy more closely
 <span class="w">  </span><span class="nt">calibration</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">temperature_scaling</span>
 </code></pre></div>
 <p>Temperature scaling is run automatically at the end of training using the validation split.
-The learned temperature is serialized with the model and applied at inference.</p>
+The learned temperature is serialized with the model and applied at inference. It is the same as <code>calibration: true</code> of
+the output feature.</p>
+<p><code>mc_dropout_samples</code> estimates the uncertainty of each prediction. See
+<a href="../../../user_guide/uncertainty/#mc-dropout">Uncertainty</a>.</p>
 <h4 id="monte-carlo-dropout-uncertainty">Monte Carlo dropout uncertainty<a class="headerlink" href="#monte-carlo-dropout-uncertainty" title="Permanent link">&para;</a></h4>
 <p>Both decoders also expose <code>mc_dropout_samples</code> (<a href="https://arxiv.org/abs/1506.02142">Gal &amp; Ghahramani, ICML 2016</a>).
 When set to a positive integer, Ludwig runs the decoder that many times at inference <em>with
@@ -6288,8 +6290,8 @@ parseable as JSON arrays of floats whose length equals the number of classes.</p
 <div class="highlight"><pre><span></span><code><span class="nt">output_features</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">label_distribution</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">category_distribution</span>
-<span class="w">    </span><span class="nt">vocab</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">class_a</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">class_b</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">class_c</span><span class="p p-Indicator">]</span>
 <span class="w">    </span><span class="nt">preprocessing</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">vocab</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">class_a</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">class_b</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">class_c</span><span class="p p-Indicator">]</span>
 <span class="w">      </span><span class="nt">missing_value_strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">drop_row</span>
 <span class="w">    </span><span class="nt">decoder</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">classifier</span>
@@ -6307,7 +6309,7 @@ parseable as JSON arrays of floats whose length equals the number of classes.</p
 </thead>
 <tbody>
 <tr>
-<td><code>vocab</code></td>
+<td><code>preprocessing.vocab</code></td>
 <td>list[str]</td>
 <td>Ordered list of class names.  <strong>Required</strong> — <code>category_distribution</code> has no way to infer the vocabulary from the soft-label vectors.</td>
 </tr>

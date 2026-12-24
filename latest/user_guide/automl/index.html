@@ -1744,6 +1744,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#sampling-configs-without-a-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sampling configs without a search
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5333,6 +5344,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#sampling-configs-without-a-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sampling configs without a search
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -5363,6 +5385,7 @@ and use is <a href="https://medium.com/ludwig-ai/ludwig-automl-for-deep-learning
 Async HyperBand search job across a set of hyperparameters and ranges, limited by the specified time budget.  It returns
 the set of models produced by the trials in the search sorted from best to worst, along with a hyperparameter search report,
 which can be inspected manually or post-processed by various Ludwig visualization tools.</p>
+<p>For tabular data, it uses the <a href="../../configuration/combiner/"><code>ft_transformer</code></a> combiner.</p>
 <p>Users can audit and interact with Ludwig AutoML in various ways, described below.</p>
 <h3 id="auto_train">auto_train<a class="headerlink" href="#auto_train" title="Permanent link">&para;</a></h3>
 <p>The basic API for Ludwig AutoML is <code>auto_train</code>.  A simple example of its invocation can be found
@@ -5469,6 +5492,26 @@ rather than minimal loss of all combined output features, which is the default.<
 <span class="n">pprint</span><span class="o">.</span><span class="n">pprint</span><span class="p">(</span><span class="n">auto_train_results</span><span class="p">)</span>
 </code></pre></div>
 <p><a href="https://github.com/ludwig-ai/experiments/blob/main/automl/validation/mushroom_edibility/run_auto_train_1hr_max_accuracy.py">Source</a></p>
+<h3 id="sampling-configs-without-a-search">Sampling configs without a search<a class="headerlink" href="#sampling-configs-without-a-search" title="Permanent link">&para;</a></h3>
+<p><code>configs_from_dataframe</code> infers the feature types of a dataset, and returns different configs with encoders, combiners and
+decoders that fit them. Large datasets get fewer epochs. <code>validate_config_for_dataset</code> checks a config against the dataset
+without training.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">LudwigModel</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.automl.config_sampler</span><span class="w"> </span><span class="kn">import</span> <span class="n">configs_from_dataframe</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.automl.config_validator</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate_config_for_dataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ludwig.automl.target_detection</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect_target_column</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"customers.csv"</span><span class="p">)</span>
+<span class="n">target</span> <span class="o">=</span> <span class="n">detect_target_column</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="o">.</span><span class="n">column</span>  <span class="c1"># or the name of your target column</span>
+
+<span class="k">for</span> <span class="n">sample</span> <span class="ow">in</span> <span class="n">configs_from_dataframe</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">5</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">validate_config_for_dataset</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">config_dict</span><span class="p">,</span> <span class="n">df</span><span class="p">):</span>
+        <span class="n">LudwigModel</span><span class="p">(</span><span class="n">sample</span><span class="o">.</span><span class="n">config_dict</span><span class="p">)</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="n">df</span><span class="p">)</span>
+</code></pre></div>
+<p>To choose from your own options, pass <code>search_space=SearchSpace("my_search_space")</code> with a directory that contains YAML
+files in <code>encoders/</code>, <code>combiners/</code> and <code>decoders/</code>, and a <code>trainer.yaml</code>. <code>SearchSpace</code> is in <code>ludwig.automl.search_space</code>.</p>
 
 
 

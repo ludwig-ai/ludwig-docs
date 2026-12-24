@@ -5650,11 +5650,11 @@
 <li>⚡ <strong>Optimized for scale and efficiency:</strong> automatic batch size selection, distributed training (<a href="https://pytorch.org/tutorials/beginner/ddp_series_theory.html">DDP</a>, <a href="https://github.com/microsoft/DeepSpeed">DeepSpeed</a>), parameter efficient fine-tuning (<a href="https://github.com/huggingface/peft">PEFT</a>), 4-bit quantization (QLoRA), torchao QAT, multi-adapter PEFT, GRPO reward-based alignment, and larger-than-memory datasets.</li>
 <li>📐 <strong>Expert level control:</strong> retain full control of your models down to the activation functions. Support for hyperparameter optimization, explainability, and rich metric visualizations.</li>
 <li>🧱 <strong>Modular and extensible:</strong> experiment with different model architectures, tasks, features, and modalities with just a few parameter changes in the config. Think building blocks for deep learning.</li>
-<li>🚢 <strong>Engineered for production:</strong> prebuilt <a href="https://hub.docker.com/u/ludwigai">Docker</a> containers, native support for running with <a href="https://www.ray.io/">Ray</a> on <a href="https://github.com/ray-project/kuberay">Kubernetes</a>, export models to <a href="https://pytorch.org/docs/stable/jit.html">Torchscript</a> and <a href="https://developer.nvidia.com/triton-inference-server">Triton</a>, upload to <a href="https://huggingface.co/models">HuggingFace</a> with one command.</li>
+<li>🚢 <strong>Engineered for production:</strong> prebuilt <a href="https://hub.docker.com/u/ludwigai">Docker</a> containers, native support for running with <a href="https://www.ray.io/">Ray</a> on <a href="https://github.com/ray-project/kuberay">Kubernetes</a>, export models to <a href="user_guide/model_export/">SafeTensors, <code>torch.export</code> and ONNX</a>, upload to <a href="https://huggingface.co/models">HuggingFace</a> with one command.</li>
 </ul>
 <p>Ludwig is hosted by the
 <a href="https://lfaidata.foundation/">Linux Foundation AI &amp; Data</a>.</p>
-<p><strong>Tech stack:</strong> Python 3.12 | PyTorch 2.6 | Pydantic 2 | Transformers 5 | Ray 2.54</p>
+<p><strong>Tech stack:</strong> Python 3.12+ | PyTorch 2.11+ | Pydantic 2 | Transformers 5 | Ray 2.10+</p>
 <p><img alt="img" src="https://raw.githubusercontent.com/ludwig-ai/ludwig-docs/main/docs/images/ludwig_legos_unanimated.gif" /></p>
 <h2 id="installation">💾 Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
 <p>Install from PyPI. Be aware that Ludwig requires Python 3.12+.</p>
@@ -5907,8 +5907,8 @@ if you have any questions.</p>
   Launch a REST API for your trained Ludwig model.</p>
 <div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>serve<span class="w"> </span>--model_path<span class="o">=</span>/path/to/model
 </code></pre></div>
-<p>Ludwig supports exporting models to efficient Torchscript bundles.</p>
-<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>export_torchscript<span class="w"> </span>-–model_path<span class="o">=</span>/path/to/model
+<p>Ludwig exports models to SafeTensors, <code>torch.export</code> bundles and ONNX.</p>
+<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>export_model<span class="w"> </span>--model_path<span class="w"> </span>/path/to/model<span class="w"> </span>--output_path<span class="w"> </span>exported<span class="w"> </span>--format<span class="w"> </span>onnx
 </code></pre></div>
 <h2 id="task-gallery">🗂️ Task Gallery<a class="headerlink" href="#task-gallery" title="Permanent link">&para;</a></h2>
 <p>Ludwig ships with <strong>500+ built-in datasets</strong> covering every major ML task.  Each dataset can be

@@ -5562,14 +5562,14 @@
 your machine learning task. This is useful for rapid prototyping, onboarding new users, or
 automating ML pipeline setup.</p>
 <h3 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h3>
-<p><code>ludwig.config_generation.generate_config</code> sends your task description to Claude or GPT-4, along
+<p><code>ludwig.config_generation.generate_config</code> sends your task description to Claude or GPT, along
 with a compact representation of Ludwig's configuration schema. The LLM returns a JSON config
 that is then validated with full Pydantic validation before being returned to you.</p>
 <h3 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h3>
 <p>Install an LLM provider SDK:</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>anthropic<span class="w">    </span><span class="c1"># for Claude (default)</span>
 <span class="c1"># or</span>
-pip<span class="w"> </span>install<span class="w"> </span>openai<span class="w">       </span><span class="c1"># for GPT-4o</span>
+pip<span class="w"> </span>install<span class="w"> </span>openai<span class="w">       </span><span class="c1"># for GPT</span>
 </code></pre></div>
 <p>Set your API key:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_API_KEY</span><span class="o">=</span>sk-ant-...
@@ -5607,8 +5607,8 @@ pip<span class="w"> </span>install<span class="w"> </span>openai<span class="w">
 </tr>
 <tr>
 <td><code>model</code></td>
-<td><code>claude-sonnet-4-20250514</code></td>
-<td>LLM to use. Claude models start with <code>claude-</code>, OpenAI with <code>gpt-</code></td>
+<td><code>claude-sonnet-5-5</code></td>
+<td>LLM to use. Claude models start with <code>claude-</code>, OpenAI with <code>gpt-</code>. If only the OpenAI package is installed, the default is <code>gpt-6.2-sol</code></td>
 </tr>
 <tr>
 <td><code>api_key</code></td>
@@ -5655,8 +5655,8 @@ pip<span class="w"> </span>install<span class="w"> </span>openai<span class="w">
 <p>Save to file:
 <div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>generate_config<span class="w"> </span><span class="s2">"classify email as spam or ham"</span><span class="w"> </span>--output<span class="w"> </span>config.yaml
 </code></pre></div></p>
-<p>Use GPT-4o:
-<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>generate_config<span class="w"> </span>--model<span class="w"> </span>gpt-4o<span class="w"> </span><span class="s2">"predict churn from user activity metrics"</span>
+<p>Use GPT:
+<div class="highlight"><pre><span></span><code>ludwig<span class="w"> </span>generate_config<span class="w"> </span>--model<span class="w"> </span>gpt-6.2-sol<span class="w"> </span><span class="s2">"predict churn from user activity metrics"</span>
 </code></pre></div></p>
 <h3 id="inspecting-and-editing-the-generated-config">Inspecting and editing the generated config<a class="headerlink" href="#inspecting-and-editing-the-generated-config" title="Permanent link">&para;</a></h3>
 <p>Always review the generated config before training. Print it as YAML:</p>

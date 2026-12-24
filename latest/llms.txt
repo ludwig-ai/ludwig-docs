@@ -1,6 +1,6 @@
 # Ludwig
 
-> Ludwig is an open-source declarative deep learning framework that lets you train, fine-tune, and deploy models with a YAML config file — no custom PyTorch or TensorFlow code required. Supports LLM fine-tuning (LoRA/QLoRA), GRPO alignment, multimodal training, distributed training on Ray, and 30+ data types out of the box.
+> Ludwig is an open-source declarative deep learning framework that lets you train, fine-tune, and deploy models with a YAML config file — no custom PyTorch or TensorFlow code required. Supports LLM fine-tuning (LoRA/QLoRA), GRPO, DPO, KTO and ORPO alignment, multimodal training, distributed training on Ray, and 30+ data types out of the box.
 
 Ludwig is maintained by the Linux Foundation AI & Data and has 10,000+ GitHub stars. It is designed for both researchers who want rapid experimentation and engineers who need production-grade ML pipelines. The same YAML config drives local training, Ray-distributed multi-GPU runs, and deployment via REST API.
 
@@ -21,9 +21,10 @@ Ludwig is maintained by the Linux Foundation AI & Data and has 10,000+ GitHub st
 - [In-context learning](https://ludwig.ai/latest/user_guide/llms/in_context_learning/) – Zero-shot and few-shot inference without training
 - [Distributed training](https://ludwig.ai/latest/user_guide/distributed_training/) – DDP, FSDP, DeepSpeed on Ray
 - [AutoML](https://ludwig.ai/latest/user_guide/automl/) – Automatic architecture search and hyperparameter optimization
-- [Hyperparameter optimization](https://ludwig.ai/latest/user_guide/hyperopt/) – Grid search, random, Bayesian with Ray Tune
+- [Hyperparameter optimization](https://ludwig.ai/latest/user_guide/hyperopt/) – Grid search, random and Bayesian search with Optuna or Ray Tune
+- [Uncertainty and calibration](https://ludwig.ai/latest/user_guide/uncertainty/) – Temperature scaling and Monte Carlo dropout
 - [GPUs](https://ludwig.ai/latest/user_guide/gpus/) – Single-GPU and multi-GPU setup
-- [Model export](https://ludwig.ai/latest/user_guide/model_export/) – TorchScript, ONNX, Triton, HuggingFace Hub
+- [Model export](https://ludwig.ai/latest/user_guide/model_export/) – SafeTensors, torch.export, ONNX
 - [Third-party integrations](https://ludwig.ai/latest/user_guide/integrations/) – MLflow, Weights & Biases, Comet, DVC
 
 ## Configuration Reference
@@ -32,7 +33,7 @@ Ludwig is maintained by the Linux Foundation AI & Data and has 10,000+ GitHub st
 - [Large Language Model config](https://ludwig.ai/latest/configuration/large_language_model/) – base_model, quantization, adapter, PEFT
 - [Encoder selection guide](https://ludwig.ai/latest/configuration/encoder_selection_guide/) – Which encoder to use for text, image, audio, tabular
 - [Trainer config](https://ludwig.ai/latest/configuration/trainer/) – Epochs, learning rate, scheduler, optimizer
-- [Backend config](https://ludwig.ai/latest/configuration/backend/) – Ray, local, Horovod settings
+- [Backend config](https://ludwig.ai/latest/configuration/backend/) – Ray and local settings, DDP, FSDP, DeepSpeed
 - [Preprocessing config](https://ludwig.ai/latest/configuration/preprocessing/) – Per-feature preprocessing options
 - [Combiner config](https://ludwig.ai/latest/configuration/combiner/) – concat, tabnet, transformer, project_aggregate
 
@@ -43,6 +44,8 @@ Ludwig is maintained by the Linux Foundation AI & Data and has 10,000+ GitHub st
 - [Number features](https://ludwig.ai/latest/configuration/features/number_features/) – Normalization, missing value handling
 - [Audio features](https://ludwig.ai/latest/configuration/features/audio_features/) – Encoders: STFT, mel, wav2vec2, encodec
 - [Time series features](https://ludwig.ai/latest/configuration/features/time_series_features/) – Transformer encoder, window size, forecasting
+- [Anomaly features](https://ludwig.ai/latest/configuration/features/anomaly_features/) – Deep SVDD, Deep SAD, DROCC
+- [Loss functions](https://ludwig.ai/latest/configuration/features/loss_functions/) – Focal, Dice, Poly, CORN, contrastive, open-set
 - [Supported data types](https://ludwig.ai/latest/configuration/features/supported_data_types/) – All 14 supported feature types
 
 ## Examples

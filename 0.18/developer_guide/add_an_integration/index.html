@@ -5448,7 +5448,7 @@ with the third-party system it integrates with, matching its file name.</p>
 </code></pre></div>
 <h2 id="3-implement-callback-methods">3. Implement callback methods<a class="headerlink" href="#3-implement-callback-methods" title="Permanent link">&para;</a></h2>
 <p>Ludwig provides the following callbacks which you can implement to add functionality to Ludwig. All the following
-methods are optional:</p>
+methods are optional. Accept <code>**kwargs</code> in all of them except for <code>on_cmdline</code>, because Ludwig can pass more arguments:</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">on_cmdline</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cmd</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]):</span>
 <span class="w">    </span><span class="sd">"""Called when Ludwig is run on the command line with the callback enabled.</span>
 
@@ -5550,7 +5550,7 @@ methods are optional:</p>
     <span class="n">experiment_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_directory</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">resume</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="n">resume_directory</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
 <span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Called after preprocessing, but before the creation of the model and</span>
 <span class="sd">    trainer objects.</span>
@@ -5562,7 +5562,7 @@ methods are optional:</p>
 <span class="sd">    :param experiment_name: The experiment name.</span>
 <span class="sd">    :param model_name: The model name.</span>
 <span class="sd">    :param output_directory: file path to where training results are stored.</span>
-<span class="sd">    :param resume: model directory to resume training from, or None.</span>
+<span class="sd">    :param resume_directory: model directory to resume training from, or None.</span>
 <span class="sd">    """</span>
     <span class="k">pass</span>
 
@@ -5603,7 +5603,7 @@ methods are optional:</p>
     <span class="k">pass</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">on_trainer_train_teardown</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trainer</span><span class="p">,</span> <span class="n">progress_tracker</span><span class="p">,</span> <span class="n">is_coordinator</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">on_trainer_train_teardown</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trainer</span><span class="p">,</span> <span class="n">progress_tracker</span><span class="p">,</span> <span class="n">save_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">is_coordinator</span><span class="p">:</span> <span class="nb">bool</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Called in every trainer (distributed or local) after training completes.</span>
 
 <span class="sd">    :param trainer: The trainer instance.</span>
@@ -5627,7 +5627,7 @@ methods are optional:</p>
     <span class="k">pass</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">on_batch_end</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trainer</span><span class="p">,</span> <span class="n">progress_tracker</span><span class="p">,</span> <span class="n">save_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">on_batch_end</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trainer</span><span class="p">,</span> <span class="n">progress_tracker</span><span class="p">,</span> <span class="n">save_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sync_step</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Called on coordinator only after each batch.</span>
 
 <span class="sd">    :param trainer: The trainer instance.</span>
@@ -5809,13 +5809,57 @@ methods are optional:</p>
 <span class="sd">    """</span>
     <span class="k">pass</span>
 </code></pre></div>
+<p>These methods are also available:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Called</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on_preprocess_progress(progress)</code></td>
+<td>During preprocessing, with a number from 0 to 1</td>
+</tr>
+<tr>
+<td><code>on_eval_start</code> and <code>on_eval_end(trainer, progress_tracker, save_path)</code></td>
+<td>Before and after each evaluation during training</td>
+</tr>
+<tr>
+<td><code>on_checkpoint(trainer, progress_tracker)</code></td>
+<td>After saving a checkpoint</td>
+</tr>
+<tr>
+<td><code>on_save_best_checkpoint(trainer, progress_tracker, save_path)</code></td>
+<td>After saving the best model so far</td>
+</tr>
+<tr>
+<td><code>on_resume_training(is_coordinator)</code></td>
+<td>When training is resumed</td>
+</tr>
+<tr>
+<td><code>should_early_stop(trainer, progress_tracker, is_coordinator)</code></td>
+<td>After each evaluation. Return <code>True</code> to stop the training</td>
+</tr>
+<tr>
+<td><code>should_stop_hyperopt()</code></td>
+<td>Return <code>True</code> to stop the hyperparameter optimization</td>
+</tr>
+<tr>
+<td><code>on_ludwig_end()</code></td>
+<td>At the end of a Ludwig command</td>
+</tr>
+</tbody>
+</table>
+<p>With the Optuna executor, <code>on_hyperopt_trial_end</code> also gets <code>metric_name</code>, <code>metric_score</code> and <code>error</code> as keyword arguments.</p>
 <p>If you would like to add additional actions not already handled by the above:</p>
 <ol>
 <li>Add them to the appropriate calling location.</li>
 <li>Add the associated method to your callback class.</li>
 <li>Write a docstring, and add it to this documentation page.</li>
 </ol>
-<p>See existing calls in <code>ludwig/callbacks.py</code> as a pattern to follow.</p>
+<p>See existing calls in <code>ludwig/callbacks/__init__.py</code> as a pattern to follow.</p>
 <h3 id="attaching-callbacks-per-training-run">Attaching callbacks per training run<a class="headerlink" href="#attaching-callbacks-per-training-run" title="Permanent link">&para;</a></h3>
 <p>Callbacks passed to <code>LudwigModel(callbacks=[...])</code> are attached for the lifetime of the model object and fire on every
 call to <code>train()</code>. If you need a callback active for only a single training run — for example, to attach a run tracker
@@ -5833,7 +5877,7 @@ to one experiment without rebuilding the model — you can pass it directly to <
 <span class="c1"># Subsequent train() calls are not affected</span>
 <span class="n">results2</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="s2">"data2.csv"</span><span class="p">)</span>
 </code></pre></div>
-<p>Per-call callbacks are merged with any callbacks already attached to the model and receive the full set of lifecycle
+<p><code>predict()</code> has the same parameter. Per-call callbacks are merged with any callbacks already attached to the model and receive the full set of lifecycle
 events (<code>on_train_init</code>, <code>on_train_start</code>, <code>on_epoch_end</code>, <code>on_train_end</code>, etc.) for that run. They do not persist
 after <code>train()</code> returns.</p>
 <h2 id="4-import-the-new-callback">4. Import the new callback<a class="headerlink" href="#4-import-the-new-callback" title="Permanent link">&para;</a></h2>

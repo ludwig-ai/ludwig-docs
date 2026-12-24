@@ -6004,9 +6004,9 @@
 <td>Good for variable-length sequences</td>
 </tr>
 <tr>
-<td><code>transformer</code></td>
-<td>Self-attention over frames</td>
-<td>Best accuracy when data is sufficient</td>
+<td><code>wav2vec2</code>, <code>hubert</code>, <code>whisper</code></td>
+<td>Pretrained on speech</td>
+<td>Best accuracy, also with little data. Need a GPU for fine-tuning</td>
 </tr>
 <tr>
 <td><code>parallel_cnn</code></td>
@@ -6015,15 +6015,13 @@
 </tr>
 </tbody>
 </table>
-<p>For small datasets like EMO-DB, <code>stacked_cnn</code> is a practical choice. For larger datasets, consider the <code>transformer</code> encoder:</p>
+<p>For small datasets like EMO-DB, <code>stacked_cnn</code> is a practical choice. For better accuracy, use a pretrained encoder:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">input_features</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">audio</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">audio</span>
 <span class="w">    </span><span class="nt">encoder</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">transformer</span>
-<span class="w">      </span><span class="nt">num_heads</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
-<span class="w">      </span><span class="nt">num_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
-<span class="w">      </span><span class="nt">hidden_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wav2vec2</span>
+<span class="w">      </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 <h4 id="using-additional-speaker-features">Using Additional Speaker Features<a class="headerlink" href="#using-additional-speaker-features" title="Permanent link">&para;</a></h4>
 <p>EMO-DB also includes speaker metadata. Adding <code>gender</code> and <code>age</code> as additional inputs can improve accuracy on small datasets:</p>

@@ -2716,6 +2716,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#options-of-the-softmax-cross-entropy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options of the softmax cross-entropy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#corn-ordered-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CORN (ordered classes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#focal-loss" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5385,6 +5407,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#options-of-the-softmax-cross-entropy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options of the softmax cross-entropy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#corn-ordered-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CORN (ordered classes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#focal-loss" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5508,6 +5552,61 @@ losses), see the per-feature-type pages under <strong>Features</strong>.</p>
 <p class="admonition-title">Ludwig 0.18.3 or later</p>
 <p>In earlier versions, training with most of these losses fails.</p>
 </div>
+<hr />
+<h3 id="options-of-the-softmax-cross-entropy">Options of the softmax cross-entropy<a class="headerlink" href="#options-of-the-softmax-cross-entropy" title="Permanent link">&para;</a></h3>
+<p>Registered on: <code>category</code>, <code>text</code>, <code>sequence</code>.</p>
+<p>The default losses of these features have options for noisy or similar classes. <code>binary_weighted_cross_entropy</code> has the
+first two of them.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>robust_lambda</code></td>
+<td>From 0 to 1. Mixes the loss with a constant, for noisy labels</td>
+</tr>
+<tr>
+<td><code>confidence_penalty</code></td>
+<td>Penalizes predictions that are too confident, for noisy labels</td>
+</tr>
+<tr>
+<td><code>class_similarities</code></td>
+<td>A matrix with the similarities of all pairs of classes. Mistakes between similar classes cost less</td>
+</tr>
+<tr>
+<td><code>class_similarities_temperature</code></td>
+<td>Has to be greater than 0 to use <code>class_similarities</code>. Higher values spread the target more evenly over all classes</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="nt">output_features</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">label</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">category</span>
+<span class="w">    </span><span class="nt">loss</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">softmax_cross_entropy</span>
+<span class="w">      </span><span class="nt">confidence_penalty</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
+</code></pre></div>
+<p>Text and sequence outputs also have <code>unique</code>, which counts each token only once per example.</p>
+<hr />
+<h3 id="corn-ordered-classes">CORN (ordered classes)<a class="headerlink" href="#corn-ordered-classes" title="Permanent link">&para;</a></h3>
+<p>Registered on: <code>category</code>.</p>
+<p><a href="https://arxiv.org/abs/2111.08851">CORN</a> (Shi et al., 2021) is for classes with an order, such as ratings, grades or
+levels of severity. It learns for each class whether the label is above it, so predicting 4 stars instead of 5 is a smaller
+mistake than predicting 1 star.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">output_features</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">severity</span>
+<span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">category</span>
+<span class="w">    </span><span class="nt">preprocessing</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">class_order</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">low</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">medium</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">high</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">loss</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">corn</span>
+</code></pre></div>
+<p>If you do not set <code>class_order</code>, numbers are sorted by their size, and other classes alphabetically. A warning tells you
+the order if the classes are not numbers.</p>
 <hr />
 <h3 id="focal-loss">Focal loss<a class="headerlink" href="#focal-loss" title="Permanent link">&para;</a></h3>
 <p>Registered on: <code>binary</code>, <code>category</code>, <code>image</code>.</p>

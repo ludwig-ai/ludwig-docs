@@ -5439,6 +5439,8 @@
 pre-built <a href="https://hub.docker.com/search?q=ludwigai"><code>docker</code></a> images.</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>ludwig
 </code></pre></div>
+<p>Ludwig needs Python 3.12 or later, and installs PyTorch 2.11 or later. To read audio files, install
+<a href="https://ffmpeg.org/">FFmpeg</a> too, for example with <code>apt install ffmpeg</code> or <code>brew install ffmpeg</code>.</p>
 <p>For large or long-running workloads, Ludwig can be run remotely in the cloud or on a private compute cluster using <a href="../ray/"><code>Ray</code></a>.</p>
 <h3 id="install-additional-packages">Install additional packages<a class="headerlink" href="#install-additional-packages" title="Permanent link">&para;</a></h3>
 <p>Optional Ludwig functionality is separated out into subpackages. Install what you need:</p>
@@ -5446,7 +5448,7 @@ pre-built <a href="https://hub.docker.com/search?q=ludwigai"><code>docker</code>
 <li><code>ludwig[llm]</code> for LLM dependencies.</li>
 <li><code>ludwig[serve]</code> for serving dependencies.</li>
 <li><code>ludwig[viz]</code> for visualization dependencies.</li>
-<li><code>ludwig[hyperopt]</code> for hyperparameter optimization dependencies.</li>
+<li><code>ludwig[hyperopt]</code> for hyperparameter optimization with <a href="https://docs.ray.io/en/latest/tune/index.html">Ray Tune</a> or <a href="https://optuna.org/">Optuna</a>.</li>
 <li><code>ludwig[distributed]</code> for distributed training on <a href="https://www.ray.io/">Ray</a> using <a href="https://dask.org/">Dask</a>.</li>
 <li><code>ludwig[explain]</code> for prediction explanations.</li>
 <li><code>ludwig[test]</code> for running ludwig's integration and unit tests.</li>

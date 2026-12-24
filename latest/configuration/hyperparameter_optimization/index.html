@@ -5904,7 +5904,7 @@ Ray cluster.</p>
 <span class="nt">defaults</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">text</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">preprocessing</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">word_vocab_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span>
+<span class="w">      </span><span class="nt">most_common</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span>
 <span class="nt">trainer</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">learning_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.001</span>
 <span class="w">  </span><span class="nt">optimizer</span><span class="p">:</span>
@@ -5922,7 +5922,7 @@ Ray cluster.</p>
 <span class="w">    </span><span class="nt">trainer.optimizer.type</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">space</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">choice</span>
 <span class="w">      </span><span class="nt">categories</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">sgd</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">adam</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">adagrad</span><span class="p p-Indicator">]</span>
-<span class="w">    </span><span class="nt">preprocessing.text.word_vocab_size</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">title.preprocessing.most_common</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">space</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">qrandint</span>
 <span class="w">      </span><span class="nt">lower</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">700</span>
 <span class="w">      </span><span class="nt">upper</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1200</span>
@@ -5933,7 +5933,7 @@ Ray cluster.</p>
 <span class="w">      </span><span class="nt">upper</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
 <span class="w">    </span><span class="nt">title.encoder.cell_type</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">space</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">choice</span>
-<span class="w">      </span><span class="nt">values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">rnn</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">gru</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">lstm</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">categories</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">rnn</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">gru</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">lstm</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="nt">search_alg</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">random</span>
 <span class="w">  </span><span class="nt">executor</span><span class="p">:</span>

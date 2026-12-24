@@ -5550,8 +5550,8 @@ across probability buckets.  Lower is better; a perfectly calibrated model has E
 <span class="w">      </span><span class="nt">dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2</span>
 <span class="w">      </span><span class="nt">mc_dropout_samples</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20</span>
 </code></pre></div>
-<p>With <code>mc_dropout_samples &gt; 0</code>, Ludwig runs the decoder 20 times at inference with dropout active and returns
-the <strong>mean</strong> prediction and an <strong>uncertainty</strong> tensor capturing variance across samples.</p>
+<p>With <code>mc_dropout_samples &gt; 0</code>, Ludwig runs the combiner and the decoder 20 times at inference with dropout
+active. It returns the <strong>mean</strong> probabilities, and the column <code>label_uncertainty</code> with their variance.</p>
 <h3 id="when-to-calibrate">When to calibrate<a class="headerlink" href="#when-to-calibrate" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Safety-critical applications</strong> where predicted confidence is acted upon (medical, finance, autonomous systems).</li>

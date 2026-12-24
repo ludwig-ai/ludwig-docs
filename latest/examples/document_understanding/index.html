@@ -6000,13 +6000,14 @@
 </code></pre></div>
 <p>For documents with very small text, using a higher resolution (384×384) can significantly improve accuracy.</p>
 <h4 id="document-specialized-models">Document-Specialized Models<a class="headerlink" href="#document-specialized-models" title="Permanent link">&para;</a></h4>
-<p>General-purpose ViT models are pre-trained on natural images, not document scans. Document-specialized models trained on IIT-CDIP, DocBank, or PubLayNet perform much better on document understanding tasks. You can use these via the <code>auto_transformer</code> encoder for image inputs or by fine-tuning from a document-aware checkpoint:</p>
+<p>General-purpose ViT models are pre-trained on natural images, not document scans. For small text, a model with a higher resolution usually helps more than a larger one. The <code>timm</code> encoder can use any image model of the <a href="https://huggingface.co/timm">timm</a> library:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">input_features</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image_path</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image</span>
 <span class="w">    </span><span class="nt">encoder</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auto_transformer</span>
-<span class="w">      </span><span class="nt">pretrained_model_name_or_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">microsoft/dit-base</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">timm</span>
+<span class="w">      </span><span class="nt">model_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vit_base_patch16_384</span>
+<span class="w">      </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">      </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 <h4 id="treating-docvqa-as-extractive-qa">Treating DocVQA as Extractive QA<a class="headerlink" href="#treating-docvqa-as-extractive-qa" title="Permanent link">&para;</a></h4>

@@ -117,6 +117,9 @@ entirely from training. In practice, this can speed up training during fine-tuni
 
 ![Embedding Cache Architecture](../../images/cache_encoder_embeddings.png)
 
+A model that was trained this way needs the original pretrained model to make predictions too, because Ludwig computes the embeddings with
+it. Embeddings cannot be cached if `reduce_output` is `attention` or `attention_pooling`, because these reductions have weights that are trained.
+
 When the embeddings are cached in the preprocessed data, we replace the respective encoder in the ECD model at training time with a shim “Skip Encoder” that passes the input tensor data directly into the downstream combiner for concatenation with other input features. At prediction time and when [exporting the model to TorchScript](../model_export.md), the Skip Encoder is replaced with the original encoder and its pretrained weights.
 
 While embedding caching is useful for a single model training run because it pays the cost of the forward pass on the large pretrained model for only a single epoch, it can be even more valuable in subsequent experiments. Because Ludwig caches preprocessed data and reuses it for new model training experiments (when preprocessing parameters are the same), any subsequent training runs for the same dataset will require no forward passes on the pretrained model whatsoever.

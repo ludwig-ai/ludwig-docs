@@ -633,6 +633,15 @@ optional arguments:
                         the level of logging to use
   -p PORT, --port PORT  port for server (default: 8000)
   -H HOST, --host HOST  host for server (default: 0.0.0.0)
+  -ao [ALLOWED_ORIGINS ...], --allowed_origins [ALLOWED_ORIGINS ...]
+                        A list of origins that should be permitted to make
+                        cross-origin requests. Use "*" to allow any origin.
+  -t PREDICTION_TIMEOUT, --prediction_timeout PREDICTION_TIMEOUT
+                        Maximum seconds to wait for a prediction before
+                        returning HTTP 504 (default: 30.0)
+  -r MAX_BATCH_ROWS, --max_batch_rows MAX_BATCH_ROWS
+                        Maximum rows of a batch prediction request before
+                        returning HTTP 413 (default: 256)
 ```
 
 The most important argument is `--model_path` where you have to specify the path of the model to load.
@@ -675,6 +684,8 @@ Additional form fields can be used to provide file resources like images that ar
 Batch prediction example:
 
 `curl http://0.0.0.0:8000/batch_predict -X POST -F 'dataset={"columns": ["a", "b"], "data": [[1, 2], [3, 4]]}'`
+
+Requests and uploads have [limits](serving.md#limits), such as 256 rows per batch.
 
 # visualize
 

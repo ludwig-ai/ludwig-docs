@@ -12,12 +12,16 @@ Ludwig implements two loss functions from Dhamija et al., NeurIPS 2018
 | `entropic_open_set` | `category`, `binary` | CE on known samples + entropy maximisation on background samples |
 | `objectosphere` | `category`, `binary` | CE + norm push (known) + entropy + norm suppression (background) |
 
+Training with them requires Ludwig 0.18.3 or later.
+
 Both losses require a **background class** to be present in the training data: a special label
 assigned to the unknown/unwanted inputs that the model should be uncertain about.
 
 ---
 
 ## How they work
+
+Both losses are the mean over all samples of a batch.
 
 ### Entropic Open-Set Loss
 
@@ -140,14 +144,13 @@ Expected output:
 Model                  | Max-prob (known) | Max-prob (unknown) | Norm known | Norm unknown
 -----------------------|-----------------|-------------------|------------|-------------
 CE Baseline            |           0.998  |              0.741 |      8.828 |        5.375
-Entropic Open-Set      |           0.974  |              0.273 |      6.254 |        0.637
-Objectosphere          |           0.874  |              0.363 |     13.843 |        2.361
+Entropic Open-Set      |           0.985  |              0.330 |      6.634 |        1.029
+Objectosphere          |           0.903  |              0.436 |     14.083 |        4.525
 ```
 
 The agnostophobia losses clearly reduce the model's confidence on unknown inputs while
 preserving accuracy on known classes.  Objectosphere additionally creates a large norm
-gap between known (≈ 5.2) and unknown (≈ 0.2) samples, enabling near-perfect unknown
-detection with a simple threshold.
+gap between known (≈ 14) and unknown (≈ 4.5) samples, so a threshold on the norm can detect unknown ones.
 
 ---
 

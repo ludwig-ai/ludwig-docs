@@ -275,10 +275,14 @@ For DPO, KTO and ORPO, the statistics include the metrics that training reports:
 | `reward_accuracy` | Share of the preferences that the model respects |
 
 The dataset needs the `rejected` or `label` column too. Without it, `loss` is the next token loss, which says nothing about
-the preferences, and a warning tells you so. DPO and KTO compare the model with the base model, so evaluating a model
-without an adapter, or with a merged one, needs memory for both.
+the preferences, and a warning tells you so. DPO and KTO compare the model with the one that training started from, so
+evaluating a model without an adapter, or with a merged one, needs memory for both.
 
-This requires Ludwig 0.18.2 and the local backend.
+If you continue training a model that was trained without an adapter, or whose adapter was merged, the starting point is no
+longer the base model. Then its weights are saved in the `starting_weights` folder next to the trained ones, since Ludwig
+0.18.3. Keep the folder to evaluate the model, or to resume its training.
+
+This requires Ludwig 0.18.2 or later and the local backend.
 
 ## Upload to HuggingFace Hub
 

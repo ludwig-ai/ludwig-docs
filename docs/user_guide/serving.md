@@ -1,6 +1,7 @@
 # Serving Ludwig Models
 
-Ludwig provides two serving options: a general-purpose REST API for ECD models and an OpenAI-compatible server for LLMs.
+Ludwig provides two REST servers for ECD models, one that reads forms with file uploads and one that reads JSON, and an
+OpenAI-compatible server for LLMs. Models can also be deployed with [Ray Serve](#ray-serve) and [KServe](#kserve).
 
 ## REST API Server
 
@@ -15,19 +16,19 @@ This spawns a FastAPI server with the following endpoints:
 | Endpoint | Method | Description |
 |----------|--------|-------------|
 | `/` | GET | Health check |
-| `/info` | GET | Model metadata (input/output features, model type) |
 | `/predict` | POST | Single-record prediction |
 | `/batch_predict` | POST | Batch prediction |
 | `/metrics` | GET | Prometheus metrics (if prometheus_client is installed) |
 
 ### Single prediction
 
-Send a JSON body with feature values:
+Send a form with a field for each input feature. Image and audio features need the file itself, with `@`:
 
 ```bash
 curl http://0.0.0.0:8000/predict -X POST \
-  -H "Content-Type: application/json" \
-  -d '{"text_feature": "words to predict", "number_feature": 42}'
+  -F "text_feature=words to predict" \
+  -F "number_feature=42" \
+  -F "image_feature=@photo.jpg"
 ```
 
 Response:
@@ -42,25 +43,24 @@ Response:
 
 ### Batch prediction
 
-Send a JSON array:
+Send the rows as JSON in the field `dataset`. Image and audio columns hold the names of files that are uploaded in the
+same request:
 
 ```bash
 curl http://0.0.0.0:8000/batch_predict -X POST \
-  -H "Content-Type: application/json" \
-  -d '[{"text": "first example"}, {"text": "second example"}]'
+  -F 'dataset={"columns": ["text_feature", "image_feature"], "data": [["first", "a.jpg"], ["second", "b.jpg"]]}' \
+  -F "file=@a.jpg" \
+  -F "file=@b.jpg"
 ```
 
-### Features
+### JSON server
 
-- **Auto-generated Pydantic schemas** from model config for request/response validation
-- **Prometheus metrics** at `/metrics` with request count and latency histograms
-- **Structured logging** of every request (method, path, status, duration, client)
-- **Configurable timeout** for long predictions (returns HTTP 504 on timeout)
-- **Model hot-swap** via dependency injection
-
-### Python API
+`ludwig.serve_v2` has an application that reads JSON bodies. It does not support image and audio inputs. In addition to the
+endpoints above, it describes the features of the model at `/info`, and it logs every request with its method, path,
+status, duration and client.
 
 ```python
+import uvicorn
 from ludwig.serve_v2 import create_app
 
 app = create_app(
@@ -68,12 +68,54 @@ app = create_app(
     allowed_origins=["*"],
     prediction_timeout=300.0,
 )
-# Use with uvicorn, gunicorn, or any ASGI server
+uvicorn.run(app, host="0.0.0.0", port=8000)
 ```
 
-The same timeout is exposed as the `--prediction_timeout` flag on `ludwig serve`. Requests
-that exceed the timeout return HTTP 504 and are emitted through the structured-logging
-middleware so they can be aggregated by downstream log collectors.
+```bash
+curl http://0.0.0.0:8000/predict -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"text_feature": "words to predict", "number_feature": 42}'
+
+curl http://0.0.0.0:8000/batch_predict -X POST \
+  -H "Content-Type: application/json" \
+  -d '[{"text_feature": "first", "number_feature": 1}, {"text_feature": "second", "number_feature": 2}]'
+```
+
+### Limits
+
+Since Ludwig 0.18.3, all servers refuse work that would use up the resources of the machine:
+
+| Limit | Value | Status |
+|-------|-------|--------|
+| Size of a request | 64 MiB | 413 |
+| Rows of a batch | 256, or `--max_batch_rows` of `ludwig serve` | 413, or 400 with KServe |
+| Columns of a batch besides the inputs of the model | 1000 | 413 |
+| Time to receive a request | 30 seconds | 408 |
+| Incomplete requests over 1 MiB, together | 256 MiB | 503 |
+| Predictions at the same time, per process or replica | 2 | 503 |
+| Duration of a prediction | 30 seconds, or `--prediction_timeout` of `ludwig serve` | 504 |
+
+A prediction that timed out cannot be interrupted, so it counts as running until it ends. Ray Serve queues up to 100
+requests before it answers with 503. Split larger datasets into several requests, or use `ludwig predict`. Calls through a
+Ray Serve handle (`handle.predict.remote(...)`) are not limited in size or duration.
+
+Uploads to `ludwig serve` have further limits. Images and audio count once for each row that uses them:
+
+| Limit | Value |
+|-------|-------|
+| Size of a file | 16 MiB |
+| Pixels of an image, and of all images of a request | 16 million, 32 million |
+| Length of an audio file, and of all audio of a request | 10 minutes, 1 hour |
+| Samples of all audio of a request, over all channels | 64 million |
+| Image formats | JPEG, also with embedded previews, and PNG, GIF and WebP with a single frame |
+| Audio formats | WAV, MP3, FLAC, Ogg, AIFF, AAC, M4A, WebM, AU, CAF, WMA, Wave64, AC-3, TTA, VOC, WavPack, AMR and MPEG-TS |
+| Sampling rate | 4 to 384 kHz |
+
+If a feature has `sampling_rate_in_hz`, files with an unusual sampling rate, such as 47,999 Hz, can be refused, because
+the conversion takes too much work. A model that uses the same column as image or audio and as another type cannot be
+served.
+
+The servers do not authenticate clients. Put a gateway that does in front of a server that others can reach.
 
 ## LLM Serving with vLLM
 
@@ -135,6 +177,10 @@ curl http://localhost:8000/v1/models
 | `tensor_parallel_size` | 1 | Number of GPUs for tensor parallelism |
 | `quantization` | None | Quantization method: awq, gptq, fp8 |
 | `max_model_len` | auto | Maximum sequence length |
+
+Requests can have up to 64 MiB and 256 prompts. Generations take turns: up to 32 requests are accepted at the same time,
+and others get status 503. A generation that takes longer than `generation_timeout`, by default 600 seconds, gets status
+504.
 
 ### Using with OpenAI Python client
 
@@ -236,6 +282,9 @@ curl -X POST http://localhost:8080/v2/models/sentiment/infer \
   }'
 ```
 
+The endpoint `/v1/models/sentiment:predict` accepts `{"instances": [{"text": "I love this!"}]}`. Image and audio inputs are
+not supported.
+
 For full deployment examples (autoscaling, A/B testing, Kubernetes manifests) see the
 [Ray Serve and KServe example](../examples/ray_serve.md).
 
@@ -245,7 +294,7 @@ For full deployment examples (autoscaling, A/B testing, Kubernetes manifests) se
 
 | Option | Scale | Protocol | Best for |
 |--------|-------|----------|----------|
-| `ludwig serve` (FastAPI) | Single process | REST JSON | Development, simple APIs |
+| `ludwig serve` (FastAPI) | Single process | REST forms with uploads | Development, simple APIs |
 | Ray Serve | Multi-replica, autoscaling | REST JSON | Production on Ray clusters |
 | KServe | Kubernetes-native | OIP v2 | Enterprise Kubernetes |
-| `ludwig serve` (vLLM) | GPU-optimized | OpenAI-compatible | LLM serving |
+| `ludwig.serve_vllm` | GPU-optimized | OpenAI-compatible | LLM serving |

@@ -20,7 +20,8 @@ must have the following required keys:
 - `version`: The version of the dataset
 - `name`: The name of the dataset. This is the name which will be imported or passed into `get_datasets(dataset_name)`.
 - `description`: Human-readable description of the dataset. May contain multi-line text with links.
-- One of `download_urls`, `kaggle_competition`, or `kaggle_dataset_id`.
+- One of `download_urls`, `kaggle_competition`, `kaggle_dataset_id`, `huggingface_dataset_id`, or `openml_task_id`. For
+  Hugging Face datasets with several subsets, also set `huggingface_subsample`.
 
 Supported compressed archive and data file types will be inferred automatically from the file extension.
 

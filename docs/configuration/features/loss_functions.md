@@ -37,10 +37,6 @@ output_features:
 
 Text and sequence outputs also have `unique`, which counts each token only once per example.
 
-!!! note "Ludwig 0.18.4 or later"
-
-    Earlier versions ignored these options in softmax losses. Models that are already trained do not change.
-
 ---
 
 ## CORN (ordered classes)
@@ -63,11 +59,6 @@ output_features:
 
 If you do not set `class_order`, numbers are sorted by their size, and other classes alphabetically. A warning tells you
 the order if the classes are not numbers.
-
-!!! note "Ludwig 0.18.4 or later"
-
-    Earlier versions ordered the classes by their frequency, and their probabilities did not add up to 1. Train models
-    with this loss again.
 
 ---
 

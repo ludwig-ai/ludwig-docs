@@ -234,11 +234,6 @@ Temperature scaling is run automatically at the end of training using the valida
 The learned temperature is serialized with the model and applied at inference. It is the same as `calibration: true` of
 the output feature.
 
-!!! note "Ludwig 0.18.4 or later"
-
-    Earlier versions ignored `calibration` in the decoder, and did not save the temperature of models that were trained on
-    a GPU.
-
 `mc_dropout_samples` estimates the uncertainty of each prediction. See
 [Uncertainty](../../user_guide/uncertainty.md#mc-dropout).
 

@@ -91,11 +91,6 @@ Parameters:
 
 ### PLE Encoder
 
-!!! note "Ludwig 0.18.4 or later"
-
-    Earlier versions did not compute the bins of the `ple` and `bins` encoders from the data. They were always between 0
-    and 1. Models that are already trained keep these bins. Train them again to use the ones of your data.
-
 Piecewise Linear Encoding computes quantile-based bin edges from training data, then for each input value produces
 a vector where each element is a piecewise-linear interpolation within that bin. A learned linear projection maps
 this to the output embedding space. Based on [Gorishniy et al., NeurIPS 2022](https://arxiv.org/abs/2203.05556).

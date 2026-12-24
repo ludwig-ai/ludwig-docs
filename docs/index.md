@@ -45,16 +45,6 @@ Ludwig is hosted by the
 
 **Tech stack:** Python 3.12+ | PyTorch 2.11+ | Pydantic 2 | Transformers 5 | Ray 2.10+
 
-!!! tip "New in Ludwig 0.18"
-
-    - **Align LLMs** with your own reward function (GRPO), or with preferences (DPO, KTO, ORPO).
-    - **Estimate the uncertainty** of predictions, and calibrate their probabilities.
-    - **Detect anomalies** with or without labels.
-    - **Avoid leaks** between training and test data with group splits.
-    - **Search hyperparameters** with Optuna, without a Ray cluster.
-
-    See [What's new in 0.18](./getting_started/whats_new.md) for examples, and for what to check when you upgrade.
-
 ![img](https://raw.githubusercontent.com/ludwig-ai/ludwig-docs/main/docs/images/ludwig_legos_unanimated.gif)
 
 # 💾 Installation

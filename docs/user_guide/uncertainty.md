@@ -42,10 +42,6 @@ Use temperature scaling when:
 
 Temperature scaling is enabled by setting `calibration: temperature_scaling` in the decoder configuration. Category output features support it with the `classifier` and `mlp_classifier` decoders, and binary output features with `mlp_classifier`. For other decoders, set `calibration: true` in the output feature.
 
-!!! note "Ludwig 0.18.4 or later"
-
-    Earlier versions ignored `calibration` and `mc_dropout_samples` in the decoder, and did not save the calibration of models that were trained on a GPU.
-
 ```yaml
 output_features:
   - name: label

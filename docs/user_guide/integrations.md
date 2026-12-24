@@ -29,6 +29,19 @@ server.
 In order to see and end to end Aim-Ludwig training and tracking example please refer to our [demo](https://github.com/aimhubio/aim-ludwig-demo).
 For more details about [Aim](https://aimstack.io/) refer to the [documentation](https://aimstack.readthedocs.io/en/latest/).
 
+## Metrics as JSON lines
+
+`StudioCallback` writes the metrics and phases of a training to `metrics.jsonl` while it runs, so that other programs can
+follow it. It is only available in Python:
+
+```python
+from ludwig.api import LudwigModel
+from ludwig.callbacks.studio import StudioCallback
+
+model = LudwigModel("config.yaml")
+model.train(dataset="data.csv", callbacks=[StudioCallback(run_id="my_run", output_dir="my_run")])
+```
+
 ## Add more integrations
 
 For more information about integration contributions, please see the [Developer Guide](../developer_guide/index.md).

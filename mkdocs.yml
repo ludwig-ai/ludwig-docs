@@ -15,7 +15,6 @@ copyright: Copyright &copy; 2018 - 2026 Linux Foundation AI & Data
 # Navigation
 nav:
   - Introduction: index.md
-  - ✨ What's new in 0.18: getting_started/whats_new.md
   - 🚀 Getting Started:
       - Getting Started: getting_started/index.md
       - Installation: getting_started/installation.md

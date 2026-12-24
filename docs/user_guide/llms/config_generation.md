@@ -10,7 +10,7 @@ automating ML pipeline setup.
 
 ## How it works
 
-`ludwig.config_generation.generate_config` sends your task description to Claude or GPT-4, along
+`ludwig.config_generation.generate_config` sends your task description to Claude or GPT, along
 with a compact representation of Ludwig's configuration schema. The LLM returns a JSON config
 that is then validated with full Pydantic validation before being returned to you.
 
@@ -21,7 +21,7 @@ Install an LLM provider SDK:
 ```bash
 pip install anthropic    # for Claude (default)
 # or
-pip install openai       # for GPT-4o
+pip install openai       # for GPT
 ```
 
 Set your API key:
@@ -54,7 +54,7 @@ model = LudwigModel(config=config)
 | Parameter | Default | Description |
 |-----------|---------|-------------|
 | `task_description` | — | Plain-English description of your ML task |
-| `model` | `claude-sonnet-4-20250514` | LLM to use. Claude models start with `claude-`, OpenAI with `gpt-` |
+| `model` | `claude-sonnet-5-5` | LLM to use. Claude models start with `claude-`, OpenAI with `gpt-`. If only the OpenAI package is installed, the default is `gpt-6.2-sol` |
 | `api_key` | `None` | API key; defaults to reading `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` env vars |
 | `validate` | `True` | Whether to validate the generated config with Pydantic before returning |
 
@@ -105,9 +105,9 @@ Save to file:
 ludwig generate_config "classify email as spam or ham" --output config.yaml
 ```
 
-Use GPT-4o:
+Use GPT:
 ```bash
-ludwig generate_config --model gpt-4o "predict churn from user activity metrics"
+ludwig generate_config --model gpt-6.2-sol "predict churn from user activity metrics"
 ```
 
 ## Inspecting and editing the generated config

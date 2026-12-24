@@ -5,6 +5,7 @@
 │   ├── automl             - Configurations, defaults, and utilities for AutoML
 │   ├── backend            - Execution backends (local, ray)
 │   ├── benchmarking       - Performance benchmarks for training and hyperopt
+│   ├── callbacks          - Callback interface to follow and control training, hyperopt, etc.
 │   ├── combiners          - Combiners used in ECD models
 │   ├── contribs           - 3rd-party integrations (MLFlow, WandB, Comet)
 │   ├── data               - Data loading, pre/postprocessing, sampling
@@ -20,6 +21,7 @@
 │   ├── schema             - The complete schema of the ludwig config.yaml
 │   ├── trainers
 │   ├── utils              - Various internal utilities used by ludwig python modules
+│   ├── visualize          - Visualizations, grouped by topic
 │   ├── api.py             - Entry point for python API. Declares LudwigModel.
 │   ├── api_annotations.py - Provides @PublicAPI, @DevelopAPI annotation decorators
 │   └── cli.py             - ludwig command-line tool
@@ -84,4 +86,4 @@ Hyperparameter optimization logic is implemented in the scripts in the `ludwig/h
 
 The `ludwig/utils/` package contains various internal utilities used by ludwig python modules.
 
-Finally the `ludwig/contrib/` packages contains user contributed code that integrates with external libraries.
+Finally the `ludwig/contribs/` package contains user contributed code that integrates with external libraries.

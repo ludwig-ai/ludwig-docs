@@ -18,9 +18,10 @@ Ludwig provides several functions through its command line interface.
 | [`collect_activations`](#collect_activations) | Collects tensors for each datapoint using a pretrained model                      |
 | [`export_model`](#export_model)               | Exports Ludwig models to SafeTensors, torch.export, or ONNX                      |
 | [`export_mlflow`](#export_mlflow)             | Exports Ludwig models to MLflow                                                   |
+| [`inspect`](#inspect)                         | Shows the architecture and weights of a trained model                             |
 | [`preprocess`](#preprocess)                   | Preprocess data and saves it into cached format                                   |
 | [`synthesize_dataset`](#synthesize_dataset)   | Creates synthetic data for testing purposes                                       |
-| [`upload_to_hf_hub`](#upload_to_hf_hub)       | Push trained model artifacts to HuggingFace Hub                                   |
+| [`upload`](#upload)                           | Push trained model artifacts to HuggingFace Hub                                   |
 | [`forecast`](#forecast)                       | Forecast future values in a time series using a pretrained model                  |
 | [`benchmark`](#benchmark)                     | Run experiments on a set of datasets and configs and export artifacts             |
 | [`datasets`](#datasets)                       | Download and list Ludwig-ready datasets from the dataset zoo                      |
@@ -28,7 +29,8 @@ Ludwig provides several functions through its command line interface.
 | [`export_schema`](#export_schema)             | Export the Ludwig config JSON schema                                              |
 | [`check_install`](#check_install)             | Verify that Ludwig is correctly installed by running a quick synthetic training   |
 
-These are described in detail below.
+These are described in detail below. The commands that train, predict or evaluate also accept `--mlflow`, `--wandb`, `--comet`
+and `--aim`, which activate the [integrations](integrations.md).
 
 # train
 
@@ -150,11 +152,11 @@ This allows for a few possible input data scenarios:
 
 - one single UTF-8 encoded dataset file is provided (`-dataset`). In this case if the dataset contains a `split` column with values `0` for training, `1` for validation and `2` for test, this split will be used. If you want to ignore the split column and perform a random split, use a `force_split` argument in the configuration. In the case when there is no split column, a random `70-20-10` split will be performed. You can set the percentages and specify if you want stratified sampling in the configuration preprocessing section.
 - you can provide separate UTF-8 encoded training, validation and test sets (`--training_set`, `--validation_set`, `--test_set`).
-- the HDF5 and JSON file indications specified in the case of a single dataset file apply also in the multiple files case, with the only difference that you need to specify only one JSON file (`--train_set_metadata_json`).
+- the HDF5 and JSON file indications specified in the case of a single dataset file apply also in the multiple files case, with the only difference that you need to specify only one JSON file (`--training_set_metadata`).
 
 The validation set is optional, but if absent the training will continue until the end of the training epochs, while when there's a validation set the default behavior is to perform early stopping after the validation measure does not improve for a certain amount of epochs. The test set is optional too.
 
-Other optional arguments are `--output_directory`, `--experiment_name` and `--model name`.
+Other optional arguments are `--output_directory`, `--experiment_name` and `--model_name`.
 By default the output directory is `./results`.
 That directory will contain a directory named `[experiment_name]_[model_name]_0`
 if model name and experiment name are specified.
@@ -180,6 +182,9 @@ the training process gets interrupted somehow.
 
 To resume training using the latest weights and the whole history of progress so far you have to specify the `--model_resume_path` argument.
 You can avoid saving the latest weights and the overall progress so far by using the argument `--skip_save_progress`, but you will not be able to resume it afterwards.
+The resumed training keeps the vocabularies and statistics of the model, also if the dataset has changed.
+
+On Linux and macOS, `kill -USR1 <pid>` pauses a running training after the current batch, and `kill -USR2 <pid>` continues it.
 
 Another available option is to load a previously trained model as an initialization for a new training process.
 In this case Ludwig will start a new training process, without knowing any progress of the previous model, no training statistics, nor the number of epochs the model has been trained on so far.
@@ -256,7 +261,8 @@ optional arguments:
   -b BACKEND, --backend BACKEND
                         specifies backend to use for parallel / distributed execution,
                         defaults to local execution
-  -dbg, --debug         enables debugging mode
+  -gc GENERATION_CONFIG, --generation_config GENERATION_CONFIG
+                        generation config (LLMs only)
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 ```
@@ -270,7 +276,7 @@ If you trained a model previously and got the results in, for instance,
 `./results/experiment_run_0`, you have to specify
 `./results/experiment_run_0/model` for using it to predict.
 
-You can specify an output directory with the argument `--output-directory`, by
+You can specify an output directory with the argument `--output_directory`, by
 default it will be `./result_0`, with increasing numbers if a directory with the same name is present.
 
 The directory will contain a prediction CSV file and a probability CSV file for
@@ -279,7 +285,7 @@ You can specify not to save the raw NPY output files with the argument `skip_sav
 
 A specific batch size for speeding up the prediction can be specified using the argument `--batch_size`.
 
-Finally the `--logging_level`, `--debug`, `--gpus`, `--gpu_memory_limit` and `--disable_parallel_threads` related arguments behave exactly like described in the train command section.
+Finally the `--logging_level`, `--gpus`, `--gpu_memory_limit` and `--disable_parallel_threads` related arguments behave exactly like described in the train command section.
 
 Example:
 
@@ -343,7 +349,6 @@ optional arguments:
   -b BACKEND, --backend BACKEND
                         specifies backend to use for parallel / distributed execution,
                         defaults to local execution
-  -dbg, --debug         enables debugging mode
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 ```
@@ -479,7 +484,6 @@ optional arguments:
   -b BACKEND, --backend BACKEND
                         specifies backend to use for parallel / distributed execution,
                         defaults to local execution
-  -dbg, --debug         enables debugging mode
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 ```
@@ -589,7 +593,11 @@ optional arguments:
   -b BACKEND, --backend BACKEND
                         specifies backend to use for parallel / distributed execution,
                         defaults to local execution
-  -dbg, --debug         enables debugging mode
+  -hlv {0,1,2,3}, --hyperopt_log_verbosity {0,1,2,3}
+                        Controls verbosity of ray tune log messages. Valid
+                        values: 0 = silent, 1 = only status updates, 2 =
+                        status and brief trial results, 3 = status and
+                        detailed trial results.
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 ```
@@ -757,6 +765,9 @@ optional arguments:
                         metrics to display in threshold_vs_metric
   -pl POSITIVE_LABEL, --positive_label POSITIVE_LABEL
                         label of the positive class for the roc curve
+  -sf SPLIT_FILE, --split_file SPLIT_FILE
+                        file containing split values used in conjunction with
+                        ground truth file.
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 ```
@@ -805,6 +816,10 @@ optional arguments:
   -h, --help            show this help message and exit
   -o OUTPUT, --output OUTPUT
                         output rendered YAML config path
+  -c CONFIG, --config CONFIG
+                        Path to the YAML file containing the model configuration
+  -cs CONFIG_STR, --config_str CONFIG_STR
+                        JSON or YAML serialized string of the model configuration
 ```
 
 # collect_summary
@@ -834,6 +849,9 @@ optional arguments:
   -h, --help            show this help message and exit
   -m MODEL_PATH, --model_path MODEL_PATH
                         model to load
+  -pm PRETRAINED_MODEL, --pretrained_model PRETRAINED_MODEL
+                        pretrained model to summarize (torchvision and
+                        huggingface)
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 ```
@@ -871,7 +889,6 @@ optional arguments:
                         tensors to collect
   -od OUTPUT_DIRECTORY, --output_directory OUTPUT_DIRECTORY
                         directory that contains the results
-  -dbg, --debug         enables debugging mode
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 ```
@@ -939,7 +956,6 @@ optional arguments:
   -b BACKEND, --backend BACKEND
                         specifies backend to use for parallel / distributed execution,
                         defaults to local execution
-  -dbg, --debug         enables debugging mode
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 ```
@@ -948,7 +964,7 @@ The data related and runtime related arguments (GPUs, batch size, etc.) are the
 same as the ones used in [predict](#predict), you can refer to that section for
 an explanation.
 
-The collect-specific arguments, `--model_path`, `--tensors` and
+The collect-specific arguments, `--model_path`, `--layers` and
 `--output_directory`, are the same used in [collect_weights](#collect_weights),
 you can refer to that section for an explanation.
 
@@ -1000,6 +1016,24 @@ For the second, you will need to provide a registered model name used by the mod
 ludwig export_mlflow --model_path /saved/ludwig/model --output_path relative/model/path --registered_model_name my_ludwig_model
 ```
 
+# inspect
+
+Shows the architecture and the number of parameters of a trained model. The same is available in Python with the
+[ModelInspector](model_inspector.md).
+
+```
+usage: ludwig inspect [options]
+
+options:
+  -h, --help            show this help message and exit
+  -m MODEL_PATH, --model_path MODEL_PATH
+                        Path to the trained model directory
+  --weights             Show detailed weight tensor info
+  --importance          Show approximate feature importance from encoder
+                        weights
+  --json                Output as JSON instead of formatted text
+```
+
 # preprocess
 
 Preprocess data and saves it into HDF5 and JSON format.
@@ -1041,13 +1075,12 @@ optional arguments:
                         extension
   --data_format {auto,csv,excel,feather,fwf,hdf5,htmltables,json,jsonl,parquet,pickle,sas,spss,stata,tsv}
                         format of the input data
-  -pc PREPROCESSING_CONFIG, --preprocessing_config PREPROCESSING_CONFIG
+  -pcs PREPROCESSING_CONFIG_STR, --preprocessing_config_str PREPROCESSING_CONFIG_STR
                         preprocessing config. Uses the same format of config,
                         but ignores encoder specific parameters, decoder
                         specific parameters, combiner and training parameters
-  -pcf PREPROCESSING_CONFIG_FILE, --preprocessing_config_file PREPROCESSING_CONFIG_FILE
-                        YAML file describing the preprocessing. Ignores
-                        --preprocessing_config.Uses the same format of config,
+  -pc PREPROCESSING_CONFIG, --preprocessing_config PREPROCESSING_CONFIG
+                        YAML file describing the preprocessing. Uses the same format of config,
                         but ignores encoder specific parameters, decoder
                         specific parameters, combiner and training parameters
   -rs RANDOM_SEED, --random_seed RANDOM_SEED
@@ -1055,7 +1088,9 @@ optional arguments:
                         is a call to a random number generator: data
                         splitting, parameter initialization and training set
                         shuffling
-  -dbg, --debug         enables debugging mode
+  -b {local,dask,ray}, --backend {local,dask,ray}
+                        specifies backend to use for parallel / distributed
+                        execution, defaults to local execution
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 ```
@@ -1186,9 +1221,9 @@ No parameters.
 
 - `vector_size` (int, default: `10`): size of the vectors to generate.
 
-# upload_to_hf_hub
+# upload
 
-Pushes a trained model to HuggingFace Hub. Models that are not LLMs need Ludwig 0.18.2 or later.
+Pushes a trained model to HuggingFace Hub. All model types can be uploaded.
 
 ```
 ludwig upload [options]
@@ -1224,6 +1259,10 @@ optional arguments:
                         The summary / title / first line of the generated commit.
   -d COMMIT_DESCRIPTION, --commit_description COMMIT_DESCRIPTION
                         The description of the generated commit
+  -df DATASET_FILE, --dataset_file DATASET_FILE
+                        The location of the dataset file
+  -dn DATASET_NAME, --dataset_name DATASET_NAME
+                        (Optional) The name of the dataset in the Provider
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         The level of logging to use
 
@@ -1378,7 +1417,7 @@ ludwig datasets describe adult_census_income
 
 # generate_config
 
-Generate a Ludwig YAML configuration from a plain-English description of the ML task using an LLM (Claude or GPT-4).
+Generate a Ludwig YAML configuration from a plain-English description of the ML task using an LLM (Claude or GPT).
 
 ```
 ludwig generate_config [options] "description"
@@ -1396,7 +1435,7 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  --model MODEL         LLM model to use (default: claude-sonnet-4-20250514)
+  --model MODEL         LLM model to use (default: claude-sonnet-5-5; OpenAI fallback: gpt-6.2-sol)
   --api_key API_KEY     API key for the LLM provider (reads from ANTHROPIC_API_KEY or OPENAI_API_KEY by default)
   -o OUTPUT, --output OUTPUT
                         Output file path. Prints to stdout if not specified.

@@ -377,7 +377,6 @@ contrastive loss of CLIP. This can help models that combine different kinds of i
     ```
 
 It needs at least two input features with trainable encoders, and does not support the FSDP and DeepSpeed strategies.
-Ludwig before 0.18.4 ignored it.
 
 ## Model Soup
 
@@ -394,10 +393,6 @@ zero inference cost (Wortsman et al., ICML 2022).
 
 `uniform` averages all of them. `greedy` starts with the best one, and only adds those that improve the validation metric,
 so it evaluates the validation set up to `model_soup_top_k` times more. Both need a validation set.
-
-!!! note "Ludwig 0.18.4 or later"
-
-    Earlier versions used `uniform` for `greedy`, and only averaged checkpoints that had improved the best model.
 
 ## Quality Presets
 

@@ -10,7 +10,7 @@ Example of a preprocessing specification (assuming the audio files have a sample
 {% set preprocessing = get_feature_preprocessing_schema("audio") %}
 {{ render_yaml(preprocessing, parent="preprocessing") }}
 
-Ludwig supports reading audio files using PyTorch's [Torchaudio](https://pytorch.org/audio/stable/index.html) library. This library supports `WAV`, `AMB`, `MP3`, `FLAC`, `OGG/VORBIS`, `OPUS`, `SPHERE`, and `AMR-NB` formats.
+Ludwig supports reading audio files using PyTorch's [Torchaudio](https://pytorch.org/audio/stable/index.html) library. This library supports `WAV`, `AMB`, `MP3`, `FLAC`, `OGG/VORBIS`, `OPUS`, `SPHERE`, and `AMR-NB` formats. It needs [FFmpeg](https://ffmpeg.org/).
 
 Parameters:
 

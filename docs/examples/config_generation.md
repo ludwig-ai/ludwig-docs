@@ -111,8 +111,8 @@ ludwig generate_config "predict house price from bedrooms, sqft, location, year_
 # Save to file
 ludwig generate_config "classify email as spam or ham" --output spam_config.yaml
 
-# Use GPT-4o instead of Claude
-ludwig generate_config --model gpt-4o "predict loan default from financial metrics"
+# Use GPT instead of Claude
+ludwig generate_config --model gpt-6.2-sol "predict loan default from financial metrics"
 ```
 
 ---

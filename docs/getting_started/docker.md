@@ -3,15 +3,14 @@ These images come with a full set of pre-requiste packages to support the capabi
 
 ### Repositories
 
-The following repositories each contain a version of Ludwig with full features built
-from the `main` branch.
+The following repositories each contain a version of Ludwig with full features.
 
 - `ludwigai/ludwig` Ludwig packaged with PyTorch
-- `ludwigai/ludwig-gpu` Ludwig packaged with gpu-enabled version of PyTorch
+- `ludwigai/ludwig-gpu` Ludwig packaged with PyTorch for CUDA 12.6
 - `ludwigai/ludwig-ray` Ludwig packaged with PyTorch
-  and [2.2 version of ray-project/ray](https://github.com/ray-project/ray)
-- `ludwigai/ludwig-ray-gpu` Ludwig packaged with gpu-enabled versions of PyTorch
-  and [2.2 version of ray-project/ray](https://github.com/ray-project/ray)
+  and [version 2.54 of ray-project/ray](https://github.com/ray-project/ray)
+- `ludwigai/ludwig-ray-gpu` Ludwig packaged with PyTorch for CUDA 12.6
+  and [version 2.54 of ray-project/ray](https://github.com/ray-project/ray)
 
 ### Image Tags
 

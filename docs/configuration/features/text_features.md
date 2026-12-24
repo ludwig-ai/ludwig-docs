@@ -355,7 +355,7 @@ Parameters:
 All huggingface-based text encoders are configured with the following parameters:
 
 - `pretrained_model_name_or_path` (default is the huggingface default model path for the specified encoder, i.e. `bert-base-uncased` for BERT). This can be either the name of a model or a path where it was downloaded. For details on the variants available refer to the [Hugging Face documentation](https://huggingface.co/docs/transformers/index#supported-models).
-- `reduce_output` (default `cls_pooled`): defines how to reduce the output tensor along the `s` sequence length dimension if the rank of the tensor is greater than 2. Available values are: `cls_pooled`, `sum`, `mean` or `avg`, `max`, `concat` (concatenates along the first dimension), `last` (returns the last vector of the first dimension) and  `null` (which does not reduce and returns the full tensor).
+- `reduce_output` (default `cls_pooled`): defines how to reduce the output tensor along the `s` sequence length dimension if the rank of the tensor is greater than 2. Available values are: `cls_pooled` (only for models with a token that represents the whole text), `sum`, `mean` or `avg`, `max`, `concat` (concatenates along the first dimension), `last` (returns the last vector of the first dimension), `attention` (learns the weight of each token) and `null` (which does not reduce and returns the full tensor).
 - `trainable` (default `false`): if `true` the weights of the encoder will be trained, otherwise they will be kept frozen.
 
 !!! note
@@ -365,9 +365,10 @@ All huggingface-based text encoders are configured with the following parameters
     ```yaml
     name: text_column_name
     type: text
-    encoder: bert
-    trainable: true
-    num_attention_heads: 16 # Instead of 12
+    encoder:
+      type: bert
+      use_pretrained: false
+      num_attention_heads: 16 # Instead of 12
     ```
 
 {% set hf_classes = get_hf_text_encoder_schemas() %}
@@ -473,10 +474,10 @@ reduce_input: null
 dependencies: []
 reduce_dependencies: sum
 loss:
-    type: softmax_cross_entropy
+    type: sequence_softmax_cross_entropy
     confidence_penalty: 0
     robust_lambda: 0
-    class_weights: 1
+    class_weights: null
     class_similarities_temperature: 0
 decoder:
     type: generator
@@ -493,9 +494,8 @@ tensor, on the first dimension (second if you count the batch dimension). Availa
 but a matrix or a higher order tensor, on the first dimension (second if you count the batch dimension). Available
 values are: `sum`, `mean` or `avg`, `max`, `concat` (concatenates along the sequence dimension), `last` (returns the
 last vector of the sequence dimension).
-- **`loss`** (default `{type: softmax_cross_entropy, class_similarities_temperature: 0, class_weights: 1,
-confidence_penalty: 0, robust_lambda: 0}`): is a dictionary containing a loss `type`. The only available loss `type` for
-text features is `softmax_cross_entropy`. See [Loss](#loss) for details.
+- **`loss`** (default `{type: sequence_softmax_cross_entropy}`): is a dictionary containing a loss `type`. Others are
+`next_token_softmax_cross_entropy`, `sparsemax` and `entmax15`. See [Loss](#loss) for details.
 - **`decoder`** (default: `{"type": "generator"}`): Decoder for the desired task. Options: `generator`, `tagger`. See [Decoder](#decoders) for details.
 
 Decoder type and decoder parameters can also be defined once and applied to all text output features using

@@ -309,7 +309,7 @@ output_features:
 defaults:
   text:
     preprocessing:
-      word_vocab_size: 10000
+      most_common: 10000
 trainer:
   learning_rate: 0.001
   optimizer:
@@ -327,7 +327,7 @@ hyperopt:
     trainer.optimizer.type:
       space: choice
       categories: [sgd, adam, adagrad]
-    preprocessing.text.word_vocab_size:
+    title.preprocessing.most_common:
       space: qrandint
       lower: 700
       upper: 1200
@@ -338,7 +338,7 @@ hyperopt:
       upper: 5
     title.encoder.cell_type:
       space: choice
-      values: [rnn, gru, lstm]
+      categories: [rnn, gru, lstm]
   search_alg:
     type: random
   executor:

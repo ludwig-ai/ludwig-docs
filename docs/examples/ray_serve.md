@@ -234,4 +234,4 @@ kubectl get inferenceservice ludwig-sentiment
 
 - [Serving Ludwig Models](../user_guide/serving.md) — FastAPI and vLLM serving
 - [Distributed training on Ray](../user_guide/distributed_training/index.md) — train on a Ray cluster
-- [Model Export](../user_guide/model_export.md) — export to ONNX or TorchScript before serving
+- [Model Export](../user_guide/model_export.md) — export to ONNX or `torch.export` before serving

@@ -118,8 +118,8 @@ output_features:
       mc_dropout_samples: 20
 ```
 
-With `mc_dropout_samples > 0`, Ludwig runs the decoder 20 times at inference with dropout active and returns
-the **mean** prediction and an **uncertainty** tensor capturing variance across samples.
+With `mc_dropout_samples > 0`, Ludwig runs the combiner and the decoder 20 times at inference with dropout
+active. It returns the **mean** probabilities, and the column `label_uncertainty` with their variance.
 
 ## When to calibrate
 

@@ -117,7 +117,8 @@ Parameters:
 
 ### Bins Encoder
 
-The `bins` encoder discretizes numerical values into fixed bins and maps each bin to a learned embedding.
+The `bins` encoder discretizes numerical values into bins that contain about the same number of training examples each,
+and maps each bin to a learned embedding.
 This is a simple approach to numerical feature encoding that converts continuous values into categorical-like
 representations. It works well as a fast baseline for tabular data.
 

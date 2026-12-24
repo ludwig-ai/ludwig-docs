@@ -364,6 +364,20 @@ This improves robustness when some inputs may be missing at inference time.
         modality_dropout: 0.1  # probability per feature, 0.0 to disable
     ```
 
+## Contrastive Pre-alignment
+
+Before the main training, trains the encoders to give the input features of the same example similar embeddings, with the
+contrastive loss of CLIP. This can help models that combine different kinds of inputs, such as images and text.
+
+=== "ECD"
+
+    ```yaml
+    trainer:
+        contrastive_pretrain_epochs: 2  # 0 to disable
+    ```
+
+It needs at least two input features with trainable encoders, and does not support the FSDP and DeepSpeed strategies.
+
 ## Model Soup
 
 Averages the weights of the top-K checkpoints saved during training for better generalization at
@@ -376,6 +390,9 @@ zero inference cost (Wortsman et al., ICML 2022).
         model_soup: uniform  # uniform, greedy, or null to disable
         model_soup_top_k: 5
     ```
+
+`uniform` averages all of them. `greedy` starts with the best one, and only adds those that improve the validation metric,
+so it evaluates the validation set up to `model_soup_top_k` times more. Both need a validation set.
 
 ## Quality Presets
 

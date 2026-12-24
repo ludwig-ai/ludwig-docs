@@ -9,6 +9,8 @@ Async HyperBand search job across a set of hyperparameters and ranges, limited b
 the set of models produced by the trials in the search sorted from best to worst, along with a hyperparameter search report,
 which can be inspected manually or post-processed by various Ludwig visualization tools.
 
+For tabular data, it uses the [`ft_transformer`](../configuration/combiner.md) combiner.
+
 Users can audit and interact with Ludwig AutoML in various ways, described below.
 
 ## auto_train
@@ -135,3 +137,28 @@ pprint.pprint(auto_train_results)
 ```
 
 [Source](https://github.com/ludwig-ai/experiments/blob/main/automl/validation/mushroom_edibility/run_auto_train_1hr_max_accuracy.py)
+
+## Sampling configs without a search
+
+`configs_from_dataframe` infers the feature types of a dataset, and returns different configs with encoders, combiners and
+decoders that fit them. Large datasets get fewer epochs. `validate_config_for_dataset` checks a config against the dataset
+without training.
+
+```python
+import pandas as pd
+
+from ludwig.api import LudwigModel
+from ludwig.automl.config_sampler import configs_from_dataframe
+from ludwig.automl.config_validator import validate_config_for_dataset
+from ludwig.automl.target_detection import detect_target_column
+
+df = pd.read_csv("customers.csv")
+target = detect_target_column(df).column  # or the name of your target column
+
+for sample in configs_from_dataframe(df, target, n=5):
+    if validate_config_for_dataset(sample.config_dict, df):
+        LudwigModel(sample.config_dict).train(dataset=df)
+```
+
+To choose from your own options, pass `search_space=SearchSpace("my_search_space")` with a directory that contains YAML
+files in `encoders/`, `combiners/` and `decoders/`, and a `trainer.yaml`. `SearchSpace` is in `ludwig.automl.search_space`.

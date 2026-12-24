@@ -282,15 +282,16 @@ For documents with very small text, using a higher resolution (384×384) can sig
 
 ### Document-Specialized Models
 
-General-purpose ViT models are pre-trained on natural images, not document scans. Document-specialized models trained on IIT-CDIP, DocBank, or PubLayNet perform much better on document understanding tasks. You can use these via the `auto_transformer` encoder for image inputs or by fine-tuning from a document-aware checkpoint:
+General-purpose ViT models are pre-trained on natural images, not document scans. For small text, a model with a higher resolution usually helps more than a larger one. The `timm` encoder can use any image model of the [timm](https://huggingface.co/timm) library:
 
 ```yaml
 input_features:
   - name: image_path
     type: image
     encoder:
-      type: auto_transformer
-      pretrained_model_name_or_path: microsoft/dit-base
+      type: timm
+      model_name: vit_base_patch16_384
+      use_pretrained: true
       trainable: true
 ```
 

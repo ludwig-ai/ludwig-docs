@@ -12,6 +12,56 @@ losses), see the per-feature-type pages under **Features**.
 
 ---
 
+## Options of the softmax cross-entropy
+
+Registered on: `category`, `text`, `sequence`.
+
+The default losses of these features have options for noisy or similar classes. `binary_weighted_cross_entropy` has the
+first two of them.
+
+| Option | Effect |
+| --- | --- |
+| `robust_lambda` | From 0 to 1. Mixes the loss with a constant, for noisy labels |
+| `confidence_penalty` | Penalizes predictions that are too confident, for noisy labels |
+| `class_similarities` | A matrix with the similarities of all pairs of classes. Mistakes between similar classes cost less |
+| `class_similarities_temperature` | Has to be greater than 0 to use `class_similarities`. Higher values spread the target more evenly over all classes |
+
+```yaml
+output_features:
+  - name: label
+    type: category
+    loss:
+      type: softmax_cross_entropy
+      confidence_penalty: 0.1
+```
+
+Text and sequence outputs also have `unique`, which counts each token only once per example.
+
+---
+
+## CORN (ordered classes)
+
+Registered on: `category`.
+
+[CORN](https://arxiv.org/abs/2111.08851) (Shi et al., 2021) is for classes with an order, such as ratings, grades or
+levels of severity. It learns for each class whether the label is above it, so predicting 4 stars instead of 5 is a smaller
+mistake than predicting 1 star.
+
+```yaml
+output_features:
+  - name: severity
+    type: category
+    preprocessing:
+      class_order: [low, medium, high]
+    loss:
+      type: corn
+```
+
+If you do not set `class_order`, numbers are sorted by their size, and other classes alphabetically. A warning tells you
+the order if the classes are not numbers.
+
+---
+
 ## Focal loss
 
 Registered on: `binary`, `category`, `image`.

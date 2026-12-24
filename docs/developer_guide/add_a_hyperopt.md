@@ -23,12 +23,10 @@ hyperopt:
     split: validation
     parameters:
         trainer.learning_rate:
-            space: linear
-            range:
-                low: 0.001
-                high: 0.1
-            steps: 4
-        text.fc_layers:
+            space: uniform
+            lower: 0.001
+            upper: 0.1
+        text.encoder.fc_layers:
             space: choice
             categories:
                 - [{"output_size": 512}, {"output_size": 256}]
@@ -36,7 +34,7 @@ hyperopt:
                 - [{"output_size": 256}]
 ```
 
-Here, `trainer.learning_rate` is sampled in continuously while `text.fc_layers`
+Here, `trainer.learning_rate` is sampled continuously, while `text.encoder.fc_layers`
 is sampled discretely.
 
 !!! note

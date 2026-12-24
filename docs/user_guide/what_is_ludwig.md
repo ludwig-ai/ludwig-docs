@@ -275,8 +275,8 @@ REST API for your trained Ludwig model.
 ludwig serve --model_path=/path/to/model
 ```
 
-Ludwig supports exporting models to efficient Torschscript bundles.
+Ludwig exports models to SafeTensors, `torch.export` bundles and ONNX.
 
 ```shell
-ludwig export_torchscript -–model_path=/path/to/model
+ludwig export_model --model_path /path/to/model --output_path exported --format onnx
 ```

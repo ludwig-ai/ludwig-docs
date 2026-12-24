@@ -12,6 +12,9 @@ pre-built [`docker`](https://hub.docker.com/search?q=ludwigai) images.
 pip install ludwig
 ```
 
+Ludwig needs Python 3.12 or later, and installs PyTorch 2.11 or later. To read audio files, install
+[FFmpeg](https://ffmpeg.org/) too, for example with `apt install ffmpeg` or `brew install ffmpeg`.
+
 For large or long-running workloads, Ludwig can be run remotely in the cloud or on a private compute cluster using [`Ray`](ray.md).
 
 ## Install additional packages
@@ -21,7 +24,7 @@ Optional Ludwig functionality is separated out into subpackages. Install what yo
 - `ludwig[llm]` for LLM dependencies.
 - `ludwig[serve]` for serving dependencies.
 - `ludwig[viz]` for visualization dependencies.
-- `ludwig[hyperopt]` for hyperparameter optimization dependencies.
+- `ludwig[hyperopt]` for hyperparameter optimization with [Ray Tune](https://docs.ray.io/en/latest/tune/index.html) or [Optuna](https://optuna.org/).
 - `ludwig[distributed]` for distributed training on [Ray](https://www.ray.io/) using [Dask](https://dask.org/).
 - `ludwig[explain]` for prediction explanations.
 - `ludwig[test]` for running ludwig's integration and unit tests.

@@ -22,7 +22,7 @@ class MyCallback(Callback):
 # 3. Implement callback methods
 
 Ludwig provides the following callbacks which you can implement to add functionality to Ludwig. All the following
-methods are optional:
+methods are optional. Accept `**kwargs` in all of them except for `on_cmdline`, because Ludwig can pass more arguments:
 
 ```python
 def on_cmdline(self, cmd: str, *args: List[str]):
@@ -126,7 +126,7 @@ def on_train_init(
     experiment_name: str,
     model_name: str,
     output_directory: str,
-    resume: Union[str, None],
+    resume_directory: Union[str, None],
 ):
     """Called after preprocessing, but before the creation of the model and
     trainer objects.
@@ -138,7 +138,7 @@ def on_train_init(
     :param experiment_name: The experiment name.
     :param model_name: The model name.
     :param output_directory: file path to where training results are stored.
-    :param resume: model directory to resume training from, or None.
+    :param resume_directory: model directory to resume training from, or None.
     """
     pass
 
@@ -179,7 +179,7 @@ def on_trainer_train_setup(self, trainer, save_path: str, is_coordinator: bool):
     pass
 
 
-def on_trainer_train_teardown(self, trainer, progress_tracker, is_coordinator: bool):
+def on_trainer_train_teardown(self, trainer, progress_tracker, save_path: str, is_coordinator: bool):
     """Called in every trainer (distributed or local) after training completes.
 
     :param trainer: The trainer instance.
@@ -203,7 +203,7 @@ def on_batch_start(self, trainer, progress_tracker, save_path: str):
     pass
 
 
-def on_batch_end(self, trainer, progress_tracker, save_path: str):
+def on_batch_end(self, trainer, progress_tracker, save_path: str, sync_step: bool = True):
     """Called on coordinator only after each batch.
 
     :param trainer: The trainer instance.
@@ -386,13 +386,28 @@ def preload():
     pass
 ```
 
+These methods are also available:
+
+| Method | Called |
+| --- | --- |
+| `on_preprocess_progress(progress)` | During preprocessing, with a number from 0 to 1 |
+| `on_eval_start` and `on_eval_end(trainer, progress_tracker, save_path)` | Before and after each evaluation during training |
+| `on_checkpoint(trainer, progress_tracker)` | After saving a checkpoint |
+| `on_save_best_checkpoint(trainer, progress_tracker, save_path)` | After saving the best model so far |
+| `on_resume_training(is_coordinator)` | When training is resumed |
+| `should_early_stop(trainer, progress_tracker, is_coordinator)` | After each evaluation. Return `True` to stop the training |
+| `should_stop_hyperopt()` | Return `True` to stop the hyperparameter optimization |
+| `on_ludwig_end()` | At the end of a Ludwig command |
+
+With the Optuna executor, `on_hyperopt_trial_end` also gets `metric_name`, `metric_score` and `error` as keyword arguments.
+
 If you would like to add additional actions not already handled by the above:
 
 1. Add them to the appropriate calling location.
 2. Add the associated method to your callback class.
 3. Write a docstring, and add it to this documentation page.
 
-See existing calls in `ludwig/callbacks.py` as a pattern to follow.
+See existing calls in `ludwig/callbacks/__init__.py` as a pattern to follow.
 
 ## Attaching callbacks per training run
 
@@ -415,7 +430,7 @@ results = model.train(dataset="data.csv", callbacks=[run_cb])
 results2 = model.train(dataset="data2.csv")
 ```
 
-Per-call callbacks are merged with any callbacks already attached to the model and receive the full set of lifecycle
+`predict()` has the same parameter. Per-call callbacks are merged with any callbacks already attached to the model and receive the full set of lifecycle
 events (`on_train_init`, `on_train_start`, `on_epoch_end`, `on_train_end`, etc.) for that run. They do not persist
 after `train()` returns.
 

@@ -6109,6 +6109,9 @@ output probabilities closer to true likelihoods.</li>
 but a matrix or a higher order tensor, on the first dimension (second if you count the batch dimension). Available
 values are: <code>sum</code>, <code>mean</code> or <code>avg</code>, <code>max</code>, <code>concat</code> (concatenates along the first dimension), <code>last</code> (returns the last
 vector of the first dimension).</li>
+<li><strong><code>preprocessing.class_order</code></strong> (default <code>null</code>): the order of the classes. <code>frequency</code> starts with the most frequent
+class, <code>value</code> sorts numbers by their size and other classes alphabetically, and a list contains all classes in their
+order. With <code>null</code> it is <code>value</code> for the <a href="../loss_functions/#corn-ordered-classes"><code>corn</code> loss</a> and <code>frequency</code> for all others.</li>
 <li><strong><code>loss</code></strong> (default <code>{type: softmax_cross_entropy}</code>): is a dictionary containing a loss <code>type</code>. The default is
 <code>softmax_cross_entropy</code>. Use <code>corn</code> for classes with an order. See <a href="#loss">Loss</a> for all types.</li>
 <li><strong><code>top_k</code></strong> (default <code>3</code>): determines the parameter <code>k</code>, the number of categories to consider when computing the <code>top_k</code>

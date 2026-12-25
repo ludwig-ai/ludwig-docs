@@ -89,6 +89,8 @@ Since Ludwig 0.18.3, all servers refuse work that would use up the resources of 
 |-------|-------|--------|
 | Size of a request | 64 MiB | 413 |
 | Rows of a batch | 256, or `--max_batch_rows` of `ludwig serve` | 413, or 400 with KServe |
+| Characters of a value, except for vectors and time series | 100,000 | 413, or 400 with KServe |
+| Characters of all values of a request | 2 million | 413, or 400 with KServe |
 | Columns of a batch besides the inputs of the model | 1000 | 413 |
 | Time to receive a request | 30 seconds | 408 |
 | Incomplete requests over 1 MiB, together | 256 MiB | 503 |
@@ -178,7 +180,8 @@ curl http://localhost:8000/v1/models
 | `quantization` | None | Quantization method: awq, gptq, fp8 |
 | `max_model_len` | auto | Maximum sequence length |
 
-Requests can have up to 64 MiB and 256 prompts. Generations take turns: up to 32 requests are accepted at the same time,
+Requests can have up to 64 MiB and 256 prompts, and up to 16,384 `max_tokens` for each prompt and 65,536 for all prompts
+together. Generations take turns: up to 32 requests are accepted at the same time,
 and others get status 503. A generation that takes longer than `generation_timeout`, by default 600 seconds, gets status
 504.
 

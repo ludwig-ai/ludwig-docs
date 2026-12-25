@@ -20,7 +20,7 @@ backend:
 Parameters:
 
 - `type`: How the job will be distributed, one of `local`, `ray`, `deepspeed`.
-- `cache_dir`: Where the preprocessed data and the file with the splits are written, defaults to the location of the input dataset. A local directory is created if it does not exist. See [Cloud Storage](../user_guide/cloud_storage.md#remote-dataset-cache) for more details
+- `cache_dir`: Where the preprocessed data and the file with the splits are written. A local directory is created if it does not exist. By default, the preprocessed data of a local dataset is in a directory that only you can access, `~/.ludwig_cache/private-<user id>/preprocessed` (below `LUDWIG_CACHE` if that is set), and the file with the splits is next to the dataset. Remote datasets are cached next to the dataset. Ludwig trusts the files in this directory, so only people whom you trust should be able to write to it. Ray clusters with several nodes need a `cache_dir` that all nodes can access to cache local datasets. See [Cloud Storage](../user_guide/cloud_storage.md#remote-dataset-cache) for more details
 - `cache_credentials`: Optional dictionary of credentials (or path to credential JSON file) used to write to the cache. See [Cloud Storage](../user_guide/cloud_storage.md#using-different-cache-and-dataset-filesystems) for more details
 - `processor`: (Ray only) parameters to configure execution of distributed data processing.
 - `trainer`: (Ray only) parameters to configure execution of distributed training.
@@ -113,7 +113,18 @@ backend:
     strategy: ddp
 ```
 
+!!! warning "Before Ludwig 0.18.5"
+
+    Ray workers did not synchronize their gradients: each trained a model of its own on its part of the data, and only one
+    of them was saved. Train such models again if they used more than one worker. The effective batch size is now
+    `batch_size` times `num_workers`.
+
 ## DeepSpeed
+
+!!! warning
+
+    The options below, such as `zero_optimization`, currently have no effect: every worker keeps a whole copy of the
+    model, as with DDP. Ludwig 0.18.5 logs a warning when it ignores them.
 
 [DeepSpeed](https://github.com/microsoft/DeepSpeed) is a data + model parallel framework for training very large models whose parameters
 are then spread across multiple GPUs during training.

@@ -1036,7 +1036,7 @@ options:
 
 # preprocess
 
-Preprocess data and saves it into HDF5 and JSON format.
+Preprocess data and saves it into Parquet and JSON format, in the [cache directory](../configuration/backend.md).
 The preprocessed files can be then used for performing training, prediction and evaluation.
 The advantage is that with the data having already been preprocessed, if multiple models have to be trained on the same data, the preprocessed files act as a cache to avoid performing preprocessing multiple times.
 

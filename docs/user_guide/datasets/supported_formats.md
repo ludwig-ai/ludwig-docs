@@ -16,6 +16,8 @@ Supported formats are:
 - Stata file (`stata`)
 - Tab Separated Values (`tsv`)
 
+Parquet and Feather files with columns of pickled Python objects, such as those that Ray writes for columns of mixed types, are refused, because reading them could run code.
+
 Ludwig uses Pandas and Dask under the hood to read the UTF-8 encoded dataset files, which allows support for CSV, Excel, Feather, fwf, HDF5, HTML (containing a `<table>`), JSON, JSONL, Parquet, pickle (pickled Pandas DataFrame), SAS, SPSS, Stata and TSV formats.
 Ludwig tries to automatically identify the format by the extension. Pickle files are the exception, because loading them can run any code that they contain. If you trust the file, set the format with `data_format="pickle"`, or `--data_format pickle` in the command line.
 

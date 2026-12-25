@@ -58,13 +58,15 @@ Refer to paths with protocol `az://` or `abfs://`.
 ## Remote Dataset Cache
 
 Often your input datasets will be in a read-only location such as a shared data lake. In these cases, you won't want to
-rely on Ludwig's default caching behavior of writing to the same base directory as the input dataset. Instead, you can configure
+rely on Ludwig's default caching behavior of writing remote datasets to the same base directory as the input dataset. Instead, you can configure
 Ludwig to write to a dedicated cache directory / bucket by configuring the `backend` section of the config:
 
 ```yaml
 backend:
   cache_dir: "s3://ludwig_cache"
 ```
+
+Ludwig trusts the cached files, so only people whom you trust should be able to write to this location.
 
 Individual entries will be written using a filename computed from the checksum of the dataset and Ludwig config used for training.
 

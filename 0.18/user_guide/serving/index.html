@@ -5939,6 +5939,16 @@ curl<span class="w"> </span>http://0.0.0.0:8000/batch_predict<span class="w"> </
 <td>413, or 400 with KServe</td>
 </tr>
 <tr>
+<td>Characters of a value, except for vectors and time series</td>
+<td>100,000</td>
+<td>413, or 400 with KServe</td>
+</tr>
+<tr>
+<td>Characters of all values of a request</td>
+<td>2 million</td>
+<td>413, or 400 with KServe</td>
+</tr>
+<tr>
 <td>Columns of a batch besides the inputs of the model</td>
 <td>1000</td>
 <td>413</td>
@@ -6087,7 +6097,8 @@ curl<span class="w"> </span>http://localhost:8000/v1/models
 </tr>
 </tbody>
 </table>
-<p>Requests can have up to 64 MiB and 256 prompts. Generations take turns: up to 32 requests are accepted at the same time,
+<p>Requests can have up to 64 MiB and 256 prompts, and up to 16,384 <code>max_tokens</code> for each prompt and 65,536 for all prompts
+together. Generations take turns: up to 32 requests are accepted at the same time,
 and others get status 503. A generation that takes longer than <code>generation_timeout</code>, by default 600 seconds, gets status
 504.</p>
 <h4 id="using-with-openai-python-client">Using with OpenAI Python client<a class="headerlink" href="#using-with-openai-python-client" title="Permanent link">&para;</a></h4>

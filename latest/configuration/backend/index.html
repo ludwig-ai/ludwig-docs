@@ -5519,7 +5519,7 @@ section to the Ludwig config YAML:</p>
 <p>Parameters:</p>
 <ul>
 <li><code>type</code>: How the job will be distributed, one of <code>local</code>, <code>ray</code>, <code>deepspeed</code>.</li>
-<li><code>cache_dir</code>: Where the preprocessed data and the file with the splits are written, defaults to the location of the input dataset. A local directory is created if it does not exist. See <a href="../../user_guide/cloud_storage/#remote-dataset-cache">Cloud Storage</a> for more details</li>
+<li><code>cache_dir</code>: Where the preprocessed data and the file with the splits are written. A local directory is created if it does not exist. By default, the preprocessed data of a local dataset is in a directory that only you can access, <code>~/.ludwig_cache/private-&lt;user id&gt;/preprocessed</code> (below <code>LUDWIG_CACHE</code> if that is set), and the file with the splits is next to the dataset. Remote datasets are cached next to the dataset. Ludwig trusts the files in this directory, so only people whom you trust should be able to write to it. Ray clusters with several nodes need a <code>cache_dir</code> that all nodes can access to cache local datasets. See <a href="../../user_guide/cloud_storage/#remote-dataset-cache">Cloud Storage</a> for more details</li>
 <li><code>cache_credentials</code>: Optional dictionary of credentials (or path to credential JSON file) used to write to the cache. See <a href="../../user_guide/cloud_storage/#using-different-cache-and-dataset-filesystems">Cloud Storage</a> for more details</li>
 <li><code>processor</code>: (Ray only) parameters to configure execution of distributed data processing.</li>
 <li><code>trainer</code>: (Ray only) parameters to configure execution of distributed training.</li>
@@ -5594,7 +5594,18 @@ library that does not require installing any additional packages to use. It is t
 <span class="w">  </span><span class="nt">trainer</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ddp</span>
 </code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Before Ludwig 0.18.5</p>
+<p>Ray workers did not synchronize their gradients: each trained a model of its own on its part of the data, and only one
+of them was saved. Train such models again if they used more than one worker. The effective batch size is now
+<code>batch_size</code> times <code>num_workers</code>.</p>
+</div>
 <h3 id="deepspeed">DeepSpeed<a class="headerlink" href="#deepspeed" title="Permanent link">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The options below, such as <code>zero_optimization</code>, currently have no effect: every worker keeps a whole copy of the
+model, as with DDP. Ludwig 0.18.5 logs a warning when it ignores them.</p>
+</div>
 <p><a href="https://github.com/microsoft/DeepSpeed">DeepSpeed</a> is a data + model parallel framework for training very large models whose parameters
 are then spread across multiple GPUs during training.</p>
 <p>The primary scenario to use DeepSpeed is when the model you're training is too large to fit into a single GPU

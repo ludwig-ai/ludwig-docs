@@ -6782,7 +6782,7 @@ options:
   --json                Output as JSON instead of formatted text
 </code></pre></div>
 <h2 id="preprocess">preprocess<a class="headerlink" href="#preprocess" title="Permanent link">&para;</a></h2>
-<p>Preprocess data and saves it into HDF5 and JSON format.
+<p>Preprocess data and saves it into Parquet and JSON format, in the <a href="../../configuration/backend/">cache directory</a>.
 The preprocessed files can be then used for performing training, prediction and evaluation.
 The advantage is that with the data having already been preprocessed, if multiple models have to be trained on the same data, the preprocessed files act as a cache to avoid performing preprocessing multiple times.</p>
 <div class="highlight"><pre><span></span><code>ludwig preprocess [options]

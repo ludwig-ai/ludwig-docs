@@ -227,7 +227,7 @@ Example command:
 
 ```
 ludwig visualize --visualization confusion_matrix \
-  --ground_truth_metadata results/titanic_Model1_0/model/train_set_metadata.json \
+  --ground_truth_metadata results/titanic_Model1_0/model/training_set_metadata.json \
   --test_statistics results/titanic_Model1_0/test_statistics.json \
   --top_n_classes 2
 ```
@@ -322,7 +322,7 @@ Example command:
 ```
 ludwig visualize --visualization compare_classifiers_performance_from_pred \
   --ground_truth train.hdf5 \
-  --ground_truth_metadata train.json \
+  --ground_truth_metadata results/experiment_run/model/training_set_metadata.json \
   --output_feature_name Survived \
   --predictions results/titanic_Model1_0/Survived_predictions.csv \
         results/titanic_Model2_0/Survived_predictions.csv \
@@ -363,7 +363,7 @@ Example command:
 ```
 ludwig visualize --visualization compare_classifiers_performance_subset \
   --ground_truth train.hdf5 \
-  --ground_truth_metadata train.json \
+  --ground_truth_metadata results/experiment_run/model/training_set_metadata.json \
   --output_feature_name Survived \
   --probabilities results/titanic_Model1_0/Survived_probabilities.csv \
            results/titanic_Model2_0/Survived_probabilities.csv \

@@ -98,13 +98,13 @@ generation:
 
 The key parameter is `is_multimodal: true`. When set, Ludwig:
 
-1. Loads the model with `AutoModelForVision2Seq` instead of `AutoModelForCausalLM`
+1. Loads the model with `AutoModelForImageTextToText` instead of `AutoModelForCausalLM`
 2. Loads the corresponding multimodal processor (`AutoProcessor`) for joint text+image tokenisation
 3. Handles image patch extraction and interleaving with text tokens automatically
 
 ### Supported base models
 
-Any HuggingFace `Vision2Seq` model works as a base model:
+Any HuggingFace image-text-to-text model works as a base model:
 
 | Model | HuggingFace ID | Notes |
 |-------|---------------|-------|

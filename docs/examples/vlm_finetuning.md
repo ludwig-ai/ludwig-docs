@@ -188,7 +188,7 @@ ludwig train --config vlm_config_distributed.yaml --dataset vqa_dataset.csv
 
 ## Alternative VLM base models
 
-Swap `base_model` for any HuggingFace `Vision2Seq` model:
+Swap `base_model` for any HuggingFace image-text-to-text model:
 
 ```yaml
 # LLaVA 1.5

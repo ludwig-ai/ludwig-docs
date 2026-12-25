@@ -85,10 +85,19 @@ way to avoid this false sense of confidence, by showing how well the model
 should do on unseen data from the future.
 
 For datetime-based splitting, we order the data by date (ascending) and then
-split according to the `split_probabilties`. For example, if
+split according to the `split_probabilities`. For example, if
 `split_probabilities: [0.7, 0.1, 0.2]`, then the earliest _70%_ of the data will
 be used for training, the middle _10%_ used for validation, and the last _20%_
 used for testing.
+
+The split reads dates the same way date features do, so the column can hold
+dates written in any format (`2023-06-25`, `6/25/2023`, `25 Jun 2023` and mixed
+formats), numeric timestamps in seconds, milliseconds, microseconds or
+nanoseconds, and date or datetime values from Parquet or pandas. Dates with a
+time zone are compared in UTC, and dates without one are taken to be in UTC.
+Rows without a date are dropped, and a value that is not a date stops the split
+with an error that shows it. Before Ludwig 0.18.6, dates like `6/25/2023` could be
+sorted in the wrong order, and timestamps or mixed formats stopped the split.
 
 The following config shows how to specify this type of splitting using a
 datetime column named `created_ts`:

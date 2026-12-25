@@ -5704,10 +5704,18 @@ time. Splitting the training from the test data along the time dimension is one
 way to avoid this false sense of confidence, by showing how well the model
 should do on unseen data from the future.</p>
 <p>For datetime-based splitting, we order the data by date (ascending) and then
-split according to the <code>split_probabilties</code>. For example, if
+split according to the <code>split_probabilities</code>. For example, if
 <code>split_probabilities: [0.7, 0.1, 0.2]</code>, then the earliest <em>70%</em> of the data will
 be used for training, the middle <em>10%</em> used for validation, and the last <em>20%</em>
 used for testing.</p>
+<p>The split reads dates the same way date features do, so the column can hold
+dates written in any format (<code>2023-06-25</code>, <code>6/25/2023</code>, <code>25 Jun 2023</code> and mixed
+formats), numeric timestamps in seconds, milliseconds, microseconds or
+nanoseconds, and date or datetime values from Parquet or pandas. Dates with a
+time zone are compared in UTC, and dates without one are taken to be in UTC.
+Rows without a date are dropped, and a value that is not a date stops the split
+with an error that shows it. Before Ludwig 0.18.6, dates like <code>6/25/2023</code> could be
+sorted in the wrong order, and timestamps or mixed formats stopped the split.</p>
 <p>The following config shows how to specify this type of splitting using a
 datetime column named <code>created_ts</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">split</span><span class="p">:</span>

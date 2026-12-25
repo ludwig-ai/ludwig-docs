@@ -5678,12 +5678,12 @@ generates text as output. Common tasks include:</p>
 </code></pre></div>
 <p>The key parameter is <code>is_multimodal: true</code>. When set, Ludwig:</p>
 <ol>
-<li>Loads the model with <code>AutoModelForVision2Seq</code> instead of <code>AutoModelForCausalLM</code></li>
+<li>Loads the model with <code>AutoModelForImageTextToText</code> instead of <code>AutoModelForCausalLM</code></li>
 <li>Loads the corresponding multimodal processor (<code>AutoProcessor</code>) for joint text+image tokenisation</li>
 <li>Handles image patch extraction and interleaving with text tokens automatically</li>
 </ol>
 <h4 id="supported-base-models">Supported base models<a class="headerlink" href="#supported-base-models" title="Permanent link">&para;</a></h4>
-<p>Any HuggingFace <code>Vision2Seq</code> model works as a base model:</p>
+<p>Any HuggingFace image-text-to-text model works as a base model:</p>
 <table>
 <thead>
 <tr>

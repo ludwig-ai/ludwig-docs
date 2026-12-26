@@ -112,6 +112,20 @@ datetime column named `created_ts`:
 {% set datetime_split = get_split_schema("datetime") %}
 {{ render_yaml(datetime_split, parent="split", updates={"column": "created_ts"}) }}
 
+### Split sizes
+
+Sizes are close to the probabilities but not always exact:
+
+- **Local backend:** each split gets its probability times the number of rows,
+  rounded down, and the last split with a probability above `0` also gets the
+  rows left over. With 99 rows and `[0.7, 0.1, 0.2]`, that's 69, 9 and 21 rows.
+- **Ray backend:** the data is split along whole partitions, so each split is
+  within one partition of its share. With 14 partitions and `[0.7, 0.1, 0.2]`,
+  that's 10, 1 and 3 partitions (71%, 7%, 21%).
+
+Rows that share the same date can end up in two splits. Probabilities should sum
+to `1`: this isn't checked, and the two backends handle other sums differently.
+
 ## Hash Split
 
 Hash splitting deterministically assigns each sample to a split based on a hash

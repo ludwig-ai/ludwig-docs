@@ -68,6 +68,13 @@ The following config is an example that would perform stratified splitting for a
 This helps ensure that the distribution of the values in `color` are
 roughly the same across data subsets.
 
+Validation and test sets are optional: a probability of `0`, as in
+`probabilities: [0.8, 0.2, 0.0]`, gives an empty split. Small datasets work too,
+even when a split has fewer rows than there are values in the column. Each split
+then gets the same share of every value as far as its number of rows allows, and
+a value that occurs in a single row always goes to the training set. Before
+Ludwig 0.18.7, both cases stopped with an error.
+
 ## Datetime Split
 
 Another common use case is splitting a column according to a datetime column

@@ -7092,7 +7092,8 @@ If a <code>b x h</code> input is provided instead, an error will be raised durin
 <p>The metrics that are calculated every epoch and are available for sequence features are:</p>
 <ul>
 <li><code>sequence_accuracy</code> The rate at which the model predicted the correct sequence.</li>
-<li><code>token_accuracy</code> The number of tokens correctly predicted divided by the total number of tokens in all sequences.</li>
+<li><code>token_accuracy</code> The number of tokens correctly predicted divided by the total number of tokens in all sequences.
+  Padding doesn't count, in this and the other metrics.</li>
 <li><code>perplexity</code> Perplexity is the inverse of the predicted probability of the ground truth sequence, normalized by the
 number of tokens. The lower the perplexity, the higher the probability of predicting the true sequence. Values before
 Ludwig 0.18.2 were wrong and cannot be compared.</li>

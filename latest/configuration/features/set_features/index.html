@@ -5768,7 +5768,8 @@ vector of the first dimension).</li>
 <p>Loss type and loss related parameters can also be defined once and applied to all set output features using the <a href="../../defaults/#type-global-loss">Type-Global Loss</a> section.</p>
 <h3 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h3>
 <p>The metrics that are calculated every epoch and are available for set features are <code>jaccard</code> (counts the number of
-elements in the intersection of prediction and label divided by number of elements in the union) and the <code>loss</code> itself.
+elements in the intersection of prediction and label divided by number of elements in the union, and 1 when both are
+empty) and the <code>loss</code> itself.
 You can set either of them as <code>validation_metric</code> in the <code>training</code> section of the configuration if you set the
 <code>validation_field</code> to be the name of a set feature.</p>
 

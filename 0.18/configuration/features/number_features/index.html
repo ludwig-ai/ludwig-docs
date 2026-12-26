@@ -6098,7 +6098,9 @@ vector of the first dimension).</li>
 <p>Loss and loss related parameters can also be defined once and applied to all number output features using the <a href="../../defaults/#type-global-loss">Type-Global Loss</a> section.</p>
 <h3 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h3>
 <p>The metrics that are calculated every epoch and are available for number features are <code>mean_squared_error</code>,
-<code>mean_absolute_error</code>, <code>root_mean_squared_error</code>, <code>root_mean_squared_percentage_error</code> and the <code>loss</code> itself.
+<code>mean_absolute_error</code>, <code>root_mean_squared_error</code>, <code>root_mean_squared_percentage_error</code> and the <code>loss</code> itself.</p>
+<p>With a <code>normalization</code> in the <code>preprocessing</code> of the output feature, the loss and the metrics are computed on the
+normalized values, while the predictions are in the units of the data.
 You can set either of them as <code>validation_metric</code> in the <code>training</code> section of the configuration if you set the
 <code>validation_field</code> to be the name of a number feature.</p>
 

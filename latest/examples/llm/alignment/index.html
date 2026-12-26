@@ -5717,6 +5717,8 @@ compared to DPO.</p>
 </tr>
 </tbody>
 </table>
+<p>During training, GRPO reports the <code>loss</code> and the average <code>reward</code> of the completions it samples, since it doesn't train
+on the targets.</p>
 <p>The dataset needs the <code>rejected</code> or <code>label</code> column too. Without it, <code>loss</code> is the next token loss, which says nothing about
 the preferences, and a warning tells you so. DPO and KTO compare the model with the one that training started from, so
 evaluating a model without an adapter, or with a merged one, needs memory for both.</p>

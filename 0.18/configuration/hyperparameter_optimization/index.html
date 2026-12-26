@@ -5683,7 +5683,8 @@ For instance, for referencing the <code>cell_type</code> of the <code>encoder</c
 <li><code>lower</code>: the minimum value the parameter can have</li>
 <li><code>upper</code>: the maximum value the parameter can have</li>
 <li><code>q</code>: quantization number, used in <code>spaces</code> such as <code>quniform</code>, <code>qloguniform</code>, <code>qrandn</code>, <code>qrandint</code>, <code>qlograndint</code></li>
-<li><code>base</code>: defines the base of the log for <code>loguniform</code>, <code>qloguniform</code>, <code>lograndint</code> and <code>qlograndint</code></li>
+<li><code>base</code>: the base of the log for <code>loguniform</code>, <code>qloguniform</code>, <code>lograndint</code> and <code>qlograndint</code>. It has no effect, since
+  log-uniform samples don't depend on it.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>

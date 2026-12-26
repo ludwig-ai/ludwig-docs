@@ -5790,7 +5790,8 @@ output probabilities closer to true likelihoods.</li>
 <p>Loss and loss related parameters can also be defined once and applied to all binary output features using the <a href="../../defaults/#type-global-loss">Type-Global Loss</a> section.</p>
 <h3 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h3>
 <p>The metrics that are calculated every epoch and are available for binary features are the <code>accuracy</code>, <code>loss</code>,
-<code>precision</code>, <code>recall</code>, <code>roc_auc</code> and <code>specificity</code>.</p>
+<code>precision</code>, <code>recall</code>, <code>roc_auc</code> and <code>specificity</code>. The <code>threshold</code> of the feature decides which predictions are
+positive for all of them. <code>roc_auc</code> is <code>NaN</code> when all examples have the same target.</p>
 <p>You can set any of these to be the <code>validation_metric</code> in the <code>training</code> section of the configuration if the <code>validation_field</code> is set as the name of a binary feature.</p>
 
 

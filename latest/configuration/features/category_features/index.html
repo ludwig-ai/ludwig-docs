@@ -6273,10 +6273,19 @@ identical and the uncertainty estimate is always zero.</p>
 </ul>
 <p>Loss and loss related parameters can also be defined once and applied to all category output features using the <a href="../../defaults/#type-global-loss">Type-Global Loss</a> section.</p>
 <h3 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h3>
-<p>The measures that are calculated every epoch and are available for category features are <code>accuracy</code>, <code>hits_at_k</code>
-(computes accuracy considering as a match if the true category appears in the first <code>k</code> predicted categories ranked by
-decoder's confidence) and the <code>loss</code> itself.
-You can set either of them as <code>validation_metric</code> in the <code>training</code> section of the configuration if you set the
+<p>The measures that are calculated every epoch and are available for category features are:</p>
+<ul>
+<li><code>accuracy</code> The mean over the classes of the share of their examples that are predicted right, also known as balanced
+  accuracy or macro recall. Rare classes count as much as frequent ones, so on imbalanced data it is lower than
+  <code>accuracy_micro</code>.</li>
+<li><code>accuracy_micro</code> The share of all examples that are predicted right.</li>
+<li><code>hits_at_k</code> Like <code>accuracy_micro</code>, but a prediction is right if the true category is among the <code>top_k</code> most likely
+  ones.</li>
+<li><code>roc_auc</code> The mean over the classes of the area under the ROC curve of each class against the others. Classes that no
+  example or every example has don't count.</li>
+<li><code>loss</code> The value of the loss function.</li>
+</ul>
+<p>You can set either of them as <code>validation_metric</code> in the <code>training</code> section of the configuration if you set the
 <code>validation_field</code> to be the name of a category feature.</p>
 <hr />
 <h2 id="category-distribution-output-feature">Category Distribution Output Feature<a class="headerlink" href="#category-distribution-output-feature" title="Permanent link">&para;</a></h2>
@@ -6335,8 +6344,8 @@ feature.  See <a href="#decoders">Decoders</a> above for parameter details.</p>
 <p><code>category_distribution</code> targets are treated as probability distributions, so the recommended loss is
 <code>softmax_cross_entropy</code> with label smoothing disabled (smoothing is already encoded in the targets).</p>
 <h4 id="metrics_1">Metrics<a class="headerlink" href="#metrics_1" title="Permanent link">&para;</a></h4>
-<p>The same metrics as <code>category</code> are reported: <code>accuracy</code> (argmax of the predicted distribution vs. argmax of the target
-distribution), <code>hits_at_k</code>, and <code>loss</code>.</p>
+<p>The same metrics as <code>category</code> are reported, comparing the most likely class of the predicted distribution with the
+most likely class of the target distribution.</p>
 
 
 

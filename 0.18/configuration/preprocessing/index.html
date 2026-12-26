@@ -2080,6 +2080,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Datetime Split">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#split-sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Split sizes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -5487,6 +5504,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Datetime Split">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#split-sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Split sizes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
         
           <li class="md-nav__item">
@@ -5732,6 +5766,18 @@ datetime column named <code>created_ts</code>:</p>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2</span>
 </code></pre></div>
+<h4 id="split-sizes">Split sizes<a class="headerlink" href="#split-sizes" title="Permanent link">&para;</a></h4>
+<p>Sizes are close to the probabilities but not always exact:</p>
+<ul>
+<li><strong>Local backend:</strong> each split gets its probability times the number of rows,
+  rounded down, and the last split with a probability above <code>0</code> also gets the
+  rows left over. With 99 rows and <code>[0.7, 0.1, 0.2]</code>, that's 69, 9 and 21 rows.</li>
+<li><strong>Ray backend:</strong> the data is split along whole partitions, so each split is
+  within one partition of its share. With 14 partitions and <code>[0.7, 0.1, 0.2]</code>,
+  that's 10, 1 and 3 partitions (71%, 7%, 21%).</li>
+</ul>
+<p>Rows that share the same date can end up in two splits. Probabilities should sum
+to <code>1</code>: this isn't checked, and the two backends handle other sums differently.</p>
 <h3 id="hash-split">Hash Split<a class="headerlink" href="#hash-split" title="Permanent link">&para;</a></h3>
 <p>Hash splitting deterministically assigns each sample to a split based on a hash
 of a provided "key" column. This is a useful alternative to random splitting when

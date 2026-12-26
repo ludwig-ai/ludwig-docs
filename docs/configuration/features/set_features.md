@@ -150,6 +150,7 @@ Loss type and loss related parameters can also be defined once and applied to al
 ## Metrics
 
 The metrics that are calculated every epoch and are available for set features are `jaccard` (counts the number of
-elements in the intersection of prediction and label divided by number of elements in the union) and the `loss` itself.
+elements in the intersection of prediction and label divided by number of elements in the union, and 1 when both are
+empty) and the `loss` itself.
 You can set either of them as `validation_metric` in the `training` section of the configuration if you set the
 `validation_field` to be the name of a set feature.

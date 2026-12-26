@@ -534,6 +534,7 @@ The metrics that are calculated every epoch and are available for sequence featu
 
 - `sequence_accuracy` The rate at which the model predicted the correct sequence.
 - `token_accuracy` The number of tokens correctly predicted divided by the total number of tokens in all sequences.
+  Padding doesn't count, in this and the other metrics.
 - `perplexity` Perplexity is the inverse of the predicted probability of the ground truth sequence, normalized by the
 number of tokens. The lower the perplexity, the higher the probability of predicting the true sequence. Values before
 Ludwig 0.18.2 were wrong and cannot be compared.

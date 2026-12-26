@@ -53,7 +53,8 @@ For numeric `spaces`, these define the range where the value is generated
 - `lower`: the minimum value the parameter can have
 - `upper`: the maximum value the parameter can have
 - `q`: quantization number, used in `spaces` such as `quniform`, `qloguniform`, `qrandn`, `qrandint`, `qlograndint`
-- `base`: defines the base of the log for `loguniform`, `qloguniform`, `lograndint` and `qlograndint`
+- `base`: the base of the log for `loguniform`, `qloguniform`, `lograndint` and `qlograndint`. It has no effect, since
+  log-uniform samples don't depend on it.
 
 !!! note
 

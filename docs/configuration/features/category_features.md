@@ -275,9 +275,18 @@ Loss and loss related parameters can also be defined once and applied to all cat
 
 ## Metrics
 
-The measures that are calculated every epoch and are available for category features are `accuracy`, `hits_at_k`
-(computes accuracy considering as a match if the true category appears in the first `k` predicted categories ranked by
-decoder's confidence) and the `loss` itself.
+The measures that are calculated every epoch and are available for category features are:
+
+- `accuracy` The mean over the classes of the share of their examples that are predicted right, also known as balanced
+  accuracy or macro recall. Rare classes count as much as frequent ones, so on imbalanced data it is lower than
+  `accuracy_micro`.
+- `accuracy_micro` The share of all examples that are predicted right.
+- `hits_at_k` Like `accuracy_micro`, but a prediction is right if the true category is among the `top_k` most likely
+  ones.
+- `roc_auc` The mean over the classes of the area under the ROC curve of each class against the others. Classes that no
+  example or every example has don't count.
+- `loss` The value of the loss function.
+
 You can set either of them as `validation_metric` in the `training` section of the configuration if you set the
 `validation_field` to be the name of a category feature.
 
@@ -337,5 +346,5 @@ feature.  See [Decoders](#decoders) above for parameter details.
 
 ### Metrics
 
-The same metrics as `category` are reported: `accuracy` (argmax of the predicted distribution vs. argmax of the target
-distribution), `hits_at_k`, and `loss`.
+The same metrics as `category` are reported, comparing the most likely class of the predicted distribution with the
+most likely class of the target distribution.

@@ -156,6 +156,7 @@ Loss and loss related parameters can also be defined once and applied to all bin
 ## Metrics
 
 The metrics that are calculated every epoch and are available for binary features are the `accuracy`, `loss`,
-`precision`, `recall`, `roc_auc` and `specificity`.
+`precision`, `recall`, `roc_auc` and `specificity`. The `threshold` of the feature decides which predictions are
+positive for all of them. `roc_auc` is `NaN` when all examples have the same target.
 
 You can set any of these to be the `validation_metric` in the `training` section of the configuration if the `validation_field` is set as the name of a binary feature.

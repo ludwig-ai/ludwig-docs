@@ -197,5 +197,8 @@ Loss and loss related parameters can also be defined once and applied to all num
 
 The metrics that are calculated every epoch and are available for number features are `mean_squared_error`,
 `mean_absolute_error`, `root_mean_squared_error`, `root_mean_squared_percentage_error` and the `loss` itself.
+
+With a `normalization` in the `preprocessing` of the output feature, the loss and the metrics are computed on the
+normalized values, while the predictions are in the units of the data.
 You can set either of them as `validation_metric` in the `training` section of the configuration if you set the
 `validation_field` to be the name of a number feature.

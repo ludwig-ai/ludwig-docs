@@ -224,7 +224,8 @@ Ludwig computes the following metrics for timeseries output features during trai
 ### Mean Absolute Scaled Error (MASE)
 
 MASE normalizes the mean absolute error by the mean absolute error of the in-sample naive one-step forecast
-(i.e. the mean absolute difference between consecutive observations). Because the scale cancels out, MASE is
+(i.e. the mean absolute difference between consecutive observations) of all examples, so that flat series don't make it
+explode. Because the scale cancels out, MASE is
 comparable across datasets with different units or magnitudes. A MASE of 1.0 means the model performs
 identically to the naive baseline; values below 1.0 indicate the model outperforms it.
 

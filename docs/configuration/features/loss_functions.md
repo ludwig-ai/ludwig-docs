@@ -130,6 +130,7 @@ output_features:
       type: lovasz_softmax
 ```
 
+The loss is the mean over the images of the mean over the classes in each image.
 Lovász-Softmax has no tunable hyperparameters beyond the overall `weight`. It is more
 expensive than Dice because the loss is computed over sorted errors, but the extra cost is
 usually negligible compared to the encoder.
@@ -182,7 +183,8 @@ trainer:
 ```
 
 Ludwig shuffles the training set by default, which separates the pairs. Set `should_shuffle: false`, use an even
-`batch_size`, and make sure that the split keeps the two rows of a pair together and in order.
+`batch_size`, and make sure that the split keeps the two rows of a pair together and in order. A last row without its
+pair doesn't count.
 
 Lower temperatures produce sharper contrasts and are preferred when the embedding space is
 high-dimensional (the SimCLR paper uses `0.1`). Feed the model two augmented views of each

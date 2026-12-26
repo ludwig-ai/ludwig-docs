@@ -274,6 +274,9 @@ For DPO, KTO and ORPO, the statistics include the metrics that training reports:
 | `reward_margin` | Difference between the two |
 | `reward_accuracy` | Share of the preferences that the model respects |
 
+During training, GRPO reports the `loss` and the average `reward` of the completions it samples, since it doesn't train
+on the targets.
+
 The dataset needs the `rejected` or `label` column too. Without it, `loss` is the next token loss, which says nothing about
 the preferences, and a warning tells you so. DPO and KTO compare the model with the one that training started from, so
 evaluating a model without an adapter, or with a merged one, needs memory for both.

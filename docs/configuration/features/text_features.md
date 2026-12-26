@@ -596,10 +596,11 @@ The metrics available for text features are the same as for [Sequence Features](
 
 - `sequence_accuracy` The rate at which the model predicted the correct sequence.
 - `token_accuracy` The number of tokens correctly predicted divided by the total number of tokens in all sequences.
+  Padding doesn't count, in this and the other metrics.
 - `perplexity` Perplexity is the inverse of the predicted probability of the ground truth sequence, normalized by the
 number of tokens. The lower the perplexity, the higher the probability of predicting the true sequence. Values before
 Ludwig 0.18.2 were wrong and cannot be compared.
-- `next_token_perplexity` The same as `perplexity` for LLMs.
+- `next_token_perplexity` The same as `perplexity`, only for LLMs.
 - `loss` The value of the loss function.
 
 You can set any of the above as `validation_metric` in the `training` section of the configuration if `validation_field`

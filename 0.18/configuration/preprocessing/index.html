@@ -5691,6 +5691,12 @@ be particularly useful when you have more than one class and your dataset is imb
 </code></pre></div>
 <p>This helps ensure that the distribution of the values in <code>color</code> are
 roughly the same across data subsets.</p>
+<p>Validation and test sets are optional: a probability of <code>0</code>, as in
+<code>probabilities: [0.8, 0.2, 0.0]</code>, gives an empty split. Small datasets work too,
+even when a split has fewer rows than there are values in the column. Each split
+then gets the same share of every value as far as its number of rows allows, and
+a value that occurs in a single row always goes to the training set. Before
+Ludwig 0.18.7, both cases stopped with an error.</p>
 <h3 id="datetime-split">Datetime Split<a class="headerlink" href="#datetime-split" title="Permanent link">&para;</a></h3>
 <p>Another common use case is splitting a column according to a datetime column
 where you may want to have the data split in a temporal order.</p>

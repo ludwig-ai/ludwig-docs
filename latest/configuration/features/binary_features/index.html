@@ -5595,6 +5595,8 @@
 
 <h2 id="preprocessing">Preprocessing<a class="headerlink" href="#preprocessing" title="Permanent link">&para;</a></h2>
 <p>Binary features are directly transformed into a binary valued vector of length <code>n</code> (where <code>n</code> is the size of the dataset) and added to the HDF5 with a key that reflects the name of column in the dataset.</p>
+<p>In a column of numbers, 0 and -1 are False and every other number is True, so labels <code>-1</code> and <code>1</code> work as expected.
+If the only values are <code>-1</code> and <code>0</code>, <code>-1</code> is True.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">preprocessing</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">missing_value_strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fill_with_false</span>
 <span class="w">    </span><span class="nt">fallback_true_label</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>

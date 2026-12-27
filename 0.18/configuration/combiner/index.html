@@ -6707,7 +6707,8 @@ learned jointly with the rest of the model.</p>
 <li><code>ghost</code>: ghost batch normalization</li>
 </ul>
 <h5 id="batch-normalization">Batch Normalization<a class="headerlink" href="#batch-normalization" title="Permanent link">&para;</a></h5>
-<p>Applies Batch Normalization as described in the paper <a href="https://arxiv.org/abs/1502.03167">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>. See <a href="https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html">PyTorch documentation on batch normalization</a> for more details.</p>
+<p>Applies Batch Normalization as described in the paper <a href="https://arxiv.org/abs/1502.03167">Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift</a>. See <a href="https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html">PyTorch documentation on batch normalization</a> for more details.
+A batch of a single example is normalized with the running statistics, as in evaluation.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">batch</span>
 <span class="nt">norm_params</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">eps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.001</span>

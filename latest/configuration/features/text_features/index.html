@@ -8177,9 +8177,13 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">pretrained_model_name_or_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bert</span>
+<span class="w">    </span><span class="nt">hidden_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">768</span>
+<span class="w">    </span><span class="nt">num_hidden_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12</span>
 <span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cls_pooled</span>
 <span class="w">    </span><span class="nt">eos_token_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2</span>
 <span class="w">    </span><span class="nt">max_position_embeddings</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">514</span>
+<span class="w">    </span><span class="nt">num_attention_heads</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12</span>
+<span class="w">    </span><span class="nt">intermediate_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3072</span>
 <span class="w">    </span><span class="nt">type_vocab_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">pad_token_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
@@ -8191,9 +8195,13 @@ In <a href="https://arxiv.org/abs/2111.09543">DeBERTa V3</a>, the authors furthe
 <li><strong><code>trainable</code></strong> (default: <code>false</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to finetune the model on your dataset.</li>
 <li><strong><code>use_pretrained</code></strong> (default: <code>true</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Whether to use the pretrained weights for the model. If false, the model will train from scratch which is very computationally expensive.</li>
 <li><strong><code>pretrained_model_name_or_path</code></strong> (default: <code>roberta-base</code>): Name or path of the pretrained model.</li>
+<li><strong><code>hidden_size</code></strong> (default: <code>768</code>): Dimensionality of the encoder layers and the pooler layer. Used only when the model is not pretrained.</li>
+<li><strong><code>num_hidden_layers</code></strong> (default: <code>12</code>): Number of hidden layers in the Transformer encoder. Used only when the model is not pretrained.</li>
 <li><strong><code>reduce_output</code></strong> (default: <code>cls_pooled</code>): The method used to reduce a sequence of tensors down to a single tensor. If null, the encoder returns the whole sequence. Options: <code>cls_pooled</code>, <code>last</code>, <code>sum</code>, <code>mean</code>, <code>avg</code>, <code>max</code>, <code>concat</code>, <code>attention</code>, <code>attention_pooling</code>, <code>null</code>.</li>
 <li><strong><code>eos_token_id</code></strong> (default: <code>2</code>): The end of sequence token ID.</li>
 <li><strong><code>max_position_embeddings</code></strong> (default: <code>514</code>): The size of the table of position embeddings, which bounds the length of the inputs. Used only when the model is not pretrained.</li>
+<li><strong><code>num_attention_heads</code></strong> (default: <code>12</code>): Number of attention heads for each attention layer in the Transformer encoder. Used only when the model is not pretrained.</li>
+<li><strong><code>intermediate_size</code></strong> (default: <code>3072</code>): Dimensionality of the intermediate (feed-forward) layer in the Transformer encoder. Used only when the model is not pretrained.</li>
 <li>
 <p><strong><code>type_vocab_size</code></strong> (default: <code>1</code>): The vocabulary size of the token_type_ids passed in. Used only when the model is not pretrained.</p>
 </li>

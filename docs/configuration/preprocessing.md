@@ -174,8 +174,8 @@ undersampling parameter which will balance the data during preprocessing.
 
 ## Oversampling
 
-In this example, Ludwig will oversample the minority class to achieve a 50%
-representation in the overall dataset.
+In this example, Ludwig draws extra rows of the minority class, with replacement, until it has half as many rows
+as the majority class. All original rows are kept, and a dataset that is already at or above the ratio is not changed.
 
 ```yaml
 preprocessing:
@@ -184,8 +184,8 @@ preprocessing:
 
 ## Undersampling
 
-In this example, Ludwig will undersample the majority class to achieve a 70%
-representation in the overall dataset.
+In this example, Ludwig drops rows of the majority class until the minority class has 0.7 times as many rows.
+A dataset that is already at or above the ratio is not changed.
 
 ```yaml
 preprocessing:

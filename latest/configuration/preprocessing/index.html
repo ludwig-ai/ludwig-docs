@@ -5828,14 +5828,14 @@ We are working to add category support in a future release.</p>
 not supported.</p>
 </div>
 <h3 id="oversampling">Oversampling<a class="headerlink" href="#oversampling" title="Permanent link">&para;</a></h3>
-<p>In this example, Ludwig will oversample the minority class to achieve a 50%
-representation in the overall dataset.</p>
+<p>In this example, Ludwig draws extra rows of the minority class, with replacement, until it has half as many rows
+as the majority class. All original rows are kept, and a dataset that is already at or above the ratio is not changed.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">preprocessing</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">oversample_minority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
 </code></pre></div>
 <h3 id="undersampling">Undersampling<a class="headerlink" href="#undersampling" title="Permanent link">&para;</a></h3>
-<p>In this example, Ludwig will undersample the majority class to achieve a 70%
-representation in the overall dataset.</p>
+<p>In this example, Ludwig drops rows of the majority class until the minority class has 0.7 times as many rows.
+A dataset that is already at or above the ratio is not changed.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">preprocessing</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">undersample_majority</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.7</span>
 </code></pre></div>

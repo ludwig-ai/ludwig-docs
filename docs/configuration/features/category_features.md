@@ -10,6 +10,7 @@ added to the HDF5 with a key that reflects the name of column in the dataset.
 Categories are mapped to integers by first collecting a dictionary of all unique category strings present in the column
 of the dataset, ranking them descending by frequency and assigning a sequential integer ID from the most frequent to the
 most rare (with 0 assigned to the special unknown placeholder token `<UNK>`).
+Integer categories match whether they're read as `3` or `3.0`, which pandas does when a column has a missing value.
 The column name is added to the JSON file, with an associated dictionary containing
 
 1. the mapping from integer to string (`idx2str`)

@@ -513,6 +513,7 @@ Normalization applied at the beginnging of the fully-connected stack. If a `norm
 #### Batch Normalization
 
 Applies Batch Normalization as described in the paper [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](https://arxiv.org/abs/1502.03167). See [PyTorch documentation on batch normalization](https://pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html) for more details.
+A batch of a single example is normalized with the running statistics, as in evaluation.
 
 ```yaml
 norm: batch

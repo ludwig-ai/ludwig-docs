@@ -163,6 +163,8 @@ vector of the first dimension).
 - **`loss`** (default `{type: mean_squared_error}`): is a dictionary containing a loss `type`. Options:
 `mean_squared_error`, `mean_absolute_error`, `root_mean_squared_error`, `root_mean_squared_percentage_error`. See [Loss](#loss) for details.
 - **`decoder`** (default: `{"type": "regressor"}`): Decoder for the desired task. Options: `regressor`. See [Decoder](#decoders) for details.
+- **`clip`** (default `null`): a `[min, max]` range the predictions are clipped to, in the units of the data. With a
+`normalization`, the predictions are clipped after they are converted back, and the metrics use the predictions before clipping.
 
 ## Decoders
 

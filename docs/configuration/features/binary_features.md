@@ -6,6 +6,9 @@
 
 Binary features are directly transformed into a binary valued vector of length `n` (where `n` is the size of the dataset) and added to the HDF5 with a key that reflects the name of column in the dataset.
 
+In a column of numbers, 0 and -1 are False and every other number is True, so labels `-1` and `1` work as expected.
+If the only values are `-1` and `0`, `-1` is True.
+
 {% set preprocessing = get_feature_preprocessing_schema("binary") %}
 {{ render_yaml(preprocessing, parent="preprocessing") }}
 

@@ -12,6 +12,9 @@ Example of a preprocessing specification (assuming the audio files have a sample
 
 Ludwig supports reading audio files using PyTorch's [Torchaudio](https://pytorch.org/audio/stable/index.html) library. This library supports `WAV`, `AMB`, `MP3`, `FLAC`, `OGG/VORBIS`, `OPUS`, `SPHERE`, and `AMR-NB` formats. It needs [FFmpeg](https://ffmpeg.org/).
 
+Ludwig uses the first channel of each file, so a dataset can mix mono and stereo files.
+Files that can't be read are replaced by the mean of the other files with `mode: eager`, and by silence otherwise.
+
 Parameters:
 
 {{ render_fields(schema_class_to_fields(preprocessing), details=details) }}

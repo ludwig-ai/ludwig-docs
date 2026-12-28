@@ -5660,7 +5660,7 @@ dictionary containing the desired parameter and value.</p>
 <li><code>comma</code>: splits on the comma character <code>,</code>.</li>
 <li><code>untokenized</code>: treats the whole string as a single token.</li>
 <li><code>stripped</code>: treats the whole string as a single token after removing spaces at the beginning and at the end of the string.</li>
-<li><code>ngram</code>: this will create a vocab that consists of unigrams and bigrams.</li>
+<li><code>ngram</code>: splits on spaces and adds the n-grams of consecutive words up to <code>ngram_size</code> (default 2, so unigrams and bigrams). For example <code>a b c</code> with <code>ngram_size: 3</code> becomes <code>a</code>, <code>b</code>, <code>c</code>, <code>a b</code>, <code>b c</code>, <code>a b c</code>.</li>
 </ul>
 <h6 id="spacy-tokenizers">spaCy tokenizers<a class="headerlink" href="#spacy-tokenizers" title="Permanent link">&para;</a></h6>
 <p>The <a href="https://spacy.io">spaCy</a> based tokenizers are functions that use the powerful tokenization and NLP preprocessing models provided the library.

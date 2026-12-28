@@ -135,7 +135,7 @@ Sequence, text, and set features tokenize features as part of preprocessing. The
 - `comma`: splits on the comma character `,`.
 - `untokenized`: treats the whole string as a single token.
 - `stripped`: treats the whole string as a single token after removing spaces at the beginning and at the end of the string.
-- `ngram`: this will create a vocab that consists of unigrams and bigrams.
+- `ngram`: splits on spaces and adds the n-grams of consecutive words up to `ngram_size` (default 2, so unigrams and bigrams). For example `a b c` with `ngram_size: 3` becomes `a`, `b`, `c`, `a b`, `b c`, `a b c`.
 
 ##### spaCy tokenizers
 

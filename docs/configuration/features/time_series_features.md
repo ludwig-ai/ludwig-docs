@@ -81,6 +81,9 @@ PatchTST (`type: patchtst`) splits the time series into fixed-length overlapping
 learned embedding, and encodes the sequence of patch embeddings with a Transformer. Processing is
 channel-independent: each variate is encoded separately before being combined by the combiner.
 
+If the patches don't fit the length of the time series, the last value is repeated until the last patch is complete, so
+that the newest values are always used.
+
 Reference: Nie et al., "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers", ICLR 2023.
 
 ```yaml

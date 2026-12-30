@@ -7075,7 +7075,7 @@ performing <a href="#in-context-learning">in-context learning</a>.</p>
 <li><strong><code>type</code></strong> (default: <code>null</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: The type of retrieval to use for the prompt. If <code>None</code>, then no retrieval is used, and the task is framed as a zero-shot learning problem. If not <code>None</code> (e.g. either 'random' or 'semantic'), then samples are retrieved from an index of the training set and used to augment the input to the model in a few-shot learning setting.</li>
 <li><strong><code>index_name</code></strong> (default: <code>null</code>): The name of the index to use for the prompt. Indices are stored in the ludwig cache by default.</li>
 <li><strong><code>model_name</code></strong> (default: <code>null</code>): The model used to generate the embeddings used to retrieve samples to inject in the prompt.</li>
-<li><strong><code>k</code></strong> (default: <code>0</code>): The number of samples to retrieve.</li>
+<li><strong><code>k</code></strong> (default: <code>0</code>): The number of samples to retrieve, at most the number of rows of the training set. The samples of a row of the training set don't include the row itself.</li>
 </ul>
 <h2 id="max-sequence-lengths">Max Sequence Lengths<a class="headerlink" href="#max-sequence-lengths" title="Permanent link">&para;</a></h2>
 <p>There are <a href="https://www.youtube.com/watch?v=g68qlo9Izf0&amp;t=2685s">many factors at play</a>

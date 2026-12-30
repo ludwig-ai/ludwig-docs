@@ -2603,6 +2603,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#padding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Padding
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5577,6 +5588,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#padding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Padding
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5861,7 +5883,12 @@ each input window should span:</p>
 <span class="w">      </span><span class="nt">padding_value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 </code></pre></div>
 <p>Ludwig will slide a window of length <code>window_size</code> over the column and produce one row-major embedding per
-observation, padding the beginning of the series with <code>padding_value</code>.</p>
+observation, padding the beginning of the series.</p>
+<h4 id="padding">Padding<a class="headerlink" href="#padding" title="Permanent link">&para;</a></h4>
+<p>Series that are shorter than the longest one, or than the window, are padded. The encoders ignore the padding, even
+if <code>padding_value</code> is also a real observation, like 0. <code>patchtst</code>, <code>nbeats</code> and <code>dense</code> need a fixed length, so their
+output still depends on the position of the observations in it. The <code>passthrough</code> encoder returns <code>padding_value</code>.</p>
+<p>Missing observations within a series are not padding. They are replaced with <code>padding_value</code> and encoded like the others.</p>
 <h3 id="encoders">Encoders<a class="headerlink" href="#encoders" title="Permanent link">&para;</a></h3>
 <h4 id="sequence-encoders">Sequence Encoders<a class="headerlink" href="#sequence-encoders" title="Permanent link">&para;</a></h4>
 <p>Time series encoders are the same as for <a href="../sequence_features/#input-features">Sequence Features</a>, with one exception:</p>

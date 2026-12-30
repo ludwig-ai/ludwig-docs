@@ -2458,6 +2458,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#padding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Padding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#preprocessing-modes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5471,6 +5482,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#padding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Padding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#preprocessing-modes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5716,6 +5738,9 @@ Files that can't be read are replaced by the mean of the other files with <code>
 <li><strong><code>lazy_cache_dir</code></strong> (default: <code>null</code>): Directory in which to cache audio files when the source data is in-memory (e.g. a HuggingFace dataset). Only used when mode is 'lazy' or 'lazy_cached' and the input entries are not already paths to existing files. When None, defaults to ~/.cache/ludwig/lazy_media/<feature_name>/. Has no effect when the input column already contains local file paths. Note: this controls the file cache for in-memory sources; the decoded memmap for 'lazy_cached' mode is placed next to the Parquet cache instead.</li>
 </ul>
 <p>Preprocessing parameters can also be defined once and applied to all audio input features using the <a href="../../defaults/#type-global-preprocessing">Type-Global Preprocessing</a> section.</p>
+<h3 id="padding">Padding<a class="headerlink" href="#padding" title="Permanent link">&para;</a></h3>
+<p>Files that are shorter than <code>audio_file_length_limit_in_s</code> are padded with <code>padding_value</code> at the end. The encoders ignore
+those steps, so the length limit doesn't change the output for shorter files.</p>
 <h3 id="preprocessing-modes">Preprocessing Modes<a class="headerlink" href="#preprocessing-modes" title="Permanent link">&para;</a></h3>
 <p>Ludwig supports three preprocessing modes for audio features, controlled by the <code>mode</code> parameter:</p>
 <table>

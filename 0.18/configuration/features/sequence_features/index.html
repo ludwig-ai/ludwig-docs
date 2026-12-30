@@ -5924,6 +5924,7 @@ The column name is added to the JSON file, with an associated dictionary contain
 <p>Sequence features have several encoders and each of them has its own parameters.
 Inputs are of size <code>b</code> while outputs are of size <code>b x h</code> where <code>b</code> is the batch size and <code>h</code> is the dimensionality of
 the output of the encoder.
+The encoders ignore the padding of sequences that are shorter than the longest one, also when they reduce the output.
 In case a representation for each element of the sequence is needed (for example for tagging them, or for using an
 attention mechanism), one can specify the parameter <code>reduce_output</code> to be <code>null</code> and the output will be a <code>b x s x h</code>
 tensor where <code>s</code> is the length of the sequence.
@@ -5981,7 +5982,7 @@ If you want to output the full <code>b x s x h</code> tensor, you can specify <c
 <li>
 <p><strong><code>weights_initializer</code></strong> (default: <code>uniform</code>): Initializer for the weight matrix. Options: <code>uniform</code>, <code>normal</code>, <code>constant</code>, <code>ones</code>, <code>zeros</code>, <code>eye</code>, <code>dirac</code>, <code>xavier_uniform</code>, <code>xavier_normal</code>, <code>kaiming_uniform</code>, <code>kaiming_normal</code>, <code>orthogonal</code>, <code>sparse</code>, <code>identity</code>. 
 Alternatively it is possible to specify a dictionary with a key <code>type</code> that identifies the type of initializer and
-other keys for its parameters, e.g. <code>{type: normal, mean: 0, stddev: 0}</code>. For a description of the parameters of each
+other keys for its parameters, e.g. <code>{type: normal, mean: 0, std: 0.01}</code>. For a description of the parameters of each
 initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn.init</a>.</p>
 </li>
 <li>
@@ -6058,13 +6059,13 @@ If you want to output the full <code>b x s x h</code> tensor, you can specify <c
 <li>
 <p><strong><code>bias_initializer</code></strong> (default: <code>zeros</code>): Initializer for the bias vector. Options: <code>uniform</code>, <code>normal</code>, <code>constant</code>, <code>ones</code>, <code>zeros</code>, <code>eye</code>, <code>dirac</code>, <code>xavier_uniform</code>, <code>xavier_normal</code>, <code>kaiming_uniform</code>, <code>kaiming_normal</code>, <code>orthogonal</code>, <code>sparse</code>, <code>identity</code>. 
 Alternatively it is possible to specify a dictionary with a key <code>type</code> that identifies the type of initializer and
-other keys for its parameters, e.g. <code>{type: normal, mean: 0, stddev: 0}</code>. For a description of the parameters of each
+other keys for its parameters, e.g. <code>{type: normal, mean: 0, std: 0.01}</code>. For a description of the parameters of each
 initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn.init</a>.</p>
 </li>
 <li>
 <p><strong><code>weights_initializer</code></strong> (default: <code>xavier_uniform</code>): Initializer for the weight matrix. Options: <code>uniform</code>, <code>normal</code>, <code>constant</code>, <code>ones</code>, <code>zeros</code>, <code>eye</code>, <code>dirac</code>, <code>xavier_uniform</code>, <code>xavier_normal</code>, <code>kaiming_uniform</code>, <code>kaiming_normal</code>, <code>orthogonal</code>, <code>sparse</code>, <code>identity</code>. 
 Alternatively it is possible to specify a dictionary with a key <code>type</code> that identifies the type of initializer and
-other keys for its parameters, e.g. <code>{type: normal, mean: 0, stddev: 0}</code>. For a description of the parameters of each
+other keys for its parameters, e.g. <code>{type: normal, mean: 0, std: 0.01}</code>. For a description of the parameters of each
 initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn.init</a>.</p>
 </li>
 <li>
@@ -6182,13 +6183,13 @@ missing from the dictionary, the default one specified as a parameter of the enc
 <li>
 <p><strong><code>bias_initializer</code></strong> (default: <code>zeros</code>): Initializer for the bias vector. Options: <code>uniform</code>, <code>normal</code>, <code>constant</code>, <code>ones</code>, <code>zeros</code>, <code>eye</code>, <code>dirac</code>, <code>xavier_uniform</code>, <code>xavier_normal</code>, <code>kaiming_uniform</code>, <code>kaiming_normal</code>, <code>orthogonal</code>, <code>sparse</code>, <code>identity</code>. 
 Alternatively it is possible to specify a dictionary with a key <code>type</code> that identifies the type of initializer and
-other keys for its parameters, e.g. <code>{type: normal, mean: 0, stddev: 0}</code>. For a description of the parameters of each
+other keys for its parameters, e.g. <code>{type: normal, mean: 0, std: 0.01}</code>. For a description of the parameters of each
 initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn.init</a>.</p>
 </li>
 <li>
 <p><strong><code>weights_initializer</code></strong> (default: <code>xavier_uniform</code>): Initializer for the weight matrix. Options: <code>uniform</code>, <code>normal</code>, <code>constant</code>, <code>ones</code>, <code>zeros</code>, <code>eye</code>, <code>dirac</code>, <code>xavier_uniform</code>, <code>xavier_normal</code>, <code>kaiming_uniform</code>, <code>kaiming_normal</code>, <code>orthogonal</code>, <code>sparse</code>, <code>identity</code>. 
 Alternatively it is possible to specify a dictionary with a key <code>type</code> that identifies the type of initializer and
-other keys for its parameters, e.g. <code>{type: normal, mean: 0, stddev: 0}</code>. For a description of the parameters of each
+other keys for its parameters, e.g. <code>{type: normal, mean: 0, std: 0.01}</code>. For a description of the parameters of each
 initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn.init</a>.</p>
 </li>
 <li>
@@ -6277,13 +6278,13 @@ If you want to output the full <code>b x s x h</code> tensor, you can specify <c
 <li>
 <p><strong><code>bias_initializer</code></strong> (default: <code>zeros</code>): Initializer for the bias vector. Options: <code>uniform</code>, <code>normal</code>, <code>constant</code>, <code>ones</code>, <code>zeros</code>, <code>eye</code>, <code>dirac</code>, <code>xavier_uniform</code>, <code>xavier_normal</code>, <code>kaiming_uniform</code>, <code>kaiming_normal</code>, <code>orthogonal</code>, <code>sparse</code>, <code>identity</code>. 
 Alternatively it is possible to specify a dictionary with a key <code>type</code> that identifies the type of initializer and
-other keys for its parameters, e.g. <code>{type: normal, mean: 0, stddev: 0}</code>. For a description of the parameters of each
+other keys for its parameters, e.g. <code>{type: normal, mean: 0, std: 0.01}</code>. For a description of the parameters of each
 initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn.init</a>.</p>
 </li>
 <li>
 <p><strong><code>weights_initializer</code></strong> (default: <code>xavier_uniform</code>): Initializer for the weight matrix. Options: <code>uniform</code>, <code>normal</code>, <code>constant</code>, <code>ones</code>, <code>zeros</code>, <code>eye</code>, <code>dirac</code>, <code>xavier_uniform</code>, <code>xavier_normal</code>, <code>kaiming_uniform</code>, <code>kaiming_normal</code>, <code>orthogonal</code>, <code>sparse</code>, <code>identity</code>. 
 Alternatively it is possible to specify a dictionary with a key <code>type</code> that identifies the type of initializer and
-other keys for its parameters, e.g. <code>{type: normal, mean: 0, stddev: 0}</code>. For a description of the parameters of each
+other keys for its parameters, e.g. <code>{type: normal, mean: 0, std: 0.01}</code>. For a description of the parameters of each
 initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn.init</a>.</p>
 </li>
 <li>
@@ -6373,13 +6374,13 @@ If you want to output the full <code>b x s x h</code> where <code>h</code> is th
 <li>
 <p><strong><code>bias_initializer</code></strong> (default: <code>zeros</code>): Initializer for the bias vector. Options: <code>uniform</code>, <code>normal</code>, <code>constant</code>, <code>ones</code>, <code>zeros</code>, <code>eye</code>, <code>dirac</code>, <code>xavier_uniform</code>, <code>xavier_normal</code>, <code>kaiming_uniform</code>, <code>kaiming_normal</code>, <code>orthogonal</code>, <code>sparse</code>, <code>identity</code>. 
 Alternatively it is possible to specify a dictionary with a key <code>type</code> that identifies the type of initializer and
-other keys for its parameters, e.g. <code>{type: normal, mean: 0, stddev: 0}</code>. For a description of the parameters of each
+other keys for its parameters, e.g. <code>{type: normal, mean: 0, std: 0.01}</code>. For a description of the parameters of each
 initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn.init</a>.</p>
 </li>
 <li>
 <p><strong><code>weights_initializer</code></strong> (default: <code>xavier_uniform</code>): Initializer for the weight matrix. Options: <code>uniform</code>, <code>normal</code>, <code>constant</code>, <code>ones</code>, <code>zeros</code>, <code>eye</code>, <code>dirac</code>, <code>xavier_uniform</code>, <code>xavier_normal</code>, <code>kaiming_uniform</code>, <code>kaiming_normal</code>, <code>orthogonal</code>, <code>sparse</code>, <code>identity</code>. 
 Alternatively it is possible to specify a dictionary with a key <code>type</code> that identifies the type of initializer and
-other keys for its parameters, e.g. <code>{type: normal, mean: 0, stddev: 0}</code>. For a description of the parameters of each
+other keys for its parameters, e.g. <code>{type: normal, mean: 0, std: 0.01}</code>. For a description of the parameters of each
 initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn.init</a>.</p>
 </li>
 <li>
@@ -6502,13 +6503,13 @@ missing from the dictionary, the default one specified as a parameter of the enc
 <li>
 <p><strong><code>bias_initializer</code></strong> (default: <code>zeros</code>): Initializer for the bias vector. Options: <code>uniform</code>, <code>normal</code>, <code>constant</code>, <code>ones</code>, <code>zeros</code>, <code>eye</code>, <code>dirac</code>, <code>xavier_uniform</code>, <code>xavier_normal</code>, <code>kaiming_uniform</code>, <code>kaiming_normal</code>, <code>orthogonal</code>, <code>sparse</code>, <code>identity</code>. 
 Alternatively it is possible to specify a dictionary with a key <code>type</code> that identifies the type of initializer and
-other keys for its parameters, e.g. <code>{type: normal, mean: 0, stddev: 0}</code>. For a description of the parameters of each
+other keys for its parameters, e.g. <code>{type: normal, mean: 0, std: 0.01}</code>. For a description of the parameters of each
 initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn.init</a>.</p>
 </li>
 <li>
 <p><strong><code>weights_initializer</code></strong> (default: <code>xavier_uniform</code>): Initializer for the weight matrix. Options: <code>uniform</code>, <code>normal</code>, <code>constant</code>, <code>ones</code>, <code>zeros</code>, <code>eye</code>, <code>dirac</code>, <code>xavier_uniform</code>, <code>xavier_normal</code>, <code>kaiming_uniform</code>, <code>kaiming_normal</code>, <code>orthogonal</code>, <code>sparse</code>, <code>identity</code>. 
 Alternatively it is possible to specify a dictionary with a key <code>type</code> that identifies the type of initializer and
-other keys for its parameters, e.g. <code>{type: normal, mean: 0, stddev: 0}</code>. For a description of the parameters of each
+other keys for its parameters, e.g. <code>{type: normal, mean: 0, std: 0.01}</code>. For a description of the parameters of each
 initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn.init</a>.</p>
 </li>
 <li>
@@ -6591,13 +6592,13 @@ length generalization and is used by all modern LLMs (LLaMA, Mistral, etc.).</p>
 <li>
 <p><strong><code>bias_initializer</code></strong> (default: <code>zeros</code>): Initializer for the bias vector. Options: <code>uniform</code>, <code>normal</code>, <code>constant</code>, <code>ones</code>, <code>zeros</code>, <code>eye</code>, <code>dirac</code>, <code>xavier_uniform</code>, <code>xavier_normal</code>, <code>kaiming_uniform</code>, <code>kaiming_normal</code>, <code>orthogonal</code>, <code>sparse</code>, <code>identity</code>. 
 Alternatively it is possible to specify a dictionary with a key <code>type</code> that identifies the type of initializer and
-other keys for its parameters, e.g. <code>{type: normal, mean: 0, stddev: 0}</code>. For a description of the parameters of each
+other keys for its parameters, e.g. <code>{type: normal, mean: 0, std: 0.01}</code>. For a description of the parameters of each
 initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn.init</a>.</p>
 </li>
 <li>
 <p><strong><code>weights_initializer</code></strong> (default: <code>xavier_uniform</code>): Initializer for the weight matrix. Options: <code>uniform</code>, <code>normal</code>, <code>constant</code>, <code>ones</code>, <code>zeros</code>, <code>eye</code>, <code>dirac</code>, <code>xavier_uniform</code>, <code>xavier_normal</code>, <code>kaiming_uniform</code>, <code>kaiming_normal</code>, <code>orthogonal</code>, <code>sparse</code>, <code>identity</code>. 
 Alternatively it is possible to specify a dictionary with a key <code>type</code> that identifies the type of initializer and
-other keys for its parameters, e.g. <code>{type: normal, mean: 0, stddev: 0}</code>. For a description of the parameters of each
+other keys for its parameters, e.g. <code>{type: normal, mean: 0, std: 0.01}</code>. For a description of the parameters of each
 initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn.init</a>.</p>
 </li>
 <li>
@@ -6665,7 +6666,7 @@ and memory, making it practical for sequences of 10,000+ tokens.</p>
 <li>
 <p><strong><code>weights_initializer</code></strong> (default: <code>xavier_uniform</code>): Initializer for the weight matrix. Options: <code>uniform</code>, <code>normal</code>, <code>constant</code>, <code>ones</code>, <code>zeros</code>, <code>eye</code>, <code>dirac</code>, <code>xavier_uniform</code>, <code>xavier_normal</code>, <code>kaiming_uniform</code>, <code>kaiming_normal</code>, <code>orthogonal</code>, <code>sparse</code>, <code>identity</code>. 
 Alternatively it is possible to specify a dictionary with a key <code>type</code> that identifies the type of initializer and
-other keys for its parameters, e.g. <code>{type: normal, mean: 0, stddev: 0}</code>. For a description of the parameters of each
+other keys for its parameters, e.g. <code>{type: normal, mean: 0, std: 0.01}</code>. For a description of the parameters of each
 initializer, see <a href="https://pytorch.org/docs/stable/nn.init.html">torch.nn.init</a>.</p>
 </li>
 <li>

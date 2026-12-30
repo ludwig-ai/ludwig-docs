@@ -5911,6 +5911,8 @@ a feature of the same type and with the same encoder parameters.</li>
 <p>PatchTST (<code>type: patchtst</code>) splits the time series into fixed-length overlapping patches, projects each patch to a
 learned embedding, and encodes the sequence of patch embeddings with a Transformer. Processing is
 channel-independent: each variate is encoded separately before being combined by the combiner.</p>
+<p>If the patches don't fit the length of the time series, the last value is repeated until the last patch is complete, so
+that the newest values are always used.</p>
 <p>Reference: Nie et al., "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers", ICLR 2023.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">patchtst</span>

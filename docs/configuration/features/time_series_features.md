@@ -40,7 +40,15 @@ input_features:
 ```
 
 Ludwig will slide a window of length `window_size` over the column and produce one row-major embedding per
-observation, padding the beginning of the series with `padding_value`.
+observation, padding the beginning of the series.
+
+### Padding
+
+Series that are shorter than the longest one, or than the window, are padded. The encoders ignore the padding, even
+if `padding_value` is also a real observation, like 0. `patchtst`, `nbeats` and `dense` need a fixed length, so their
+output still depends on the position of the observations in it. The `passthrough` encoder returns `padding_value`.
+
+Missing observations within a series are not padding. They are replaced with `padding_value` and encoded like the others.
 
 ## Encoders
 

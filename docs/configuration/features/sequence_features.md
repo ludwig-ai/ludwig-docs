@@ -35,6 +35,7 @@ Preprocessing parameters can also be defined once and applied to all sequence in
 Sequence features have several encoders and each of them has its own parameters.
 Inputs are of size `b` while outputs are of size `b x h` where `b` is the batch size and `h` is the dimensionality of
 the output of the encoder.
+The encoders ignore the padding of sequences that are shorter than the longest one, also when they reduce the output.
 In case a representation for each element of the sequence is needed (for example for tagging them, or for using an
 attention mechanism), one can specify the parameter `reduce_output` to be `null` and the output will be a `b x s x h`
 tensor where `s` is the length of the sequence.

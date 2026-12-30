@@ -21,6 +21,11 @@ Parameters:
 
 Preprocessing parameters can also be defined once and applied to all audio input features using the [Type-Global Preprocessing](../defaults.md#type-global-preprocessing) section.
 
+## Padding
+
+Files that are shorter than `audio_file_length_limit_in_s` are padded with `padding_value` at the end. The encoders ignore
+those steps, so the length limit doesn't change the output for shorter files.
+
 ## Preprocessing Modes
 
 Ludwig supports three preprocessing modes for audio features, controlled by the `mode` parameter:

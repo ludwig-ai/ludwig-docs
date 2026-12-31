@@ -282,6 +282,32 @@ store paths in Parquet       │   ├─ thread 2: torchaudio.load(path_1) ─�
 (< 1 KB per sample)          │   └─ thread N: torchaudio.load(path_N) ──┘   tensor
 ```
 
+## Finding Bad Files Before Training
+
+In the lazy modes, a file that can't be decoded stops the training when its batch is loaded. A file that can't be
+read at all is replaced by a black image or by silence. To find both kinds upfront, run:
+
+```
+ludwig preprocess --dataset data.csv --preprocessing_config config.yaml --check_data
+```
+
+After preprocessing, this decodes every image and audio file once, the same way as training does, and lists all files
+that fail:
+
+```
+2 of 5000 image and audio files cannot be decoded:
+training set, row 41, feature `photo`: /data/photos/812.tif: ValueError: The image has shape (4, 64, 64), but (3, 64, 64) is expected.
+test set, row 7, feature `photo`: /data/photos/97.png: ValueError: The file cannot be read.
+```
+
+The command exits with code 1 if it finds any, so you can use it in scripts. The row is the position in the split, not
+in the original file. In Python, `preprocess_cli(config, dataset="data.csv", check_data=True)` from `ludwig.preprocess`
+raises an `UndecodableDataError` with the same list.
+
+The check takes about as long as decoding the whole dataset once. It doesn't support the Ray backend, so run it with
+`--backend local`. It doesn't cover features that are decoded during preprocessing, which are those with `mode: eager`
+and images for torchvision encoders, and logs a warning about them.
+
 ## Memory Savings in Practice
 
 The table below compares peak heap usage for preprocessing 1,000 synthetic samples measured with

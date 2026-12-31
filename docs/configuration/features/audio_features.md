@@ -14,6 +14,7 @@ Ludwig supports reading audio files using PyTorch's [Torchaudio](https://pytorch
 
 Ludwig uses the first channel of each file, so a dataset can mix mono and stereo files.
 Files that can't be read are replaced by the mean of the other files with `mode: eager`, and by silence otherwise.
+To list them before training, run [`ludwig preprocess --check_data`](../../user_guide/datasets/data_preprocessing.md#finding-bad-files-before-training).
 
 Parameters:
 

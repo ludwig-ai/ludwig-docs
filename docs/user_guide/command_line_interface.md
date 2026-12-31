@@ -1091,9 +1091,17 @@ optional arguments:
   -b {local,dask,ray}, --backend {local,dask,ray}
                         specifies backend to use for parallel / distributed
                         execution, defaults to local execution
+  --check_data          after preprocessing, decode all image and audio files
+                        once and list those that cannot be decoded, which
+                        training would only find when it reaches them. Exits
+                        with an error if there are any. Not supported by the
+                        ray backend
   -l {critical,error,warning,info,debug,notset}, --logging_level {critical,error,warning,info,debug,notset}
                         the level of logging to use
 ```
+
+Images and audio files are decoded during training by default, so preprocessing doesn't notice the bad ones.
+Add `--check_data` to [find them before training](datasets/data_preprocessing.md#finding-bad-files-before-training).
 
 # synthesize_dataset
 

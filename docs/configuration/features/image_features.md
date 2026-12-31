@@ -54,6 +54,9 @@ Ludwig stores file paths in the processed dataset and decodes images on-the-fly,
 time, during training.  Decoding runs in a `ThreadPoolExecutor` that overlaps with the GPU forward
 pass, matching the throughput of the eager decode path.
 
+To find images that can't be decoded before training starts, run
+[`ludwig preprocess --check_data`](../../user_guide/datasets/data_preprocessing.md#finding-bad-files-before-training).
+
 ### `mode: lazy_cached`
 
 On the first training epoch, images are decoded per batch (same as `lazy`) and written to a numpy

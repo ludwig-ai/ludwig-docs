@@ -6720,6 +6720,8 @@ be resized to the specified target size.</p>
 <p>Ludwig stores file paths in the processed dataset and decodes images on-the-fly, one batch at a
 time, during training.  Decoding runs in a <code>ThreadPoolExecutor</code> that overlaps with the GPU forward
 pass, matching the throughput of the eager decode path.</p>
+<p>To find images that can't be decoded before training starts, run
+<a href="../../../user_guide/datasets/data_preprocessing/#finding-bad-files-before-training"><code>ludwig preprocess --check_data</code></a>.</p>
 <h4 id="mode-lazy_cached"><code>mode: lazy_cached</code><a class="headerlink" href="#mode-lazy_cached" title="Permanent link">&para;</a></h4>
 <p>On the first training epoch, images are decoded per batch (same as <code>lazy</code>) and written to a numpy
 memmap alongside the Parquet cache.  From epoch 2 onward, the memmap is read directly

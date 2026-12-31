@@ -1352,6 +1352,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#finding-bad-files-before-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding Bad Files Before Training
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#memory-savings-in-practice" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5785,6 +5796,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#finding-bad-files-before-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finding Bad Files Before Training
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#memory-savings-in-practice" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6236,6 +6258,23 @@ CSV / HF dataset             LazyColumn.__getitem__(batch_indices)
 store paths in Parquet       │   ├─ thread 2: torchaudio.load(path_1) ──┤ → stacked
 (&lt; 1 KB per sample)          │   └─ thread N: torchaudio.load(path_N) ──┘   tensor
 </code></pre></div>
+<h3 id="finding-bad-files-before-training">Finding Bad Files Before Training<a class="headerlink" href="#finding-bad-files-before-training" title="Permanent link">&para;</a></h3>
+<p>In the lazy modes, a file that can't be decoded stops the training when its batch is loaded. A file that can't be
+read at all is replaced by a black image or by silence. To find both kinds upfront, run:</p>
+<div class="highlight"><pre><span></span><code>ludwig preprocess --dataset data.csv --preprocessing_config config.yaml --check_data
+</code></pre></div>
+<p>After preprocessing, this decodes every image and audio file once, the same way as training does, and lists all files
+that fail:</p>
+<div class="highlight"><pre><span></span><code>2 of 5000 image and audio files cannot be decoded:
+training set, row 41, feature `photo`: /data/photos/812.tif: ValueError: The image has shape (4, 64, 64), but (3, 64, 64) is expected.
+test set, row 7, feature `photo`: /data/photos/97.png: ValueError: The file cannot be read.
+</code></pre></div>
+<p>The command exits with code 1 if it finds any, so you can use it in scripts. The row is the position in the split, not
+in the original file. In Python, <code>preprocess_cli(config, dataset="data.csv", check_data=True)</code> from <code>ludwig.preprocess</code>
+raises an <code>UndecodableDataError</code> with the same list.</p>
+<p>The check takes about as long as decoding the whole dataset once. It doesn't support the Ray backend, so run it with
+<code>--backend local</code>. It doesn't cover features that are decoded during preprocessing, which are those with <code>mode: eager</code>
+and images for torchvision encoders, and logs a warning about them.</p>
 <h3 id="memory-savings-in-practice">Memory Savings in Practice<a class="headerlink" href="#memory-savings-in-practice" title="Permanent link">&para;</a></h3>
 <p>The table below compares peak heap usage for preprocessing 1,000 synthetic samples measured with
 tracemalloc on a single machine:</p>

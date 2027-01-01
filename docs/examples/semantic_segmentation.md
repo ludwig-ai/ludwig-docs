@@ -69,16 +69,19 @@ results = model.train(dataset="pets_segmentation.csv", output_directory="results
 
 ## Switching to SegFormer
 
-[SegFormer](https://arxiv.org/abs/2105.15203) pairs a hierarchical Mix-Transformer (MiT) encoder with a
-lightweight MLP decoder and achieves better accuracy than U-Net with fewer parameters.
+Use DINOv2 with `reduce_output: null` to preserve the location of each patch.
+For a 512 × 512 image, DINOv2-base produces a 36 × 36 grid of 14 × 14 patches.
+SegFormer scores the classes on that grid and resizes the scores to the mask dimensions.
 
 ```yaml
 input_features:
   - name: image
     type: image
     encoder:
-      type: vit                   # or swin for hierarchical features
+      type: dinov2
+      pretrained_model_name_or_path: facebook/dinov2-base
       use_pretrained: true
+      reduce_output: null
 
 output_features:
   - name: mask
@@ -86,7 +89,7 @@ output_features:
     decoder:
       type: segformer
       num_classes: 3
-      hidden_dim: 256
+      hidden_size: 256
 ```
 
 ## Feature Pyramid Network decoder

@@ -870,11 +870,14 @@ cost of more parameters.
 
 ### SegFormer Decoder
 
-`segformer` implements the lightweight all-MLP decoder from
-[Xie et al., NeurIPS 2021](https://arxiv.org/abs/2105.15203). Instead of transposed
-convolutions it projects all encoder stages into a shared hidden size and fuses them with a
-single MLP — much cheaper than U-Net while remaining competitive on standard segmentation
-benchmarks when paired with a pretrained hierarchical encoder such as Swin or ConvNeXt V2.
+As of Ludwig 0.18.20, set `reduce_output: null` on an image encoder to pass its spatial map to
+`segformer`. The decoder projects each location, adds context from the combiner, and upsamples
+the class scores to the mask size. The combiner also receives a mean vector for other outputs.
+With multiple spatial inputs, set `decoder.spatial_input` to the input feature name.
+
+Omitting `reduce_output` keeps the encoder's default behavior. You can also pool locations with
+`mean` or `max`. When only a vector is available, the decoder learns a grid whose side length
+defaults to 8. The `feature_map_size` setting applies only to that path.
 
 ```yaml
 output_features:

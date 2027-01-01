@@ -5548,14 +5548,17 @@ trimap mask (foreground / background / uncertain). The CSV has two columns:</p>
 <span class="n">results</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">dataset</span><span class="o">=</span><span class="s2">"pets_segmentation.csv"</span><span class="p">,</span> <span class="n">output_directory</span><span class="o">=</span><span class="s2">"results"</span><span class="p">)</span>
 </code></pre></div>
 <h3 id="switching-to-segformer">Switching to SegFormer<a class="headerlink" href="#switching-to-segformer" title="Permanent link">&para;</a></h3>
-<p><a href="https://arxiv.org/abs/2105.15203">SegFormer</a> pairs a hierarchical Mix-Transformer (MiT) encoder with a
-lightweight MLP decoder and achieves better accuracy than U-Net with fewer parameters.</p>
+<p>Use DINOv2 with <code>reduce_output: null</code> to preserve the location of each patch.
+For a 512 × 512 image, DINOv2-base produces a 36 × 36 grid of 14 × 14 patches.
+SegFormer scores the classes on that grid and resizes the scores to the mask dimensions.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">input_features</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image</span>
 <span class="w">    </span><span class="nt">encoder</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vit</span><span class="w">                   </span><span class="c1"># or swin for hierarchical features</span>
+<span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dinov2</span>
+<span class="w">      </span><span class="nt">pretrained_model_name_or_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">facebook/dinov2-base</span>
 <span class="w">      </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">      </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 
 <span class="nt">output_features</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mask</span>
@@ -5563,7 +5566,7 @@ lightweight MLP decoder and achieves better accuracy than U-Net with fewer param
 <span class="w">    </span><span class="nt">decoder</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">segformer</span>
 <span class="w">      </span><span class="nt">num_classes</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
-<span class="w">      </span><span class="nt">hidden_dim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+<span class="w">      </span><span class="nt">hidden_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
 </code></pre></div>
 <h3 id="feature-pyramid-network-decoder">Feature Pyramid Network decoder<a class="headerlink" href="#feature-pyramid-network-decoder" title="Permanent link">&para;</a></h3>
 <p>FPN decoders combine multi-scale features from the encoder backbone and produce high-resolution outputs without

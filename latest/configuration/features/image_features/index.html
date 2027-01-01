@@ -6847,6 +6847,7 @@ optional stack of fully connected layers.</p>
 <span class="w">    </span><span class="nt">num_fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">num_channels</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">conv_use_bias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
@@ -6886,6 +6887,9 @@ optional stack of fully connected layers.</p>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
 <li>
+<p><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</p>
+</li>
+<li>
 <p><strong><code>num_channels</code></strong> (default: <code>null</code>): Number of channels to use in the encoder. </p>
 </li>
 <li><strong><code>conv_use_bias</code></strong> (default: <code>true</code>): If bias not already specified in conv_layers, specifies if the 2D convolutional kernel should have a bias term.</li>
@@ -6901,6 +6905,7 @@ representations (tokens) and combining the representations with fully-connected 
 <span class="w">    </span><span class="nt">num_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
 <span class="w">    </span><span class="nt">patch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">num_channels</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">embed_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span>
 <span class="w">    </span><span class="nt">token_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2048</span>
@@ -6916,6 +6921,9 @@ representations (tokens) and combining the representations with fully-connected 
 </li>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
+</li>
+<li>
+<p><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</p>
 </li>
 <li>
 <p><strong><code>num_channels</code></strong> (default: <code>null</code>): Number of channels to use in the encoder. </p>
@@ -6958,6 +6966,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">base</span>
 </code></pre></div>
@@ -6970,6 +6979,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -6983,6 +6993,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">base</span>
 </code></pre></div>
@@ -6995,6 +7006,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7008,6 +7020,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">121</span>
 </code></pre></div>
@@ -7020,6 +7033,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7033,6 +7047,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">b0</span>
 </code></pre></div>
@@ -7045,6 +7060,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7058,6 +7074,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">base</span>
 </code></pre></div>
@@ -7070,6 +7087,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7083,6 +7101,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">base</span>
 </code></pre></div>
@@ -7095,6 +7114,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7108,6 +7128,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">t</span>
 </code></pre></div>
@@ -7120,6 +7141,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7133,6 +7155,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="s">'0_5'</span>
 </code></pre></div>
@@ -7145,6 +7168,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7158,6 +7182,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">base</span>
 </code></pre></div>
@@ -7170,6 +7195,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7183,6 +7209,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">small</span>
 </code></pre></div>
@@ -7195,6 +7222,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7208,6 +7236,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">x_1_6gf</span>
 </code></pre></div>
@@ -7220,6 +7249,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7233,6 +7263,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span>
 </code></pre></div>
@@ -7245,6 +7276,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7258,6 +7290,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50_32x4d</span>
 </code></pre></div>
@@ -7270,6 +7303,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7283,6 +7317,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">x0_5</span>
 </code></pre></div>
@@ -7295,6 +7330,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7308,6 +7344,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="s">'1_0'</span>
 </code></pre></div>
@@ -7320,6 +7357,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7333,6 +7371,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">t</span>
 </code></pre></div>
@@ -7345,6 +7384,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7358,6 +7398,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">11</span>
 </code></pre></div>
@@ -7370,6 +7411,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7383,6 +7425,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">b_16</span>
 </code></pre></div>
@@ -7395,6 +7438,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7408,6 +7452,7 @@ are:</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="s">'50_2'</span>
 </code></pre></div>
@@ -7420,6 +7465,7 @@ are:</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7447,6 +7493,7 @@ The encoder implements the contracting downsampling path of the U-Net stack.</p>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unet</span>
 <span class="w">    </span><span class="nt">conv_norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">batch</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
@@ -7456,6 +7503,7 @@ The encoder implements the contracting downsampling path of the U-Net stack.</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 </ul>
 <h4 id="clip-encoder">CLIP Encoder<a class="headerlink" href="#clip-encoder" title="Permanent link">&para;</a></h4>
 <p>The CLIP image encoder (Radford et al., "Learning Transferable Visual Models From Natural Language
@@ -7468,6 +7516,7 @@ classification without task-specific fine-tuning.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">clip</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -7476,6 +7525,7 @@ classification without task-specific fine-tuning.</p>
 <p>Parameters:</p>
 <ul>
 <li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Whether to use pretrained weights from HuggingFace.</li>
 <li><strong><code>trainable</code></strong> (default: <code>true</code>): Whether encoder parameters are trainable.</li>
 <li>
@@ -7496,6 +7546,7 @@ tasks (segmentation, depth estimation) or when you want to avoid fine-tuning the
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dinov2</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -7504,6 +7555,7 @@ tasks (segmentation, depth estimation) or when you want to avoid fine-tuning the
 <p>Parameters:</p>
 <ul>
 <li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Whether to use pretrained weights from HuggingFace.</li>
 <li><strong><code>trainable</code></strong> (default: <code>true</code>): Whether encoder parameters are trainable.</li>
 <li>
@@ -7522,6 +7574,7 @@ capabilities.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">siglip</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">saved_weights_in_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
@@ -7530,6 +7583,7 @@ capabilities.</p>
 <p>Parameters:</p>
 <ul>
 <li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Whether to use pretrained weights from HuggingFace.</li>
 <li><strong><code>trainable</code></strong> (default: <code>true</code>): Whether encoder parameters are trainable.</li>
 <li>
@@ -7548,6 +7602,7 @@ exceeds vision transformers on ImageNet.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">convnextv2</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">model_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">convnextv2_base</span>
@@ -7555,6 +7610,7 @@ exceeds vision transformers on ImageNet.</p>
 <p>Parameters:</p>
 <ul>
 <li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Download model weights from pretrained model.</p>
 </li>
@@ -7580,6 +7636,7 @@ variants, EfficientFormer V2, DaViT, FastViT, and many more.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">timm</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">model_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">caformer_s18</span>
@@ -7587,6 +7644,7 @@ variants, EfficientFormer V2, DaViT, FastViT, and many more.</p>
 <p>Parameters:</p>
 <ul>
 <li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Download model weights from pretrained model.</p>
 </li>
@@ -7638,6 +7696,7 @@ state-of-the-art accuracy/efficiency trade-offs on ImageNet.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">caformer</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">model_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">caformer_s18</span>
@@ -7645,6 +7704,7 @@ state-of-the-art accuracy/efficiency trade-offs on ImageNet.</p>
 <p>Parameters:</p>
 <ul>
 <li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Download model weights from pretrained model.</p>
 </li>
@@ -7696,6 +7756,7 @@ any resolution input).</p>
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">convformer</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">model_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">convformer_s18</span>
@@ -7703,6 +7764,7 @@ any resolution input).</p>
 <p>Parameters:</p>
 <ul>
 <li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Download model weights from pretrained model.</p>
 </li>
@@ -7759,6 +7821,7 @@ PoolFormerV2 adds grouped-normalization and extra depth to further close the gap
 <div class="highlight"><pre><span></span><code><span class="nt">encoder</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">poolformer</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">model_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">poolformerv2_s12</span>
@@ -7766,6 +7829,7 @@ PoolFormerV2 adds grouped-normalization and extra depth to further close the gap
 <p>Parameters:</p>
 <ul>
 <li><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>use_pretrained</code></strong> (default: <code>true</code>): Download model weights from pretrained model.</p>
 </li>
@@ -7785,6 +7849,7 @@ TorchVision <a href="#resnet">ResNet</a> encoder instead.</p>
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">50</span>
 </code></pre></div>
@@ -7797,6 +7862,7 @@ TorchVision <a href="#resnet">ResNet</a> encoder instead.</p>
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -7817,6 +7883,7 @@ patch, then applies a deep transformer architecture to the sequence of encoded p
 <span class="w">    </span><span class="nt">use_pretrained</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">trainable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">reduce_output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
 <span class="w">    </span><span class="nt">model_cache_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">model_variant</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">b_16</span>
 </code></pre></div>
@@ -7829,6 +7896,7 @@ patch, then applies a deep transformer architecture to the sequence of encoded p
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>reduce_output</code></strong> (default: <code>default</code>): Keep the backbone's default output, pool spatial locations with mean or max, or set null to provide a spatial map to the decoder and a mean vector to the combiner. Options: <code>default</code>, <code>mean</code>, <code>max</code>, <code>null</code>.</li>
 <li>
 <p><strong><code>model_cache_dir</code></strong> (default: <code>null</code>): Directory path to cache pretrained model weights.</p>
 </li>
@@ -8033,11 +8101,13 @@ spatial resolution during upsampling, so the combiner output height and width mu
 divisible by <code>2 ** num_stages</code>. Deeper stacks capture longer-range spatial context at the
 cost of more parameters.</p>
 <h4 id="segformer-decoder">SegFormer Decoder<a class="headerlink" href="#segformer-decoder" title="Permanent link">&para;</a></h4>
-<p><code>segformer</code> implements the lightweight all-MLP decoder from
-<a href="https://arxiv.org/abs/2105.15203">Xie et al., NeurIPS 2021</a>. Instead of transposed
-convolutions it projects all encoder stages into a shared hidden size and fuses them with a
-single MLP — much cheaper than U-Net while remaining competitive on standard segmentation
-benchmarks when paired with a pretrained hierarchical encoder such as Swin or ConvNeXt V2.</p>
+<p>As of Ludwig 0.18.20, set <code>reduce_output: null</code> on an image encoder to pass its spatial map to
+<code>segformer</code>. The decoder projects each location, adds context from the combiner, and upsamples
+the class scores to the mask size. The combiner also receives a mean vector for other outputs.
+With multiple spatial inputs, set <code>decoder.spatial_input</code> to the input feature name.</p>
+<p>Omitting <code>reduce_output</code> keeps the encoder's default behavior. You can also pool locations with
+<code>mean</code> or <code>max</code>. When only a vector is available, the decoder learns a grid whose side length
+defaults to 8. The <code>feature_map_size</code> setting applies only to that path.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">output_features</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mask</span>
 <span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image</span>
@@ -8055,12 +8125,14 @@ benchmarks when paired with a pretrained hierarchical encoder such as Swin or Co
 <span class="w">    </span><span class="nt">fc_dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
 <span class="w">    </span><span class="nt">fc_activation</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">relu</span>
 <span class="w">    </span><span class="nt">hidden_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+<span class="w">    </span><span class="nt">feature_map_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8</span>
 <span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">fc_use_bias</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="w">    </span><span class="nt">fc_weights_initializer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xavier_uniform</span>
 <span class="w">    </span><span class="nt">fc_bias_initializer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">zeros</span>
 <span class="w">    </span><span class="nt">fc_norm_params</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">dropout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.1</span>
+<span class="w">    </span><span class="nt">spatial_input</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
@@ -8070,12 +8142,14 @@ benchmarks when paired with a pretrained hierarchical encoder such as Swin or Co
 <li><strong><code>fc_dropout</code></strong> (default: <code>0.0</code>) <span class="twemoji" title="High impact parameter"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.69 2h10.56c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.585L12 17.21l-5.781 4.626A.75.75 0 0 1 5 21.253L4.94 3.756A1.75 1.75 0 0 1 6.69 2"/></svg></span>: Default dropout rate applied to fully connected layers. Increasing dropout is a common form of regularization to combat overfitting. The dropout is expressed as the probability of an element to be zeroed out (0.0 means no dropout).</li>
 <li><strong><code>fc_activation</code></strong> (default: <code>relu</code>): Default activation function applied to the output of the fully connected layers. Options: <code>elu</code>, <code>leakyRelu</code>, <code>logSigmoid</code>, <code>relu</code>, <code>sigmoid</code>, <code>tanh</code>, <code>softmax</code>, <code>gelu</code>, <code>silu</code>, <code>swish</code>, <code>mish</code>, <code>selu</code>, <code>prelu</code>, <code>relu6</code>, <code>hardswish</code>, <code>hardsigmoid</code>, <code>softplus</code>, <code>celu</code>, <code>swiglu</code>, <code>geglu</code>, <code>reglu</code>, <code>sparsemax</code>, <code>entmax15</code>, <code>null</code>.</li>
 <li><strong><code>hidden_size</code></strong> (default: <code>256</code>): Width of the hidden MLP projection applied to the feature map before upsampling. Larger values increase capacity but also compute cost.</li>
+<li><strong><code>feature_map_size</code></strong> (default: <code>8</code>): Rows and columns of the learned grid when no spatial encoder map is supplied.</li>
 <li><strong><code>fc_layers</code></strong> (default: <code>null</code>): List of dictionaries containing the parameters of all the fully connected layers. The length of the list determines the number of stacked fully connected layers and the content of each dictionary determines the parameters for a specific layer. The available parameters for each layer are: <code>activation</code>, <code>dropout</code>, <code>norm</code>, <code>norm_params</code>, <code>output_size</code>, <code>use_bias</code>, <code>bias_initializer</code> and <code>weights_initializer</code>. If any of those values is missing from the dictionary, the default one provided as a standalone parameter will be used instead.</li>
 <li><strong><code>fc_use_bias</code></strong> (default: <code>true</code>): Whether the layer uses a bias vector in the fc_stack.</li>
 <li><strong><code>fc_weights_initializer</code></strong> (default: <code>xavier_uniform</code>): The weights initializer to use for the layers in the fc_stack</li>
 <li><strong><code>fc_bias_initializer</code></strong> (default: <code>zeros</code>): The bias initializer to use for the layers in the fc_stack</li>
 <li><strong><code>fc_norm_params</code></strong> (default: <code>null</code>): Default parameters passed to the <code>norm</code> module.</li>
 <li><strong><code>dropout</code></strong> (default: <code>0.1</code>): Dropout probability applied after the hidden MLP projection.</li>
+<li><strong><code>spatial_input</code></strong> (default: <code>null</code>): Image input supplying the spatial map. Required when multiple encoders have reduce_output: null.</li>
 </ul>
 <h4 id="fpn-decoder">FPN Decoder<a class="headerlink" href="#fpn-decoder" title="Permanent link">&para;</a></h4>
 <p><code>fpn</code> implements the Feature Pyramid Network decoder from

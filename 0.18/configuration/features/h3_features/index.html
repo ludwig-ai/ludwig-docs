@@ -5563,6 +5563,7 @@ the <a href="../../defaults/#type-global-encoder">Type-Global Encoder</a> sectio
 <span class="w">    </span><span class="nt">num_fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
 <span class="w">    </span><span class="nt">fc_layers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
 <span class="w">    </span><span class="nt">adapter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">    </span><span class="nt">trainable_weights</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </code></pre></div>
 <p>Parameters:</p>
 <ul>
@@ -5584,6 +5585,7 @@ the <a href="../../defaults/#type-global-encoder">Type-Global Encoder</a> sectio
 <li>
 <p><strong><code>adapter</code></strong> (default: <code>null</code>): PEFT adapter configuration for parameter-efficient fine-tuning of pretrained encoders. Supports any adapter type registered in Ludwig (lora, vera, loha, etc.). Example: {type: lora, r: 8, alpha: 16, target_modules: [query, value]}. Only applicable to pretrained encoders (HuggingFace text encoders, TIMM image encoders).</p>
 </li>
+<li><strong><code>trainable_weights</code></strong> (default: <code>true</code>): Learn the aggregation weights during training. Older checkpoints keep their fixed weights.</li>
 </ul>
 <h4 id="rnn-encoder">RNN Encoder<a class="headerlink" href="#rnn-encoder" title="Permanent link">&para;</a></h4>
 <p>This encoder encodes each component of the H3 representation (mode, edge, resolution, base cell and children cells) with embeddings. Children cells with value <code>0</code> will be masked out. After the embedding, all embeddings are passed through an RNN encoder.</p>
